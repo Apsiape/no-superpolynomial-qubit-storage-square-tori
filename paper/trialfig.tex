@@ -1,0 +1,36 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach \shift in {0,7.8}{
+\begin{scope}[shift={(\shift,0)}]
+\fill[black!5] (.92,.55) rectangle (6.98,4.18);
+\draw[->] (.92,.55)--(7.19,.55) node[below left] {$\varpi$};
+\draw[->] (.92,.55)--(.92,4.42) node[left] {$R$};
+\node[anchor=east] at (.86,2.36) {$r$};
+\node at (4.28,3.82) {outer};
+\node at (4.28,.94) {inner};
+\ifdim\shift pt=0pt
+\node at (3.89,5.13) {\bfseries (a) Early trial, both colours};
+\node at (3.89,4.58) {$54h\le r\le60h$};
+\fill[sea!17] (.92,1.86)--(6.98,1.42)--(6.98,3.30)--(.92,2.86)--cycle;
+\draw[sea,thick] (.92,1.86)--(6.98,1.42) (.92,2.86)--(6.98,3.30);
+\draw[black!56,densely dashed] (.92,2.36)--(6.98,2.36);
+\draw[<->,thick] (5.79,2.36)--(5.79,3.21);
+\node at (4.83,2.76) {$w(\varpi)$};
+\node at (3.83,1.99) {$Z_A$ or $Z_B$};
+\else
+\node at (3.89,5.13) {\bfseries (b) Late trial, colour $A$};
+\node at (3.89,4.58) {$60h<r\le66h$};
+\fill[sea!17] (2.53,1.743)--(6.98,1.42)--(6.98,3.30)--(2.53,2.977)--cycle;
+\draw[sea,thick] (6.98,1.42)--(2.53,1.743)--(2.53,2.977)--(6.98,3.30);
+\draw[rust,very thick] (.92,2.36)--(2.53,2.36);
+\draw[black!56,densely dashed] (2.53,.55)--(2.53,1.743) (2.53,2.36)--(6.98,2.36);
+\node at (1.73,2.77) {direct};
+\node at (1.73,1.96) {cut};
+\node at (2.53,.18) {$\ell_h$};
+\node at (4.75,2.76) {$Z_A$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{The trial cuts in one octant (\lref{lefttrial}). The band lies between $r-w(\varpi)$ and $r+w(\varpi)$, with $w(\varpi)=\ell_h+\varpi/100$. In late trials only the two $A$ quadrants lose the strip $\varpi<\ell_h$. There the cut goes directly from inner to outer at $R=r$. Colour $B$ keeps the full band. The scales are schematic.}\label{figtrials}
+\end{figure}

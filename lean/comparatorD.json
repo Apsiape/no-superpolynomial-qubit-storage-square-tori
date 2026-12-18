@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ChallengeD",
+  "solution_module": "SolutionD",
+  "theorem_names": [
+    "TwoD.TheoremD",
+    "TwoD.NonvacuityD",
+    "TwoD.Corollary35"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

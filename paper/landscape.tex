@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+System & Bath & Test & Time & Source\\
+\midrule
+Commuting, 2D & Exact Davies & Any encoding & $O(N)$ & Earlier \cite[Thm.~A]{sheet}\\
+Commuting torus & Assumption~2 & Thermal & $O(1)$ & Here, \ref{bounded}\\
+Independent lines & Assumption~2 & Thermal & $O(1)$ & Here, \ref{bounded}\\
+\addlinespace
+Square torus & Assumption~2 & Any encoding & $\le N^b$ & Here, \ref{arbitrary}\\
+Square torus & Assumption~2 & Diamond error $o(1)$ & $\le N^{b+2}$ & Here, \ref{breaking}(D)\\
+Square torus & Two generators & Exact breaking & Polynomial & Here, \ref{breaking}(X)\\
+\addlinespace
+Free spins & Quasi-local & Prepared qubit & $\gtrsim\log\log N$ & Here, \ref{rare}\\
+Cold magnets & Nonlocal swaps & Prepared qubit & $\ge N^{1/8}$ & Here, \S\ref{discussion}\\
+Cubic crystal & Linewidth & Thermal & $\ge e^{cL^{\eta_{\rm cr}}}$ & Earlier \cite[Thm.~B]{crystal}\\
+\bottomrule
+\end{tabular*}
+\caption{Storage times at fixed Bell excess $0<\delta<1/2$ as $N$ grows, at fixed positive temperature. Diamond error measures distance to a measure-and-prepare channel. Assumption~2 covers filtered dynamics and complete exact Davies noise with Gibbs-stationary additions. The last three rows give constructions. Here denotes this paper and Earlier our previous work. Exact breaking refers to the unperturbed generators of \tref{breaking}(X). Swaps at rate $N^{1/4}$ supplement either generator at $\beta J_{\rm bond}>\log 8$. On the crystal $1\le\beta\le2$ and $N=L^3$.}\label{landscape}
+\end{table}

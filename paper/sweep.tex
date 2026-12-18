@@ -1,0 +1,48 @@
+\section{A sweep approximates an observable outside a square}\label{sweep}
+
+We now prove the static estimate. We begin by comparing a local change of the Gibbs weight with the same observable tested in the original state. It works in any fixed dimension. Planarity enters the sweep through the size of a moving boundary.
+
+\subsection{Order comparisons and weighted norms}
+We write $\|T\|_\rho=\|T\sqrt\rho\|_2$, and extend the definition to unnormalised positive weights. Missing tensor factors on operators carry identity. In positive order $S\simeq_\epsilon T$ means $(1-\epsilon)T\le S\le(1+\epsilon)T$. A factor $e^u$ in both orders means $e^{-u}T\le S\le e^uT$. Positive maps preserve these statements. If $B$ is invertible and $\|B^{-1}A-I\|\le t<1$, the comparison of $AA^\dagger$ to $BB^\dagger$ uses $(1\pm t)^2$, by testing the adjoint of the relative matrix. Order error $\epsilon$ at a normalised target gives trace norm error at most $\epsilon$, by testing the positive and negative spectral projections of the difference. Normalizing a weight with that error costs at most $2\epsilon/(1-\epsilon)$ in order.
+
+We say an operator misses a set, or avoids it, if it tensors with identity there. Averaging out sites means taking their normalised partial trace and tensoring back with identity. These maps are averages of unitary conjugations, as is seen by averaging cyclic shifts and diagonal roots of unity on each site. They commute for different sets. For a completely positive operation given by $T\mapsto\sum L_i^\dagger T L_i$ with $\sum L_i^\dagger L_i\le I$, stacking the $L_i$ in a contraction $V$ gives $\mathcal P(T)=V^\dagger(T\otimes I)V$, hence
+$\mathcal P(T)^\dagger\mathcal P(T)\le\mathcal P(T^\dagger T)$.
+This also proves norm contraction, and by testing Hermitian contractions, trace norm contraction on Hermitian inputs for its trace adjoint. All such maps below have this form, including partial expectations by diagonalizing the averaging density.
+
+All distances use the maximum coordinate norm with the ambient periodic distance, or its lift on a local patch. Absorb bounded lattice rounding and the microscopic range in a fixed additive constant. Normalize the microscopic bounds upwards to at least one and ignore scalar energies. Constants $C\ge1,c>0$ in estimates can change at each occurrence. Until the final size choice they depend only on those bounds including $\beta$, the fixed numerical geometry, and any indicated rate, never on the system, $p,N$, or the histories of trials. Bounds with arbitrary fixed decay rate have a rate-dependent prefactor. A rate is fixed before taking the large-size limit. Section~\ref{conclusion} collects the choices in order.
+
+\begin{lem}[Centrality and changes of weight]\label{central}
+For the exponents of \stref{contact}, every Hermitian contraction satisfies $d_X=d(X)\le CN g_X^\theta$. If the dimensionless Hamiltonian is changed by local terms of summed norms $v$ on at most $m_0$ sites each, its Gibbs state $\rho'$ satisfies $\|B\|_{\rho'}\le e^{Cv}\|B\|^{1-\alpha}\|B\|_\sigma^\alpha$ for all matrices $B$.
+\end{lem}
+\begin{proof}
+Let $m_0$ bound the number of sites in a term, $J_0$ its norm in ${\Kth}$, and $I_0$ the incidence. For any $D$ on at most $m_0$ sites, including on two copies, the norm of its $n$-fold commutator with the total ${\Kth}$ is at most $(2m_0 I_0 J_0)^n n!\|D\|$. At step $j$ the preceding union has at most $jm_0$ sites. Thus for $|s|\le s_0=(4m_0 I_0 J_0)^{-1}$,
+$\|e^{s{\Kth}}De^{-s{\Kth}}\|\le2\|D\|$. Put
+\[
+ \upsilon=2s_0,\qquad \alpha=\upsilon/(1+\upsilon),\qquad \theta=\alpha/2.
+\]
+For $\|D\|\le1$, interpolation of $B G^z D G^{1-z}$ on $-\upsilon\le\Re z\le1$ yields
+\[
+ \|BDG\|_2\le (2\|B\|)^{1-\alpha}\|BG\|_2^\alpha .
+\]
+Indeed imaginary powers are unitary, the left edge uses the short conjugation just proved, and the right uses $\|BG\|_2$. Pair with any Hilbert--Schmidt unit vector, divide by the exponential interpolating the two log bounds and apply the scalar maximum principle on rectangles after multiplication by $e^{\varepsilon z^2}$, then let $\varepsilon\downarrow0$. Zero bounds follow by continuity. Expanding each term in boundedly many products of the site basis operators with bounded coefficients, applying the product rule and this inequality to the right subword gives $\|[{\Kth},X]G\|_2\le CN g_X^\theta$. In an energy basis $|G_i-G_j|\le |{\Kth}_i-{\Kth}_j|(G_i+G_j)/2$. Squaring and using Hermiticity to exchange the indices gives
+\begin{equation}\label{e1}
+ d_X:=\|[X,G]\|_2\le CN g_X^\theta .
+\end{equation}
+
+If ${\Kth}'$ differs by terms of summed norm $v$, each on at most $m_0$ sites, write $\rho'$ for its Gibbs state with inverse temperature absorbed. The derivative of $e^{s{\Kth}}e^{-s{\Kth}'}$ is left multiplication by $e^{s{\Kth}}({\Kth}-{\Kth}')e^{-s{\Kth}}$ on that product, so its norm at $s_0$ is at most $e^{2s_0 v}$. The log partition functions differ by at most $v$, by differentiating along the line segment and cycling the trace. Thus $\|\sigma^{-\upsilon/2}(\rho')^{\upsilon/2}\|\le e^{C v}$. The same strip proof with $B\sigma^{z/2}(\rho')^{(1-z)/2}$ gives
+\begin{equation}\label{e2}
+ \|B\|_{\rho'}\le e^{C v}\|B\|^{1-\alpha}\|B\|_\sigma^\alpha .
+\end{equation}
+On the left edge pull the left imaginary power through the power of $\sigma$ and leave the last imaginary power at the far right. This avoids commuting imaginary powers of different densities.
+\end{proof}
+
+\begin{lem}[Square sweep]\label{swap}
+For a square of side $s\le L$ a Hermitian contraction $X$ has a Hermitian contraction representative supported on its complement with right-norm error at most $CN e^{C(s+1)}g_X^\theta$.
+\end{lem}
+\begin{proof}
+On two identical independent copies a one-site swap is $\sum_a F_{xa}\otimes F_{xa}$, since its trace against $P\otimes Q$ is $\tr(PQ)$ by basis expansion. Its commutator with $X\otimes I$ costs $C\sqrt{g_X}$ in the product right norm. Swap a square of side $s$ one site at a time, scanning rows. At any prefix the sum of the two Hamiltonians changes only within microscopic distance of its perimeter, with total change $O(s+1)$, since fully swapped terms exchange copies. Consecutive conjugates of $X\otimes I$ differ by the one-site difference conjugated by the prefix. The one-site swap commutes with the prefix and one can place it on the left of the commutator. Apply \eqref{e2} in the prefix-swapped state. Sum the costs, then take the partial expectation in the second copy in state $\sigma$. It contracts this right norm by the square inequality above. The resulting Hermitian contraction misses the original square and has error
+\begin{equation}\label{e3}
+                    CN e^{C(s+1)}g_X^\theta .
+\end{equation}
+The same perimeter bound applies to the periodic seams when $s=L$. In that case the approximant is scalar.
+\end{proof}

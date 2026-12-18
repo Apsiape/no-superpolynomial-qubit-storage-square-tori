@@ -1,0 +1,35 @@
+\section{Separated islands can be removed one at a time}\label{islands}
+
+The operation in \lref{rec} lets us use the perimeter estimate once for each island, adding the errors. A sweep that removed the islands all at once would have to pay for their combined boundary.
+
+\begin{samepage}
+\begin{prop}[Island avoidance]\label{avoid}
+Take islands with the rectangular bounds of Section~\ref{recovery} and separation at least $30h$. In the coordinates of \eqref{e9}, for every Hermitian contraction $X$ and each such pattern there is a Hermitian contraction missing the union whose error from the rotated $X$ in the true rotated density is at most
+\begin{equation}\label{e21}
+               C N^2 e^{C h}g_X^\theta+C N^2 e^{-c h}.
+\end{equation}
+The constants here can depend on the fixed island size and rectangle count.
+\end{prop}
+\end{samepage}
+\begin{proof}
+It is enough to work with the islands enlarged by $h$ to leave room for the rotation at the end.
+
+For one enlarged island take $Y_*$ its further $h$-enlargement, $Z$ the next $h$ layers and $E$ the rest. Use \eqref{e5} to restore the cuts between $E,Z,Y_*$, writing $U,F$ for the factors. Each cut has $O(h)$ terms by the level counts. Truncate both generators at radius $h/100$. The unitary changes by at most $C_q h e^{-q h/110}$ by integrating between unitaries. In the right relative equation \eqref{e6} pay $e^{C h}$ for the entire retained evolution and inverse, with $C$ independent of $q$ by the unweighted factor sum. Thus both errors are at most $C e^{-c h}$ at a sufficiently large fixed rate. In the $U$ coordinates the state $\tau=U^\dagger\sigma U$ compares in order with that error to
+\[
+ G_Z \Omega_l \Omega_r G_Z,\quad
+ \Omega_l=G_E\widehat F_l\widehat F_l^\dagger G_E,\quad
+ \Omega_r=G_{Y_*}\widehat F_r\widehat F_r^\dagger G_{Y_*}
+\]
+with the partition divisor included in one end. The hatted lists separate by disjointness. Testing a visible unitary before the commuting exterior congruence costs $e^{C h}$ for the filter and inverse. This gives the island bound of Section~\ref{recovery} by averaging, also with $Y_*$ traced.
+
+Take the trace adjoint on observables of the operation in \eqref{e10} after discarding $Y_*$ on states, with $Y=Y_*$. Divide by $1+\eta$ and call the result $\mathcal P$. Its outputs avoid $Y_*$, it acts locally on $Z Y_*$, and
+\[
+ \|\mathcal P(I)-I\|\le C e^{-c h},\qquad
+                 \mathcal P^\dagger(\tau)\simeq_{C e^{-c h}}\tau .
+\]
+These follow by passing the order comparisons through the operation. It is subunital and contracts the right norm up to $1+C e^{-c h}$ by the square inequality. Choose a square of side $C h$ containing $Z Y_*$ and all the truncated rotation supports. By \eqref{e3} the rotated readout $U^\dagger XU$ is within $CN e^{C h}g_X^\theta+C e^{-c h}$ of a contraction on $E$, since the approximant commutes with the truncated rotation. For such a contraction $S$, $\mathcal P(S)=S\mathcal P(I)$ so its error is at most $C e^{-c h}$. The triangle inequality yields the same stated readout bound up to constants.
+
+Conjugate this operation back on input and output, replacing $U$ by $\widehat U$ in both conjugations. The change on contractions is $O(e^{-c h})$ in operator norm, also bounding the change in trace norm on the density by duality. This subunital map outputs operators missing the enlarged island, since $\widehat U$ misses it. It acts within its $3h$-neighbourhood. The maps for all enlarged islands have disjoint supports. Products of $m$ of them move $\sigma$ in trace norm by at most $Cm e^{-c h}$ by telescoping the adjoints and using contraction. Thus on $T$ of norm at most two the product output has right norm at most $\|T\|_\sigma+C\sqrt m e^{-c h/2}$. Telescope the product on $X$ by applying preceding maps to each individual difference on $X$, with $m\le N$. This gives the claimed bound in physical coordinates, reducing $c$.
+
+Finally rotate the resulting contraction and state by the common left coordinates of \eqref{e9} and average the operator off the original islands. Conjugating any unitary there back to the physical lattice approximates a test on the enlarged islands to $C_q N e^{-q h}$ by \eqref{e4}. Its commutator with the physical approximant therefore costs at most twice this. The averaging loses at most that error. This proves \eqref{e21}, reducing $c$ again if needed. All gradients in this estimate are evaluated in the original state.
+\end{proof}

@@ -1,0 +1,94 @@
+\section{Main results}\label{results}
+\subsection{Arbitrary encodings and the whole channel}
+Theorem~\ref{arbitrary} allows any initial preparation. Theorem~\ref{breaking} controls the whole channel after a longer wait. For inputs dominated by the Gibbs state, \tref{simulator} applies from unit time.
+
+\begin{mainthm}{D}{Arbitrary encodings}\label{arbitrary}
+Under Assumptions~1 and~2 with either reference generator, there is a finite $b$ depending only on $\beta$ and the local bounds such that every CPTP qubit encoder and every CPTP decoder satisfy
+\[
+ F(T)\le \tfrac12+\frac1{2N}+O(N^{-8})\qquad(T\ge N^b).
+\]
+The implicit constant and starting size may also depend on $c$ and the fixed reference parameters.
+\end{mainthm}
+
+\begingroup\relpenalty=10000
+\begin{mainthm}{F}{Entanglement breaking on square tori}\label{breaking}
+Under Assumption~1, take $b$ from \tref{arbitrary} as in \stref{choicesD}. For all sufficiently large $N$ we have the following bounds.
+\begin{itemize}[leftmargin=2.4em]
+\item[\rm(D)] Under Assumption~2 with either reference generator, every propagator of duration $T\ge N^{b+2}$ is within $O(N^{-7/2})$ in diamond norm of an entanglement-breaking channel, and within $O(N^{-7/8})$ of one fixing $\sigma$. For each fixed $a_*>0$ both errors can be made at most $\exp(-N^{a_*})$ at and after a larger polynomial time.
+\item[\rm(X)] For either unperturbed generator of \stref{exact} the propagator itself is entanglement breaking at and after a polynomial time. With a Gibbs-stationary Markov addition this holds from the end of any unit interval satisfying Assumption~4 after a polynomial prefix, whose length may depend on $P$.
+\end{itemize}
+\end{mainthm}
+
+\endgroup
+The approximation in part~(D) is uniform over inputs and ancilla dimensions. The starting size and comparison constants may depend on the fixed bath parameters. Part~(X) uses the jumps of the specified generators, including the zero-frequency jumps in the Davies case.
+
+\begin{samepage}
+\begin{mainthm}{E}{A common entanglement-breaking channel}\label{simulator}
+Under Assumptions~1 and~2 with the linewidth reference generator, for each $T\ge1$ there is a Gibbs-preserving entanglement-breaking channel $\mathcal B_T$ such that
+\[
+ \big\|((T_{T:0}-\mathcal B_T)\otimes\id_d)(\rho)\big\|_1
+ \le 2C d^{3/2}\sqrt m\,N^{b_E}T^{-\lambda}
+\]
+for every ancilla dimension $d$ and every joint state $\rho$ with system marginal at most $m\sigma$. The positive exponents $b_E,\lambda$ depend only on $\beta$ and the local bounds. The constant $C$ may also depend on $c$ and $a$.
+\end{mainthm}
+
+\end{samepage}
+Here $m$ can be exponentially large. At later times \tref{breaking}(D) removes both $m$ and the ancilla factor and permits either reference generator.
+
+\subsection{Thermal encodings and equilibrium observables}
+The proof for thermal encodings isolates the incompatible slow observables that superpolynomial storage would require. Its time exponent is chosen separately.
+
+\begin{mainthm}{A}{Storage time}\label{storage}
+Under Assumptions~1 and~3 there is a finite $K$, depending only on $\beta$ and the local bounds, such that for each $\delta>0$ there is $N_0(\delta)$, depending also on the parameters of the dissipation and locality bounds, with
+\[
+       F(t)<\tfrac12+\delta \qquad (N\ge N_0(\delta),\ t\ge N^K)
+\]
+for every Hamiltonian in the class of \stref{class}, every thermal encoding, every bath satisfying Assumption~3 and every decoder.
+\end{mainthm}
+
+The next two statements concern only the Hamiltonian and temperature. The first tests a pair of observables and the second chooses a measurement before the observable is specified.
+
+\begin{mainthm}{B}{Thermal commutators}\label{pair}
+Under Assumption~1, for some $\theta>0$ and each $p>0$ there are $C_p,a_p<\infty$ such that all Hermitian contractions $X,Y$ satisfy
+\[
+ \|[X,Y]G\|_2\le C_p N^{a_p}(g_X+g_Y)^\theta+C_pN^{-p}.
+\]
+The exponent $\theta$ is independent of $p$. Only the local bounds and $\beta$ enter besides $p$.
+\end{mainthm}
+
+Thus almost-invariant observables have negligible mutual commutator in thermal norm. Corollary~\ref{purepower} removes the additive error by changing exponents.
+
+\begin{mainthm}{C}{A common measurement basis}\label{basis}
+Under Assumption~1, at each size there exists an orthonormal basis $(e_i)$ of the system such that, with $w_i=\|G e_i\|^2$ and
+\[
+ \mathcal Q(X)=\sum_i |e_i\rangle\langle e_i|\,
+            \frac{\langle Ge_i,XGe_i\rangle}{w_i},
+\]
+every Hermitian contraction satisfies $\|(X-\mathcal Q(X))G\|_2\le C N^{\zeta_C} u(X)^\nu$ for $C,\zeta_C,\nu>0$ depending only on the local bounds and $\beta$.
+\end{mainthm}
+
+The dual channel measures in this basis and prepares $Ge_i/\sqrt{w_i}$ on outcome $i$. It fixes $\sigma$ exactly. The basis may depend on the full Hamiltonian. The argument gives no efficient implementation.
+
+\subsection{Dependence of the bounds}
+In the table, local data means $\beta,d_0,r,J,z$. The powers are implicit. Section~\ref{generators} fixes the Gaussian parameter $a$. The power of $N$ and the starting size may depend on different parameters.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+Constant & Meaning & Where fixed & Depends on\\
+\midrule
+$b$ & Time power for D and F(D) & \lref{powerD} (\S\ref{choicesD}) & Local data\\[3pt]
+$N_0,C$ in D & Starting size and error constant & \stref{choicesD} and end of \stref{extension} & Local data, $c$ and reference parameters\\[3pt]
+$K$ & Time power for A & \stref{powerA} & Local data\\[3pt]
+$N_0(\delta)$ & Starting size for A & \stref{powerA} & Local data, $\delta$ and parameters of Assumption~3\\[3pt]
+$s_0,\alpha,\theta$ & Short time, interpolation and commutator powers & \stref{exponents} & Local data\\[3pt]
+$\xi$ & Gradient rate & \pref{rate} & Local data\\[3pt]
+$a_p,C_p$ & Loss and prefactor in B & Order of choices in Theorem B (\S\ref{powerB}) & Local data and $p$\\[3pt]
+$\zeta,\theta'$ & Pure power estimate & Corollary~\ref{purepower} & Local data\\[3pt]
+$\zeta_C,\nu$ & Powers in C & Appendix~\ref{onebasispf} & Local data\\[3pt]
+$b_E,\lambda$ & Powers in E & \stref{powerE} & Local data\\[3pt]
+$C$ in E & Error constant & \stref{commonchannel} & Local data, $c$ and $a$\\
+\bottomrule
+\end{tabular}
+\end{center}

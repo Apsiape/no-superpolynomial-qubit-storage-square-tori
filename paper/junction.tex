@@ -1,0 +1,46 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\def\darkcell{sea!52!black!58}
+\def\lightcell{black!6}
+\begin{scope}
+\foreach \i in {0,...,3} \foreach \j in {0,...,2} {
+ \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+ \ifnum\parity=0 \fill[\darkcell] (1.14*\i,1.14*\j) rectangle ++(1.14,1.14);
+ \else \fill[\lightcell] (1.14*\i,1.14*\j) rectangle ++(1.14,1.14);\fi
+}
+\draw[step=1.14,black!70] (0,0) grid (4.56,3.42);
+\foreach \i in {1,2,3} \foreach \j in {1,2} {
+ \draw[fill=white] (1.14*\i-.09,1.14*\j-.09) rectangle ++(.18,.18);}
+\node at (.57,.57) {$A$};\node at (1.71,.57) {$B$};
+\draw[densely dashed,thick] (3.24,.96) rectangle (3.60,1.32);
+\draw[black!55] (3.6,1.32)--(5.58,3.42) (3.6,.96)--(5.58,0);
+\node at (2.28,-.45) {\textbf{Trim} the corners};
+\end{scope}
+\begin{scope}[shift={(5.58,0)}]
+\fill[\darkcell] (0,0) rectangle (3.42,3.42);
+\fill[\lightcell] (0,1.71) rectangle (1.71,3.42) (1.71,0) rectangle (3.42,1.71);
+\draw (0,0) rectangle (3.42,3.42) (0,1.71)--(3.42,1.71) (1.71,0)--(1.71,3.42);
+\draw[fill=white] (.855,.855) rectangle (2.565,2.565);
+\draw[dashed] (.4275,.4275) rectangle (2.9925,2.9925);
+\node at (1.71,1.94) {$\Xi_i$};
+\node at (1.71,1.50) {centre};
+\node at (.98,.64) {$A_i$};\node at (2.44,.64) {$B_i$};
+\node at (1.71,-.45) {\textbf{Split} the centre};
+\end{scope}
+\draw[thick,->] (9.22,1.71)--(10.16,1.71);
+\begin{scope}[shift={(10.4,0)}]
+\fill[\darkcell] (0,0) rectangle (3.42,3.42);
+\foreach \i in {0,2.96} \foreach \j in {0,2.96} {
+ \fill[white] (\i,\j) rectangle ++(.46,.46);}
+\draw (0,0) rectangle (3.42,3.42);
+\draw[fill=white,thick] (.84,1.15)--(1.15,1.15)--(1.15,.84)--(2.27,.84)--(2.27,1.15)--(2.58,1.15)--(2.58,2.27)--(2.27,2.27)--(2.27,2.58)--(1.15,2.58)--(1.15,2.27)--(.84,2.27)--cycle;
+\draw[dashed,thick] (.58,.89)--(.89,.89)--(.89,.58)--(2.53,.58)--(2.53,.89)--(2.84,.89)--(2.84,2.53)--(2.53,2.53)--(2.53,2.84)--(.89,2.84)--(.89,2.53)--(.58,2.53)--cycle;
+\foreach \a in {0,90,180,270} {
+ \draw[->,thick] (1.71,1.71) ++(\a:1.07) -- ++(\a+180:.52);}
+\node at (1.71,1.71) {hole};
+\node at (1.71,-.45) {\textbf{Recover} from the band};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, dark ($A$) and light ($B$) cells have sides between $600h$ and $900h$. White squares mark trimmed corners. Middle, the junction $U_i$ (dashed on the left) has regions $A_i$ and $B_i$ outside the centre $\Xi_i$. The radii of $U_i$, the dashed trial square and $\Xi_i$ are $80h$, $60h$ and $40h$, respectively. A joint weight supplies separate centres for the two colours. Right, the decoder keeping $A$ fills a missing $B$ cell from the band inside the dashed outline. The other decoder reverses the colours. Both marginals share one reference (\stref{extension}).}\label{picture}
+\end{figure}

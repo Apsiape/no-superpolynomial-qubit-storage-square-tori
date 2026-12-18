@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+ stage/.style={draw=sea!70!black,fill=sea!5,rounded corners=2pt,align=center,minimum height=1.22cm,minimum width=4.28cm,inner sep=4pt},
+ link/.style={->,line width=.7pt,black!75}]
+\node[stage] (tools) at (0,0) {Local tests and geometry\\\S\S\ref{contact}--\ref{records}};
+\node[stage] (pair) at (5.22,0) {Commutators \textbf{B}\\\S\S\ref{transport}--\ref{conclusion}};
+\node[stage] (store) at (10.44,0) {Thermal storage \textbf{A}\\\S\S\ref{contact}, \ref{conclusion}};
+\node[stage] (basis) at (5.22,-1.95) {One basis \textbf{C}\\\S\ref{measurement}, Appendix~\ref{onebasispf}};
+\node[stage,fill=rust!5,draw=rust] (sim) at (10.44,-1.95) {Near-equilibrium \textbf{E}\\\S\ref{commonchannel}};
+\node[stage] (patch) at (0,-3.9) {Entropy and patches\\\S\S\ref{entropy}--\ref{patches}};
+\node[stage] (ext) at (5.22,-3.9) {Two outputs and \textbf{D}\\\S\ref{extension}};
+\node[stage,fill=rust!5,draw=rust] (eb) at (10.44,-3.9) {Entire channel \textbf{F}\\\S\ref{commonchannel}};
+\draw[link] (tools)--(pair);
+\draw[link] (pair)--(store);
+\draw[link] (pair)--(basis);
+\draw[link] (basis)--(sim);
+\draw[link] (patch)--(ext);
+\draw[link] (ext)--(eb);
+\draw[link] (tools.south) -- (patch.north);
+\draw[link] (0,-2.92) -| (ext.north);
+\fill (0,-2.92) circle (1.4pt);
+\end{tikzpicture}
+\caption{Arrows indicate which estimates each proof uses. Theorems~\ref{arbitrary} and~\ref{breaking} share the two-output construction. The final Bell test is needed only for \tref{arbitrary}.}\label{dependencies}
+\end{figure}

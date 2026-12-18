@@ -1,0 +1,129 @@
+\section{Fractional powers control the state on an open patch}\label{patches}
+
+We need a factorisation of the actual amplitude $\psi=\sqrt\rho$. The plan is to swap a patch with a thermal duplicate while the power of the state is still small. The cut identity gives the completed swap a longer strip of bounded conjugations than we have for its constituent factors. Lemmas~\ref{prefixD} and~\ref{pathboundD} control the swap and the error along its path. Lemma~\ref{openD} gives the factorisation with an unrestricted exterior.
+
+\subsection{Junction and island patches}
+Use $h=\lceil D\log(2N)\rceil$ with $D\ge1$ fixed below. Take the checkerboard of \stref{exterior}, with cell sides in $[600h,900h]$ and counts divisible by 200. We use two lists of patches $P$.
+
+\paragraph{Junctions.}
+Use each $U_i$ of radius $80h$. Delete its perimeter terms and, inside the isolated square, the cuts separating $\Xi_i$ of radius $40h$ and the four quadrants. Restore the internal cuts while isolated, then the perimeter. We write $B_{\rm col}$ for the second colour to distinguish it from a norm bound below.
+
+\paragraph{Islands.}
+For a side with no whole-block loss in \stref{records}, erase the opposite trimmed colour and the $U_i$ at its lost positions. Use the islands $I$ of \stref{transport}, without the forced loss. A connected group of lost vertices has at most four members, since a connected five would span at most eight index steps per coordinate and meet at most four blocks. Merging with the incident erased cells leaves islands separated by $30h$. For each root there are only boundedly many connected subsets of size at most four in the bounded-degree graph. The side determines the adjoining erased cells. Including isolated cells, the list of possible islands thus has size $O(N)$ even though there may be many more loss patterns.
+
+We write $I^{+j}$ for the $j$-neighbourhood. Set
+\[
+ Y=I^{+2h},\qquad Z_b=I^{+3h}\setminus Y,\qquad
+ P=Y\cup Z_b,\qquad E=P^c .
+\]
+Delete both boundaries of $Z_b$ and restore them together in one path. This is the island geometry of \lref{rec}, with distance levels $h,2h$ measured from $I^{+h}$. Enlarging a union of rectangles enlarges its constituent rectangles. Thus both lists have patches in squares of side $C_{\rm geo} h$, with $O(h)$ perimeter and internal crossing terms. The constants are fixed before $D$.
+
+Figure~\ref{figpatches} identifies the boundaries opened on each list.
+\input{patchfig}
+
+\subsection{A swap and its thermal conjugate}
+For one patch let $\Kth_0$ be the Hamiltonian after the deletions. Tensor in an isolated duplicate of the cut patch with normalised Gibbs half $g=e^{-\Kth_{P,0}/2}/\|e^{-\Kth_{P,0}/2}\|_2$. Include its unchanged Hamiltonian in $\Kth_0,\Kth$ and every intermediate Hamiltonian. On this system use $\rho\otimes g^2$ in $E_z$.
+
+Operators on the duplicate have zero error, and each original error has unchanged norm since $\|(g^2)^z\|_{1/s}=1$ for $\Re z=s$. The swap $S$ with the duplicate commutes with $\Kth_0$.
+
+By \eqref{e5}, with $U,F$ trivial on the duplicate,
+\[
+ e^{-\Kth/2}=U e^{-\Kth_0/2}F,\qquad
+ U=U_{\rm per}U_{\rm ang},\quad F=F_{\rm ang}F_{\rm per}
+\]
+in the two-stage case, with just one pair of factors for an island. We set $W=USU^\dagger$. Using $e^{\Kth/2}U=F^{-1}e^{\Kth_0/2}$ and $U^\dagger e^{-\Kth/2}=e^{-\Kth_0/2}F$ gives
+\begin{equation}\label{extra}
+ \widetilde W:=\mathcal T_{1/2}(W)=F^{-1} S F .
+\end{equation}
+
+\begin{lem}[Short conjugations of the patch swap]\label{prefixD}
+For either patch geometry and the paths above, $W$ and $\widetilde W$ both have norm $\le C e^{C h}$ after conjugation by $e^{u\Kth}$ for $|u|\le u_0$. This bound also holds for prefixes of the paths defining $W$.
+\end{lem}
+\begin{proof}
+Imaginary parts of $u$ cost nothing.
+\paragraph{Short conjugations.}
+For any intermediate Hamiltonian, even after permuting sites between copies, the commutator series of \lref{central} on at most $m_1$ sites has $j$th derivative at zero bounded by $(2m_1 I_0 J_0)^j j!$ times the initial norm. Thus short conjugation costs at most two. For two such Hamiltonians $\Kth',\Kth''$ differing by a sum of such terms of total strength $v_*$, the derivative of $e^{u\Kth'}e^{-u\Kth''}$ has left generator $e^{u\Kth'}(\Kth'-\Kth'')e^{-u\Kth'}$. This product and its inverse have norm at most $e^{2|u|v_*}$.
+
+\paragraph{Boundary and deleted terms control the sweep.}
+Exchange sites in row order in the containing square, skipping missing sites. Each prefix permutes the two copies on part of the patch. Terms fully exchanged with a matching duplicate cancel in the difference of Hamiltonians. Only the row front with its step, the perimeter and the deleted internal terms can contribute. Their total strength is $O(h)$ by range and incidence. Comparing with the permuted Hamiltonian proves the bound on each prefix. Each site swap has a bounded expansion in site basis operators by \lref{swap}.
+
+\paragraph{Real evolution in a cut Hamiltonian.}
+In a restoration stage write $\Kth_\lambda=\Kth_{\rm in}+\lambda V$, $0\le\lambda\le1$. Both $V$ and $\Kth-\Kth_\lambda$ have summed strength $O(h)$. For $\epsilon=\pm1$ and every $t\ge0$ the unitary
+\[
+ C_\epsilon(t)=e^{i\epsilon t\Kth}e^{-i\epsilon t\Kth_\lambda}
+\]
+has left generator $i\epsilon\alpha_{\epsilon t}(\Kth-\Kth_\lambda)$. Inserting $e^{\mp u \Kth_\lambda}$ on the two sides of the second real evolution bounds the conjugated path and inverse by the two short comparisons, uniformly in $t$. To build the inverse at $t$ by left multiplication use $C_\epsilon(t-v)C_\epsilon(t)^{-1}$ for $0\le v\le t$. Its generator is the negative reversed one and its prefixes satisfy the product bound. For every real $t$, choosing $\epsilon$ for its sign gives
+\begin{equation}\label{transportD}
+ e^{it\Kth_\lambda}V e^{-it\Kth_\lambda}
+       = C_\epsilon(|t|)^{-1}\alpha_t(V) C_\epsilon(|t|).
+\end{equation}
+
+\paragraph{The cut paths.}
+Use $L_\lambda=A(\ad_{\Kth_\lambda})V$ and $R_\lambda=B(\ad_{\Kth_\lambda})V$ of \eqref{e5} for the left and right generators. They integrate $i\int_0^t e^{iv\Kth_\lambda}V e^{-iv\Kth_\lambda}dv$ against $k_0(t)$ and $-k_0(t+i/2)$ respectively. After short conjugation in the $\Kth_\lambda$ frame each costs $O(h)$, since real motion commutes with this conjugation and both kernels have every exponential moment.
+
+It is important to integrate the paths in that frame. For real $|u|\le u_0$ differentiate
+\[
+ e^{u\Kth_\lambda}U_\lambda e^{-u\Kth_{\rm in}},
+       \qquad e^{u\Kth_{\rm in}}F_\lambda e^{-u\Kth_\lambda}.
+\]
+The respective left and right generators are the conjugated generators just bounded, plus
+$(\partial_\lambda e^{u\Kth_\lambda})e^{-u\Kth_\lambda}$ and $e^{u\Kth_\lambda}(\partial_\lambda e^{-u\Kth_\lambda})$. These extra terms are opposite signed integrals of $e^{v\Kth_\lambda}V e^{-v\Kth_\lambda}$ from zero to $u$, also of norm $O(h)$. Integration costs $e^{Ch}$ for both paths and inverses. Changing frames at the ends costs at most another $e^{Ch}$. This also bounds prefixes of the reversed left paths and all fixed products above, including \eqref{extra}.
+\end{proof}
+
+\subsection{Propagating the short-power error}
+Let $B_*=N^\chi$ bound the preceding single-patch norms and fixed partial products, step counts, coefficient sums in local expansions and sums of local terms, for sufficiently large $N$. We specify $\chi$ in \stref{extension}. Real integration times are unrestricted.
+
+\begin{lem}[Propagation along a cut]\label{pathboundD}
+With the conventions above and the single-site estimate of \lref{removeD}, for $S_0=m_1+30$ and every real $v$,
+\begin{equation}\label{pathD}
+ \|E_{s+iv}(W)\|_{1/s}
+       \le C B_*^{4S_0} e^{C|v|}\mathcal I^s .
+\end{equation}
+\end{lem}
+\begin{proof}
+For $z=s+iv$ a path of successive left unitary increments $A_j$ with prefixes $Y_j=A_jY_{j-1}$, $Y_0=I$, satisfies
+\[
+ \|E_z(Y_n)\|_{1/s}
+ \le\sum_{j=1}^n\|E_z(A_j)\|_{1/s}\|\mathcal T_z(Y_{j-1})\|.
+\]
+This follows from the product rule and unitary invariance. For $Y'=A Y$ with $A$ skew-adjoint the derivative of the error is $A E_z(Y)+E_z(A)\mathcal T_z(Y)$. Integrate the second term against the unitary propagator. In either case one pays for the largest prefix and the length. Multiplying all prefix bounds would lose the polynomial estimate.
+
+Apply \eqref{bareD} to each local expansion, including the site swaps at time zero. The generator of $C_\epsilon(t)$ has error at most $C B_* e^{C(|v|+t)}\mathcal I^s$ by expansion of the local difference, since words have bounded length and each conjugated factor costs at most two. Both paths in \eqref{transportD} now cost at most an extra $B_*|t|$. With $\alpha_t(V)$ between them the product still costs only a fixed power of $B_*$ times $C(1+|t|)e^{C(|v|+|t|)}\mathcal I^s$. In the left generator the time cost is integrable over the entire real line since
+\[
+ \int_{\mathbb R}|k_0(t)|\int_0^{|t|}(1+u)e^{Cu}\,du\,dt<\infty .
+\]
+Apply the path bound to $U_\lambda$ and its reversed inverse, then combine the stages and the sweep. Only strip bounds for $F$ and $F^{-1}$ are used. Their errors are never propagated.
+
+Along any branch of the construction a local word uses at most $m_1$ levels, the sums and phases at most three more. The echo path, its two products in \eqref{transportD}, integration and the left unitary path use five, with at most four further products for the stages and $W$. The sweep uses one path after local expansion. At each level a binary product costs at most $2B_*$, a sum at most $CB_*$ and a whole path at most $B_*^2$ or $B_*|t|$ for the echo. The time factor is integrated before the next path. These bounds imply \eqref{pathD}.
+\end{proof}
+
+\subsection{Returning to the square root}
+\begin{lem}[Open-patch interpolation]\label{openD}
+For either patch and the bounds of Lemmas~\ref{prefixD} and~\ref{pathboundD}, let $\psi=\sqrt\rho$ on the original registers. Then
+\begin{equation}\label{halfD}
+ \|W(\psi\otimes g)-(\psi\otimes g)\widetilde W\|_2
+ \le C B_*^{4S_0+1}\mathcal I^{s\vartheta},
+ \qquad \vartheta=\frac{u_0}{1/2+u_0-s}.
+\end{equation}
+If the right side is at most $N^{-p_0}$, there is an exterior matrix $Z$ including both indices of the ancilla with $\|Z\|_2\le B_*$ and
+\begin{equation}\label{onepatch}
+ \|\psi-U(g\otimes Z)F\|_2\le B_*^2 N^{-p_0}.
+\end{equation}
+The same rotation from \lref{kmsD} works for all patches.
+\end{lem}
+\begin{proof}
+Set $x_+=1/2+u_0<1$. By \eqref{extra}, for all real $v$,
+\[
+ \|E_{x_++iv}(W)\|_{1/x_+}
+ \le 1+\|\mathcal T_{u_0}(\widetilde W)\|\le 1+B_* .
+\]
+Interpolate from $s$ to $x_+$ at $1/2$ using the analytic dual of \eqref{shortinter} with target $1/2$. Multiply the scalar test by $e^{(z-1/2)^2}$ to absorb the vertical growth in \eqref{pathD} and apply the strip rule. With $\psi=\sqrt\rho$ on the original registers this gives \eqref{halfD}.
+There is no dependence on the smallest eigenvalue of $\rho$.
+
+Suppose the right side is at most $N^{-p_0}$. Multiply on the left by $U^\dagger$ and on the right by $F^{-1}$. With $D_P=U^\dagger\psi F^{-1}$, \eqref{extra} gives
+\[
+ \|[S,D_P\otimes g]\|_2\le B_*N^{-p_0}.
+\]
+Multiply by $S$ on the right and contract the duplicate with its Hilbert--Schmidt unit vector $g$. The swap exchanges both indices of the patch, so the two terms become $D_P$ and $g\otimes Z$, where $Z=(\langle g|\otimes I)D_P$ in vector notation. Thus $\|Z\|_2\le B_*$ and \eqref{onepatch}.
+The matrix $Z$ includes both indices of the ancilla. This estimate holds in the one rotation chosen in \eqref{lineform}, without further time averaging.
+\end{proof}

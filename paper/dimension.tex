@@ -1,0 +1,122 @@
+\section{The geometric estimates depend on dimension}\label{dimension}
+
+The comparison in Lemma~\ref{davies}, the entropy argument through \eqref{bareD} and the final Bell test do not require a plane. Theorem~\ref{arbitrary} uses the plane to control the moving boundary in \stref{patches}, to divide the system in \stref{extension} and to recover across the intervening bands. Theorem~\ref{simulator} inherits all its dimensional dependence from \tref{basis}, through \eqref{e40}. Theorem~\ref{breaking} uses the plane only for the two-output estimate \eqref{twoD}.
+We first compare classical storage and the effect of dropping stationarity. Corollary~\ref{three} and \pref{four} give higher-dimensional tests. We then calculate the geometric costs of the sweep on a surface.
+
+\subsection{Classical order and the role of the Gibbs state}
+Alicki and Horodecki \cite[abstract]{ah06} state a no-go theorem for storing quantum information in equilibrium systems at any positive temperature, by a second-law argument without a dimensional restriction. Alicki et al.\ \cite{ahhh} find exponentially long relaxation times for dressed qubit observables in the four-dimensional toric code. Yoshida \cite[Sections 3.1--3.2, Theorems 4--5]{yoshida} uses the geometry of logical operators and an energy-barrier argument against self-correction in two- and three-dimensional translation-invariant stabilizer models.
+The bound on degeneracy there is uniform over all side lengths for a fixed translation rule \cite[Eqs.~(14)--(15)]{yoshida}. The Hamiltonian class here allows the local terms to change with the side length.
+
+\paragraph{A classical magnet.}
+Suppose $\Kth$ is diagonal in a product basis. Include the rank-one site diagonal projectors in each orthonormal list. Their contribution at $x$ is
+\[
+           2\sum_{i,j\,:\,i_x\ne j_x}\sigma_j |X_{ij}|^2.
+\]
+Thus $\|X-X_{\rm diag}\|_\sigma^2\le g_X/2$, and likewise for $Y$. In $XY-X_{\rm diag}Y_{\rm diag}$ write $X(Y-Y_{\rm diag})+(X-X_{\rm diag})Y_{\rm diag}$. Here $X$ contracts on the left and $Y_{\rm diag}$ commutes with $G$ and contracts on the right. Reversing the order gives a commutator bound $\sqrt{2g_X}+\sqrt{2g_Y}$ since the diagonal parts commute. A low-temperature Ising magnetization sign has zero off-diagonal part however long it persists. Its variance need never be small.
+
+\paragraph{The Gibbs hypothesis.}
+A general full-rank density need not have a bounded local logarithm. We used short local conjugations by that logarithm in \eqref{e1}--\eqref{e2}. The derivative \eqref{e5}, the cut echoes, and both contour identities \eqref{e15} and \eqref{e19} use Gibbs half exponentials. For arbitrary encodings short thermal conjugations enter \eqref{bareD} and the extra strip in \eqref{extra} comes from the Gibbs cut identity. The extension argument applies to the specific factorisations in rotated coordinates. Arbitrary overlapping entangled marginals need not admit any such extension.
+
+\subsection{The number of patch types}
+Consider the three classes of pieces before record losses. The $x$ readout must avoid one colour, the $y$ readout the other, and both must be able to avoid a bounded group of junctions in a forced comparison. The two reconstructions in \stref{extension} need the same two colours and separate junction neighbourhoods, even without the forced comparison. Each class consists of separated pieces of diameter $O(h)$ at $h=O(\log N)$. Thickening the lattice sites to closed unit cubes gives a cover of the continuous torus of multiplicity at most three, since pieces of the same class remain separated. At a trimmed corner the three classes meet.
+
+We give the Lebesgue covering-dimension argument for this setting. On rescaling to unit side, restrict the cover to a fixed Euclidean $d$-simplex in a chart. The pieces have diameter tending to zero. Each nonempty restriction must miss some facet for large $L$, since the maximum of the distances to the facets has strictly positive minimum on the simplex. Give each piece the label of a vertex opposite one such missed facet. On an arbitrarily fine triangulation label each vertex by any covering piece containing it. Its label belongs to the minimal face containing that vertex.
+
+For completeness, the number of fully labelled small simplices is odd. In dimension zero this holds directly. In dimension $d$ count incidences with small facets carrying exactly labels $0,\ldots,d-1$. Interior facets count twice and boundary contributions are odd by induction on the face opposite $d$. A small simplex contributes once if fully labelled, twice if it has exactly those $d$ labels, and zero otherwise. This proves the parity claim. For a fixed finite closed cover pass to a sequence of triangulations with mesh tending to zero, for example iterated barycentric subdivisions (each diameter is at most $d/(d+1)$ times its predecessor by comparing barycentres of nested faces). Take a subsequence with the same $d+1$ pieces at the labelled vertices and a common limiting point. These distinct closed pieces meet there. Hence $d+1\le3$. A line already admits two alternating classes of intervals. This restriction on the cover gives no storage criterion by dimension alone.
+
+\subsection{The three-dimensional test}
+The crystal in \cite[Theorem B]{crystal} tolerates small translation-invariant changes of prescribed range at $1\le\beta\le2$. For other low-temperature 3D constructions see \cite[Theorem 3.16]{bdl}, \cite[Theorem 7.5]{hayden} and \cite[Theorem 11]{yuan}. Compare rapid Davies thermalisation of Haah's cubic code \cite[Theorem 1.1]{sccw} and heat-bath dynamics without local stabilizer redundancies \cite[Theorem 1]{yin}.
+
+\begin{cor}[Failure in three dimensions]\label{three}
+For $1\le\beta\le2$, the crystal construction \cite[Theorem B]{crystal}, v1.0.1, implies that our \tref{pair} fails on cubic tori with $N=L^3$ even for commuting interactions.
+\end{cor}
+\begin{proof}
+Summing \eqref{local} over sites bounds the total cb norm above radius $v$ by $K_0 N e^{-\mu v}$, and the entire sum by $K_0N$. Every propagator fixes $\sigma$, so these bounds suffice for \cite[\S1.3, Theorem B and Eq.~(1)]{crystal}. Use a single qubit, allowed by its smaller-register clause. We can realise the dissipation bound explicitly. In the linewidth reference generator with an orthonormal site basis, every jump involves only terms incident to its site by commutation. Its norm is bounded by the Gaussian representation. Each $J_l^\dagger J_l$ has bounded support, so applying the correction multiplier involves only the bounded list incident to that support, with bounded dimension and hence bounded norm. This proves \eqref{local} and \lref{form} gives \eqref{floor}. Take the perturbation zero in the cited theorem. The diamond error bound $Ce^{-cL^{\eta_{\rm cr}}}$ through $\exp(cL^{\eta_{\rm cr}})$ implies a fixed excess for large $L$. By \pref{rate} we get $g\le e^{-c'L^{\eta_{\rm cr}}}$ and a commutator bounded below along a sequence. Taking $p=1$ contradicts the proposed estimate.
+\end{proof}
+
+\subsection{A four-dimensional pair}\label{planes}
+Alicki, Horodecki, Horodecki and Horodecki \cite[Eqs.~(44), (46) and Sec.~V]{ahhh} dress toric-code observables by functions of the syndrome. We compute the gradients of such dressed planes in our convention.
+
+On a periodic four-dimensional cubic lattice of side $L$ put a qubit on each plaquette, grouping the six positive-orientation plaquettes at a vertex into one site. Here $\mathfrak{j}$ denotes a dimensionless coupling. Set
+\[
+ {\Kth}=-\mathfrak{j}\left(\sum_e A_e+\sum_c B_c\right),
+\]
+where $A_e$ multiplies Pauli $X$'s on faces incident to edge $e$, and $B_c$ multiplies Pauli $Z$'s on the boundary of a unit three-cube $c$.
+For stacks under independent single-face Davies--Metropolis noise see \cite[Theorem B]{free}. Perturbations of the model are treated in \cite{lmf,dlv,ylkr}.
+
+\begin{prop}[Dressed planes]\label{four}
+For this interaction and sufficiently large fixed $\mathfrak{j}$ there are Hermitian unitaries $X,Y$ such that $g_X+g_Y\le C L^4 e^{-cL}$ and $\|[X,Y]G\|_2=2$.
+\end{prop}
+\begin{proof}
+ A star and cube share zero or two faces so all terms commute. For a primal 2-chain $P$ and dual 2-chain $Q$, use $Z(P), X(Q)$ on the corresponding qubits. Chains and intersection counts are modulo two. The syndrome of $Z(P)$ is $\partial P$ on edges, that of $X(Q)$ is $\partial Q$ on dual edges. This follows by counting anticommutations. Closed planes $P_0$ along coordinates 1,2 and $Q_0$ along dual coordinates 3,4 intersect once. Their Pauli operators commute with every check and anticommute with one another.
+
+Each syndrome species has law proportional to $e^{-2\mathfrak{j}|s|}$ on boundaries of 2-chains. Indeed the all-plus space is nonempty by applying all the star projectors to the all-zero vector, whose overlap is positive. In any simultaneous eigenspace a relation between star operators forces the corresponding parity constraint on their signs. The star incidence matrix maps plaquette flips to edge signs over the binary field. Orthogonality to the kernel of its transpose is membership in its image, by rank and nullity. Likewise for the cubes. All pairs of allowed syndromes are reached by Pauli unitaries from all-plus, with equal multiplicities. This proves the law.
+
+For clarity, a 1-cycle in the torus bounds exactly when its four winding parities vanish. Split the even graph into closed walks. Interchange consecutive steps in different coordinates by adding the boundary of their elementary square, then cancel backtracks. Full turns parallel to one axis at different base points differ by boundaries of strips. The remaining parity of full turns is measured by crossings of a coordinate seam, which vanish on each square boundary. Within a lifted box the same sorting argument fills each closed walk there, since interchanging neighboring perpendicular steps stays in its coordinate box. In particular a connected even component of fewer than $m=\lfloor L/1000\rfloor$ edges has a filling in a box of diameter at most $2m+2$ around any of its vertices, by lifting its edge traversal. Fix one such filling for each small component as a function of that component alone.
+
+The probability of any component of at least $m$ edges is at most $C e^{-cL}$ for large $\mathfrak{j},L$. In fact the union of \emph{all} such components is itself a boundary since the small ones separately bound. For a specified union of size $s$, deletion gives an injection into the allowed syndromes, saving weight ratio $e^{-2\mathfrak{j}s}$. There are at most $L^4 8^{2j}$ connected edge sets of $j$ edges, by encoding each with a walk of its doubled edges from a root (join closed trails until all edges have been used). For the union use at most $2^s$ compositions and at most $s/m$ components. The sum over $s\ge m$ is bounded by a geometric tail with ratio $128 L^{4/m} e^{-2\mathfrak{j}}<1/2$ eventually. Apply this to both species.
+
+For each check sector $s$ choose a Pauli correction $E_s$ made of the two sums of component fillings if both species are small, and any Pauli giving the syndrome otherwise. Define the two dressed operators on that sector by conjugating the two bare planes by $E_s$. Explicitly, writing $\Pi_s$ for the sector projector, put
+\[
+ X=Z_d=\sum_s E_s Z(P_0) E_s^\dagger\Pi_s,\qquad
+ Y=X_d=\sum_s E_s X(Q_0) E_s^\dagger\Pi_s .
+\]
+Each is just the corresponding bare plane with a sector-dependent sign. These are Hermitian unitaries with commutator norm two on every unit vector. They also anticommute individually with the opposite \emph{bare} plane.
+
+A single-site Pauli $T$ changes only a bounded number of syndrome edges near one point. If all components before the change have fewer than $m$ edges, every touched component lies in a lifted box of radius $m+O(1)$ about that point. To ensure use of the fixed small-component rule also after the change, one may require the same good event at both endpoints. Its failure probability stays $O(e^{-cL})$ since changing a bounded number of checks changes probabilities by a bounded ratio. Unchanged components cancel. On the good event $E_{s'}^\dagger T E_s$ is, up to phase, two closed 2-chains supported in a box of diameter at most $10m+O(1)$. Each commutes with the complementary bare plane. Indeed move the plane by unit translations to miss the box, each move adding a boundary of a layer of three-cubes, primal or dual, hence a product of checks commuting with the closed chain. Thus the dressed operators intertwine $T$ exactly on these sectors. The exceptional sectors cost at most four in squared norm. Summing over a normalised Pauli basis gives
+\[
+ g_X+g_Y\le C L^4 e^{-cL},\qquad \|[X,Y]\sqrt{\sigma}\|_2=2 .
+\]
+Orthogonality gives basis independence. For the finitely many small sizes use any anticommuting Pauli pair and increase $C$.
+\end{proof}
+
+\paragraph{From the planes to a thermal encoding.}
+To apply the test to \tref{arbitrary} we want storage under complete coupling on the \emph{grouped sites}. The single-face comparison of \cite[Theorem B]{free} concerns a different list. Use the two dressed involutions in \pref{four} as $P_1,P_3$ and take $P_2=iP_1P_3$. They commute with $\Kth$. The product rule and commutation with $G$ give $g(P_j)\le CL^4e^{-cL}$ also for $j=2$. Identifying the two eigenspaces of $P_3$ by $P_1$ exhibits the system as $\mathbb C^2\otimes\mathcal H'$ with $P_j$ the Pauli matrices on the qubit. Hence $\sigma=I/2\otimes\sigma'$. Encode by adjoining $\sigma'$ and decode by tracing out $\mathcal H'$.
+
+For the complete exact component $\LL$ alone the Lindblad product rule and stationarity give, for $P=P_j$,
+\[
+ -2\Re\tr\sigma P\LL(P)
+    =\kappa\sum_{A,w}r(w)\|[A_w,P]G\|_2^2\le\kappa g(P).
+\]
+Indeed the grouped commutators for a given $A$ are orthogonal at distinct gaps since $[H,P]=0$. The generator is self-adjoint in the right inner product $\tr\sigma X^\dagger Y$. Pair opposite gains using $A_w\sigma=e^{\beta w}\sigma A_w$ and $r(w)=e^{-\beta w}r(-w)$. Each loss matrix commutes with $\sigma$. The spectrum is nonpositive by contraction. Thus $e^{-x}\ge1-x$ in the spectral measure gives $\tr\sigma P e^{t\LL}(P)\ge1-\kappa t g(P)/2$. Each dissipator preserves the zero-gap space since its two jump factors carry opposite gaps. A drift by $H$ vanishes there. Expanding the Bell test now gives
+\[
+ F(t)=\tfrac14\left(1+\sum_{j=1}^3\tr\sigma P_j e^{t\LL}(P_j)\right)
+       \ge 1-Ct L^4 e^{-cL}.
+\]
+This is exponential storage under a bath satisfying \eqref{averaged} on the grouped sites. Together with the thermal encoding in Corollary~\ref{three} it rules out the conclusions of Theorems~\ref{arbitrary}--\ref{breaking} in these dimensions. Take $d=2,m=1$ in \tref{simulator}. In \tref{breaking} even an $o(1)$ diamond error as $L$ grows would give score at most $1/2+o(1)$ uniformly over encoders and decoders. Thus the same examples lower bound the time to approximate entanglement breaking, and hence to exact breaking, by the respective storage times.
+
+\subsection{A cylinder cannot be avoided}
+
+Run the square geometry in directions 1,2, leaving 3,4 outside the partition, with their actual couplings. Each trimmed island now contains an entire dual 3,4 plane at some transverse position, including the fixed offsets from grouping plaquettes. Translate the dual plane there. It still anticommutes with the dressed primal readout $Z_d$ and commutes with $G$. If $T$ avoids the island, the translated unitary $U$ commutes with $T$. Therefore
+\[
+ 2=\|[Z_d,U]G\|_2=\|[Z_d-T,U]G\|_2\le 2\|(Z_d-T)G\|_2.
+\]
+Thus the approximation error is at least one, even without the contraction requirement. It also works after the change of coordinates in \eqref{e9} since the left rotations for commuting restorations are the identity.
+
+\subsection{Costs on a surface}
+For commuting restorations $A(0)=0$ and $B(0)=-1/2$ in \eqref{e5}. Summing over deleted checks $S$ gives the right filter $F=\exp(\mathfrak{j}\sum S/2)$. The factors can be taken on their original supports. Even here the estimates for a line fail on a surface.
+
+\paragraph{Local conjugation.}
+On a flat grid cut take edges parallel to the cut whose incident faces have base sites on both adjacent layers. For each such crossing star choose a face whose $Z$ flips it. Space the choices more than twice the interaction diameter apart. Their product $T$ flips at least $n$ deleted checks for $n$ choices. Acting on a simultaneous all-plus unit vector gives $\|F^{-1}TF\|\ge e^{\mathfrak{j}n}$. Inside a radius-$j$ ball in the flat part one can pack $n\ge cj^3$ choices for $1\ll j\ll h,L$. This contradicts the linear exponent in \eqref{e7} for this geometry.
+
+\paragraph{Junctions.}
+Extrusion multiplies the root counts per transverse bin by order $L^2$. The short direct cut of the shortened sector now admits $n\ge c\ell_h L^2$ separated choices. On the all-plus vector the ratio of full to retained squared filters is at least $e^{\mathfrak{j}n}$. Hence the $C\ell_h$ exponent in the second line of \eqref{e32} cannot hold uniformly. In the ordinary trial, deleting the ray checks to leave a clean band also removes at least this many checks. Test the relative weight on the all-plus vector and on its image under $T$. The ratio of its extreme eigenvalues is at least $e^{2\mathfrak{j}n}$, so a scalar multiple bounded above by the parent cannot guarantee a lower fraction larger than $e^{-2\mathfrak{j}n}$. The axis points in the echo estimate also extend to planes. Truncating at distance of order $1+|t|$ now gives a general log norm budget of order $L^2(1+|t|)$, although particular commuting echoes can simplify.
+
+\paragraph{The sweep.}
+A cut of length $h$ extruded along directions 3 and 4 has order $hL^2$ crossing terms. The short-time operator norm used to prove \eqref{e2} can incur this cost in the exponent. To see it, write $\Kth_2$ for the doubled dimensionless Hamiltonian, $\Kth'_2$ for its conjugate by the partial swap across such a flat interface and $\Omega$ for a product of two all-plus ground vectors of energy $E$ in total. Each of the separated crossing stars just chosen has expectation zero after the partial swap. Indeed a cube through the edge, extending in the normal and a second tangential direction, meets the star in two faces on opposite sides (choose the normal direction towards the adjacent layer). For example, at an edge based at $x$ along axis 2, with the cut normal to axis 1 between $x-\hat e_1$ and $x$, take the $1,2,3$ cube based at $x-\hat e_1$. The two common faces have bases $x-\hat e_1$ and $x$. The cube check on one copy thus anticommutes with the split star. The other checks cannot lower the energy below their individual minima. Thus $\langle \Kth'_2\rangle_\Omega-E\ge c\mathfrak{j}hL^2$ for a flat portion of length comparable to $h$. Jensen's inequality in the spectral measure gives
+\[
+ \|e^{s_0\Kth'_2}e^{-s_0\Kth_2}\|\ge
+       e^{s_0(\langle \Kth'_2\rangle_\Omega-E)}\ge e^{c s_0 \mathfrak{j} hL^2}.
+\]
+The reverse comparison has the same norm by the swap. The partition functions agree. These are costs of specific comparisons. The cylinder test above gives a lower bound on the actual approximation error.
+
+\subsection{The boundary cost alone cannot explain the failure}
+Consider a genuine box of side $h$ in spatial dimension $d_{\rm sp}$, as opposed to a cylinder. The prefix comparison in \stref{patches} can cost $\exp(O(h^{d_{\rm sp}-1}))$. For example take the commuting interaction $\Kth=-\mathfrak{j}\sum_x Z_x Z_{x+\hat 1}$ with $\mathfrak{j}>0$. Start the system all plus and the isolated duplicate box all minus, retaining every internal bond. Exchange half an even box in slices normal to axis 1. Across the interior front $h^{d_{\rm sp}-1}$ bonds in each copy go from satisfied to unsatisfied. No bond lowers its energy. For the prefix $S'$ and total Hamiltonian $\Kth_2$ of this pair, testing on the initial vector gives
+\[
+ \|e^{u\Kth_2}S'e^{-u\Kth_2}\|\ge \exp(4u \mathfrak{j} h^{d_{\rm sp}-1})\qquad(u>0).
+\]
+This is a cost of the estimate even for a classical system.
+
+Suppose the only change in the proof were a larger single-patch cost, with the same fixed number of powers of that cost in \eqref{halfD} and the local comparisons, and with the reconstruction errors in \eqref{twoD} still available at $h\asymp\log N$. This supposes in particular that the truncation errors still offset the inverse norms. A cost $\exp(O(\log^2 N))$ would then give an $\exp(O(\log^2 N))$ time ceiling in either dimension. Indeed the entropy factor is a fixed positive power of $CN^2/T$ and can absorb any fixed power of this cost by increasing the constant in the time exponent. The boundary cost for boxes has this scale in three dimensions and $\exp(O(\log^3 N))$ in four. Under the same supposition even the latter time ceiling contradicts exponential storage in four dimensions, just as the former contradicts the crystal in three.
+
+The geometric inputs themselves must change. The three separated classes are impossible for $d_{\rm sp}\ge3$. The proofs of \lref{rec} and \pref{junction} count roots along lines in \eqref{e7}, \eqref{e11}, \eqref{e13}, \eqref{e23} and \eqref{e32}. The surface examples show the failure of the linear conjugation and junction bounds. Extending the planar partition through the extra directions instead runs into the cylinder obstruction in four dimensions.

@@ -1,0 +1,81 @@
+\section{Local tests control the variance on independent lines}\label{lineproof}
+
+We give a right-norm proof for noncommuting lines. Related results already give rapid mixing or a uniform gap on chains. For commuting Davies dynamics see Bardet et al.\ \cite[Theorem 1]{rapid} and Kochanowski et al.\ \cite[Theorems 1.1 and 5.3]{kacr}. For noncommuting chains Bergamaschi and Chen \cite[Lemma III.4 and Theorems V.1, VI.1]{bc} give a KMS commutator gap for single-site Pauli tests and compare it to their sampler. Chen, Ding and Lu \cite[Theorem 3.2]{cdl} give size-independent entropy decay for the Gaussian KMS sampler in their chain setting. In the common setting the right-norm variance estimate below also follows from the KMS commutator gap by running the imaginary-time comparison of \stref{thermalsection} backwards, from $\beta/4$ to zero. We give the direct argument to cover arbitrary bounded site dimensions and the two bath conventions with the same cut estimate.
+
+\begin{proof}[Proof of the variance bound for \pref{bounded}]
+We write $\Kth=\beta H_{\rm line}$, $W=e^{-\Kth}$, $\|Z\|_W=\|Z\sqrt W\|_2$. We prove
+\[
+ \inf_{z\in\mathbb C}\|Z-zI\|_W^2
+       \le C\sum_{x,a}\|[F_{xa},Z]\|_W^2 .
+\]
+We adapt the residual transport and overlap recursion of \cite[Section 4, (17)--(20)]{sheet}. In a noncommuting line transport across a cut has a tail. The cost of truncating that tail must be small in the right norm.
+
+\paragraph{Imported one-dimensional locality.}
+We use the imaginary-time locality estimate of Araki \cite{araki} and P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite[Theorem 2.3 and \S2.3.1 of the preprint]{pgh}. For $|s|\le1$ and $O$ supported on an interval of length $l$, $e^{s\Kth}Oe^{-s\Kth}$ is a sum of operators $O_j$ on its $j$-enlargements with
+\[
+             \sum_{j\ge0}e^{bj}\|O_j\|\le C_b e^{C l}\|O\|
+             \qquad(b>0).
+\]
+To see the uniformity needed here, group the nested commutators by the number $k$ of steps that enlarge the interval hull. Each such step meets a bounded neighbourhood of an endpoint, costs a bounded sum of norms and adds at most $2r$ sites. An internal step costs at most $C(l+2rk)$. Summing internal steps and their interleavings in the exponential series bounds the weighted contribution by
+\[
+       \frac{(C|s|)^k}{k!}\exp(C|s|(l+2rk)+2brk)\|O\| .
+\]
+The sum converges for each $b$. On a ring follow the increasing arc until it fills the ring. This argument also gives the site estimate used in \stref{thermalsection}.
+
+\paragraph{Deleting a cut.}
+On an open chain remove all terms $V_c$ crossing a cut $c$ and put $\Kth'=\Kth-V_c$. Their total norm and initial interval length are bounded. The operator $B(s)=e^{-s\Kth'}e^{s\Kth}$ satisfies
+\[
+             B'(s)=B(s)e^{-s\Kth}V_c e^{s\Kth}.
+\]
+Products of terms centred at the cut use the maximum of their radii, so the exponentially weighted sums of norms are submultiplicative. The ordered series for $B$ and its inverse therefore have uniformly bounded sums at every fixed rate for $0\le s\le1$. Applying the half-time bounds to $B(1/2)^\dagger B(1/2)$ gives fixed $a_0>0$ and $0<\eta<1$ with
+\[
+     \eta W\le W_c:=a_0 e^{-\Kth'}\le W,\qquad
+     F_c=W_cW^{-1}=a_0 B(1).
+\]
+Truncate the latter expansion at radius $\ell$ to get $F_{c,\ell}$. Then
+\[
+          \|W^{-1/2}(F_c-F_{c,\ell})W^{1/2}\|\le C e^{-c_1\ell}.
+\]
+Indeed half-time conjugation of a radius $j$ term costs at most $C e^{C'j}$ by locality. Start with an expansion at rate larger than $C'+c_1$. This is precisely the bound on right multiplication by the tail in $\|\cdot\|_W$. The same order comparison opens a ring by deleting its seam terms, supported on a bounded arc. It suffices to treat the open chain.
+
+\paragraph{Angle across an overlap.}
+For an interval $I$ let $\cK_I$ be the matrices acting as identity on it tensored with arbitrary exterior matrices. Take $I=[p,q]$ covered by $I_1=[p,v]$ and $I_2=[u,q]$, with $h=v-u+1>0$. In the inner product $\tr X^\dagger YW$ take
+\[
+         X\in\cK_{I_1}\ominus\cK_I,\qquad
+         Y\in\cK_{I_2}\ominus\cK_I .
+\]
+For a nontrivial pair start with the cut after $k=u-1$. At each step $Y$ is centred off $\cK_I$ and uses sites of $I$ only through $k$. While $k\le v$ put
+\[
+        D_c=Y-\op{proj}_{\cK_I}^{W_c}Y,\qquad
+        Y'=Y-D_c F_c .
+\]
+In the product weight $W_c$ the projections avoiding the left and right parts of $I$ act on different operator factors. They commute and their product projects onto $\cK_I$. The left projection fixes $X$ and the right fixes $Y$. Thus $D_c$ is orthogonal to $X$ and $\cK_I$ in $W_c$. Since $F_c W=W_c$, $Y'$ preserves both the pairing with $X$ and the centring in $W$. Also $F_c W F_c^\dagger=W_c W^{-1}W_c\le W_c$, so
+\[
+ \|Y'\|_W^2\le\|Y\|_W^2-\|D_c\|_{W_c}^2\le(1-\eta)\|Y\|_W^2 .
+\]
+The last inequality compares squared distances to the same subspace.
+
+Replace $F_c$ by $F_{c,\ell}$ and recenter in $W$. This changes $Y'$ by at most $Ce^{-c_1\ell}\|Y\|_W$, since $\|D_c\|_W\le\eta^{-1/2}\|Y\|_W$. The new vector uses sites of $I$ only through $k+\ell+O(1)$. Centring subtracts an operator avoiding all of $I$. For large $h$ choose $\ell=\lfloor\sqrt h\rfloor$ and advance the cut by $\ell$ plus a fixed support allowance, always starting from the original weight. Each step contracts by a fixed factor less than one. There are at least $c_2\sqrt h$ steps. Summing the geometric pairing errors and bounding the final pairing by Cauchy--Schwarz gives
+\[
+            |\langle X,Y\rangle_W|
+         \le C e^{-c_3\sqrt h}\|X\|_W\|Y\|_W .
+\]
+
+\paragraph{Averaging overlaps.}
+We write $d_I$ for the distance of $Z$ to $\cK_I$. If the last angle bound is $\theta_h<1$, the sum of the two centred projections is at most $(1+\theta_h)I_{\rm op}$, by taking the squared norm of $(X,Y)\mapsto X+Y$. Apply this on $\cK_I^\perp$ to obtain
+\[
+             (1-\theta_h)d_I^2\le d_{I_1}^2+d_{I_2}^2.
+\]
+For $s=|I|$ large, average over at least $\sqrt s/4$ disjoint choices of overlap of length $\lfloor\sqrt s\rfloor$ in the middle half. Each child has length at most $4s/5$ and each site has mean multiplicity at most $1+4/\sqrt s$. Bounding each child distance by a constant times the sum of site costs in that child therefore multiplies the larger uniform constant by at most
+\[
+                  (1+4/\sqrt s)/(1-Ce^{-c_4 s^{1/4}}).
+\]
+Products over geometrically decreasing lengths above a large cutoff are uniformly bounded, by summing logarithms backwards. At bounded length delete all terms meeting $I$ by the half-time comparison above. In the resulting weight $I$ is tracial and independent. The site trace projections commute and the sum over the basis operators at $x$ of the squared commutator norms is $2d_x$ times the squared distance to the single-site avoiding space, by matrix-unit completeness. Comparing back starts the recursion. Taking the full interval proves the variance bound.
+
+\paragraph{Putting the lines together.}
+Normalise the line weights. In the product right Hilbert space the projections to scalars on distinct lines commute, and the complement of their product is bounded by the sum of their complements. Apply the line estimate by orthonormal expansion on the other factors. Single-factor basis operators tensored with identities occur up to bounded normalisation in a product site basis. The site imaginary-time bound holds by tensor products and bounded dimension. Since $\|ZG\|_2=\sK X$ and the means agree, \stref{thermalsection} gives
+\[
+                \sK{X-\tr(\sigma X)I}^2\le C\Db_0(X).
+\]
+Variance is invariant under the rotations in \eqref{averaged}, so this proves the centred triple inequality used in the proof of \pref{bounded}. In the flagged hopping example of \stref{discussion} each axis has its own flag and spin. Rows and columns are independent lines in exactly this sense, despite the obstruction to recovery of whole sites.
+\end{proof}

@@ -1,0 +1,31 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,line width=.6pt]
+% Two wires start at a Bell source. Only the lower wire enters the system.
+\draw (0,.12) -- (0,1.42);
+\fill (0,.12) circle (2.4pt) (0,1.42) circle (2.4pt);
+\node[anchor=east,align=right] at (-.18,.77) {Bell\\pair};
+\draw[->] (0,1.42) -- (10.85,1.42);
+\node[fill=white,inner xsep=8pt] at (5.38,1.42) {Isolated reference};
+\draw[->] (0,.12) -- (1.32,.12);
+\draw[->] (2.87,.12) -- (4.13,.12);
+\draw[->] (6.62,.12) -- (7.92,.12);
+\draw[->] (9.46,.12) -- (10.85,.12);
+\foreach \x/\word in {2.1/Encode,8.69/Decode}
+ {\draw[fill=black!5] (\x-.72,-.25) rectangle (\x+.72,.49);
+  \node at (\x,.12) {\word};}
+\node at (.65,-.29) {qubit};
+\node at (10.12,-.29) {qubit};
+\begin{scope}[shift={(4.54,-.38)},x={(.35cm,0cm)},y={(.076cm,.2cm)}]
+\fill[sea!8] (0,0)--(5,0)--(5,5)--(0,5)--cycle;
+\foreach \j in {0,...,5} {
+  \draw[black!70,line width=.35pt] (\j,0)--(\j,5) (0,\j)--(5,\j);
+  \foreach \k in {0,...,5} \fill[sea!65!black] (\j,\k) circle (1.12pt);
+}
+\end{scope}
+\node at (5.6,-.75) {Square torus in a heat bath};
+\draw[black!65] (11.02,-.06)--(11.02,1.6);
+\node[anchor=west,align=left] at (11.13,.77) {Bell\\test};
+\end{tikzpicture}
+\caption{Only the lattice connects encoder and decoder. The Bell test compares the decoded qubit with the isolated reference. A classical record scores at most one half.}\label{experiment}
+\end{figure}

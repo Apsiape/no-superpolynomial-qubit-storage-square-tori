@@ -1,0 +1,140 @@
+\subsection{Rare records under a quasi-local bath}\label{raresection}
+
+Under \eqref{local} an operation on a square of radius $v$ has rate at most $K_0e^{-\mu v}$, so most squares never record a useful error syndrome. We protect the bit on every square. A few reliable syndrome records suffice to choose between two phase corrections for the whole lattice.
+
+\begin{prop}[A prepared qubit under a quasi-local bath]\label{rare}
+At each fixed $0<\beta<\infty$, on all sufficiently large square tori of qubits with $H=0$, there are a time-independent translation-invariant bath, an encoding and time-dependent decoders with
+\[
+ \begin{aligned}
+ T_L&=\tfrac18\log\log N-\tfrac{13}{8}\log\log\log N+O(1),\\
+ F(t)&\ge1-\exp[-c(\log N)(\log\log N)]\qquad(0\le t\le T_L)
+ \end{aligned}
+\]
+for a fixed $c>0$. The bath is the complete Davies component of strength $\kappa=1/2$ plus a quasi-local Gibbs-stationary addition. The same generator satisfies \eqref{local} and \eqref{floor} with either reference convention and is reversible at the maximally mixed state.
+\end{prop}
+
+The rule may depend on size. Only the generator must respect translations. The error is $O(N^{-p})$ for every fixed $p>0$. The clock in \cite[pp.~3--4]{clock} controls a Hamiltonian. Ours identifies reliable records. Poisson histories of errors and recoveries are used in \cite[Sections 3--4]{sht}, and the reduction of syndrome-based quantum dynamics to classical processes for CSS codes is studied in \cite[Theorem 1]{doa}. The local dissipative rule in \cite{dst} gives diverging lifetimes in two dimensions without requiring Gibbs stationarity. Our dynamics is reversible at the maximally mixed state. Here a useful history has vanishing probability on a given block. The decoder always returns a qubit.
+
+\begin{proof}[Proof of \pref{rare}]
+Let the integer $q$ tend to infinity at fixed temperature. Errors are uniform in the block and input qubit. Set $u=\lceil\log q\rceil$ and choose
+\[
+ \begin{aligned}
+ T&=\log q,& n&=q^{10}u^{14},& k&=\lfloor n/(64q^2)\rfloor,
+      & d&=\lfloor k/(100u)\rfloor,\\
+ m&=q^2u^4,& D&=8\lceil\sqrt{mn}\rceil+1,& M_{\rm blk}&=2^{4mD}.
+ \end{aligned}
+\]
+We use $M_{\rm blk}$ blocks of side $D$, each with $m$ opportunities to record a syndrome in $n$ bits. We need
+\[
+ mD\sim8q^8u^{13}=o(n/q^2),\qquad m\log m=o(D).
+\]
+The first inequality will make the probability of a logical bit error smaller than $1/M_{\rm blk}$. The second makes extra jumps rarer than the prescribed sequence.
+
+\paragraph{An asymmetric code.}
+Work over $\mathbb F_2$. Use the first binary $(k+1)\times n$ matrix $B$ in row-major lexicographic order passing both tests below, where $A$ consists of the first $k$ rows of $B$.
+\[
+ |a^{\mathsf T}B|\ge n/4\quad(a\ne0),\qquad
+ Az\ne0\quad(0<|z|\le2d),
+\]
+where bars count nonzero entries. For independent fair entries each nontrivial row combination is uniform. Hoeffding's inequality gives failure probability at most $2^{k+1}e^{-n/8}$ for the first test. For the second use $2^{-k}(en/(2d))^{2d}$ by the binomial sum bound. Its logarithm is $-k\log2+(1/25+o(1))k$, since $\log(n/d)\sim2\log q$. Thus the search succeeds for large $q$.
+
+We write $v$ for the last row and $C_0\subset C$ for the row spaces of $A,B$. If a mask $x$ has independent flips of probability $(1-1/q)/2$, the chance that $|x+c|\le|x|$ for any nonzero $c\in C$ is bounded by
+\[
+          \epsilon_b=2^{k+1}e^{-n/(8q^2)}\le e^{-c_1 n/q^2}.
+\]
+Indeed at least half the positions in the support of $c$ must flip, of probability at most $e^{-|c|/(2q^2)}$. This works for $C_0$ too. Also a mask $z$ of weight at most $d$ is recovered uniquely by minimum weight from $Az$, by the second test. For cosets and preimages choose the lexicographically first minimum-weight mask ($0<1$). For nearest-word ties use the same rule on the error mask.
+
+The inner CSS code has basis
+\[
+ |b\rangle_{\rm in}=|C_0|^{-1/2}\sum_{a\in C_0}|a+bv\rangle,\qquad b=0,1.
+\]
+The $X$ checks from $C_0$ and $Z$ checks from $C^\perp$ commute and have total rank $n-1$. For a Pauli $X^xZ^z$ the $X$ checks in row order read $Az$ and the $Z$ checks specify $x+C$. These syndromes are definite on the entire erroneous code space, even with outside entanglement. Before the inner encodings use the outer repetition isometry $|\pm\rangle\mapsto|\pm\rangle^{\otimes M_{\rm blk}}$ in the $X$ basis.
+
+\paragraph{A reversible recording operation.}
+First take disjoint squares. In each, in row-major order, put $n$ data qubits, $m$ records of $n$ qubits each and $m+1$ clock registers of $n$ qubits each. They fit since $(2m+2)n\le D^2$. Initialise clock register zero to all ones, the other clocks and the records to all zeros. All spins undergo the same on-site noise.
+
+Let $P_x$ trace out one site and insert $I/2$. For Pauli operators including identity divided by $\sqrt2$ the dissipators sum to $2(P_x-\id)$. The only frequency is zero, so at $\kappa=1/2$ the on-site generator is $P_x-\id$. On each square add, on observables,
+\[
+ \mathcal M(O)=\frac{\lambda}{m}\sum_{j=1}^m(U_j O U_j-O),
+               \qquad \lambda=e^{-D}.
+\]
+The unitary $U_j$ swaps clock registers $j-1,j$ and adds the word $s^{\mathsf T}A$ modulo two to record $j$, controlled by the current data syndrome $s$ of the $X$ checks. The latter operation is $\sum_s\Pi_s\otimes X^{s^{\mathsf T}A}$ for their joint projections $\Pi_s$. The two operations commute, so $U_j$ is a Hermitian involution. The addition fixes the uniform state and has nonnegative dissipation in normalised Hilbert--Schmidt norm.
+
+The linewidth reference generator here has the basis operators themselves as jumps and zero correction. The on-site generator supplies $r_0=1/2,f_0=1$ in \eqref{floor}. Each frequency convention multiplies the list dissipator by the fixed positive number $|c_0|^2\int\gamma(\nu)e^{-2a\nu^2}\,d\nu$, so only $r_0$ changes. A square is a ball of radius $(D-1)/2$ in the stated metric and $\|\mathcal M\|_{\rm cb}\le2e^{-D}$. Together with the on-site cost at most two this gives \eqref{local} with $\mu=1$ and a fixed prefactor.
+
+\paragraph{The decoder interprets the records.}
+Represent the on-site noise by independent $X,Y,Z$ kicks of rate $1/4$ each. On each block use an independent Poisson process of rate $\lambda$ with independent uniform labels $j=1,\ldots,m$ for the $U_j$. The infinitesimal generator gives the stated evolution even for noncommuting kicks. On a time interval of length $s$ each net Pauli's bit and phase components separately have probability $(1-e^{-s})/2$ of being one. They can be correlated. The site processes are independent.
+
+On each history the data carry just the accumulated Pauli, up to an overall phase, and every ancillary register stays a basis string. Indeed after each Pauli the controlled addition acts at one definite syndrome independent of the logical input, hence only changes the record string. This induction holds for all schedules, including missed, repeated and unordered recordings. In particular the bit law on the data never depends on the recording times.
+
+At $T$ flag a block if a strict majority of the bits in clock register $m$ are ones. Use the $Z$ checks to correct by the minimum-weight mask in $x+C$, with probability of a wrong mask at most $\epsilon_b$. In a flagged block decode each record by nearest word in $C_0$ to recover an estimated syndrome. Prepend zero and append the actual final $X$ syndrome. For each consecutive difference take a minimum-weight preimage under $A$. Add these masks modulo two and apply the corresponding $Z$ correction. Their sum has the final syndrome by telescoping. In an unflagged block use just a minimum-weight preimage of the final syndrome.
+
+After inner decoding each block therefore carries a logical Pauli. If the bit mask was correct, only a phase can remain, since the residual mask belongs to $C_0^\perp$ and acts diagonally on the two cosets. The decoder has used neither the jump times nor an external record.
+
+\paragraph{The reliable flags.}
+Let $E$ be the event of exactly $m$ jumps with labels $1,\ldots,m$ in that order. Its probability is
+\[
+ p=e^{-\lambda T}\frac{(\lambda T)^m}{m!\,m^m}
+   =\exp[-(1+o(1))mD].
+\]
+Along any fixed swap schedule the last clock register came from one initial register, its bits following disjoint paths of duration $T$. They flip independently with probability $(1-1/q)/2$. The majority decision on their origin errs with probability at most $e^{-n/(2q^2)}=o(p)$. With at most $m$ swaps, register zero can reach $m$ only on $E$. By the Poisson series tail,
+\[
+         \Pr\{\text{more than }m\text{ jumps}\}/p
+              \le 2\lambda T m^m/(m+1)=o(1).
+\]
+Thus flags outside $E$ have probability $o(p)$ and a flag on $E$ has probability $p(1-o(1))$.
+
+Given $E$, times are uniform on the ordered simplex. We set $h=d/(4n)$. Each spacing, including either end, exceeds $h$ with probability $(1-h/T)^m$ by shifting the simplex. The logarithm of the union bound is at most
+\[
+       \log(m+1)-mh/T,\qquad
+       mh/T\sim\frac{u^3}{25600\log q}\sim\frac{u^2}{25600},
+       \qquad \log(m+1)=2\log q+4\log u+o(1).
+\]
+It tends to minus infinity. Conditional on such a schedule with all spacings at most $h$, each interval's phase mask has mean weight at most $nh/2=d/8$. The probability that any weight exceeds $d$ is at most $(m+1)(e/8)^d=o(1)$ by the binomial tail bound.
+
+On $E$ each record is used once. Conditional on the times and the data errors, the word in it is the correct syndrome word plus independent bit errors of probability $(1-1/q)/2$, since flips before the addition count just like flips after it. All records decode correctly except with probability at most $m\epsilon_b=o(1)$. Thus with conditional probability $1-o(1)$ the syndrome differences identify every interval phase mask. This includes phase errors due to $Y$ kicks.
+
+\paragraph{Unconditional decoding.}
+Measure $X_1X_i$ for $2\le i\le M_{\rm blk}$ on the inner outputs. With all bits correct this determines the residual phase pattern up to global complementation, without measuring either logical value. Choose the candidate with fewer ones on flagged blocks, correct it and invert the outer isometry. Make a fixed lexicographic choice on ties, including an empty flag set, and complete the decoding by a fixed preparation on any unused subspace. If a strict majority among flags have correct phases, the qubit and its reference correlations are recovered exactly.
+
+Call a flag good when $E$ and the sufficient phase conditions above hold. Good flags have probability $p(1-o(1))$, all other flags together $o(p)$. These classifications depend only on independent histories in separate blocks. For large $q$ use respective bounds $3p/4$ from below and $p/8$ from above. Binomial concentration bounds the probability of at most $M_{\rm blk}p/2$ good flags or at least $M_{\rm blk}p/2$ other flags by $2e^{-c_2 M_{\rm blk}p}$. For instance use $\mathbb E e^{sB}\le\exp[M_{\rm blk}b(e^s-1)]$ for a binomial count of parameter $b$ with $s=-\log(3/2)$ and $\log 2$ respectively. Separately charge all bit failures by $M_{\rm blk}\epsilon_b$. The resulting identity weight is at least
+\[
+          1-M_{\rm blk}\epsilon_b-2e^{-c_2 M_{\rm blk}p}\ge1-e^{-c_3 n/q^2},
+\]
+since $\log M_{\rm blk}=4(\log2)mD=o(n/q^2)$ and $\log(M_{\rm blk}p)\sim(4\log2-1)mD$. No independence of bit and phase errors is needed.
+
+\paragraph{Every large size.}
+Take the largest integer $q\ge3$ with $L\ge4D\lceil\sqrt{M_{\rm blk}}\rceil$. Place squares at the first $M_{\rm blk}$ origins in row-major order on a grid of $\lfloor L/(4D)\rfloor$ cells per axis of side $4D$, with any remainder blank. The logarithms of successive size thresholds have bounded ratio even across changes in $u$. Thus
+\[
+       \log N=\Theta(q^8u^{13}),\qquad
+       \log\log N=8\log q+13\log u+O(1),\qquad
+       n/q^2=\Theta((\log N)\log\log N).
+\]
+Inverting gives the stated $T_L=T$. For any earlier time the decoder can first apply the rest of the channel. Exceptional small sizes can use just the unperturbed bath.
+
+\paragraph{Removing the preferred origin from the generator.}
+In the template square $S$ let $P$ be the first $(2m+2)n$ positions used above and $M=S\setminus P$. For each displacement $a$ with $\|a\|_\infty<D$ put $M_a=M\setminus(a+P)$ and include $M_\varnothing=M$ for a blank window. All these sets have size at least $D^2-2|P|\ge D^2/2$. A proposed square meets at most one placed square, including across a seam.
+
+Choose signs $b_i$ on $M$, extended by $+1$ outside $S$, with
+\[
+    \sum_{i\in M_a} b_i b_{i-a}\le |M_a|/(4q)
+         \quad(a\ne0,\varnothing),\qquad
+    \sum_{i\in M} b_i\le |M|/(4q).
+\]
+The omitted positions make the second sign in each product well defined. For independent fair signs all sums have mean zero. Changing one sign affects at most two summands and changes a sum by at most four. The bounded differences inequality gives upper tail $e^{-cD^2/q^2}$ at the stated threshold. There are $O(D^2)$ tests. Take the first passing sign string in row-major order with $+1$ before $-1$. Prepare those signs as $Z$ eigenvalues in each placed square and use $+1$ for blank space.
+
+Run the same proposal process at every translated square. For observed marker signs $y_i$ use the diagonal predicate
+\[
+                 \sum_{i\in M_a} b_i y_i\ge |M_a|/(2q)
+                     \quad\text{for every }a\text{ including }\varnothing .
+\]
+Apply $U_j$ controlled by this predicate and identity otherwise. The predicate acts off $P$, so each operation is still a Hermitian involution. The total generator is translation invariant. Each site meets $D^2$ templates with combined cb norm at most $2D^2e^{-D}$, bounded by a constant times $e^{-(D-1)/2}$. The dissipation bound and reversibility are unchanged.
+
+Couple this dynamics to the disjoint process using common site kicks and proposal times, ignoring unplaced proposals and omitting the control in the disjoint process. In that process marker and blank sites carry basis signs, independent at each fixed time $t$ with means equal to their initial signs times $e^{-t}$. Proposal times are independent of these kicks. At a placed origin every test has mean $e^{-t}|M_a|\ge |M_a|/q$ up to time $T$. Its failure probability is at most $e^{-cD^2/q^2}$ by Hoeffding's inequality.
+
+At a wrong origin use just the test for the displacement $a$ of the placed square, or the blank test if none meets the proposal. Its mean is at most $e^{-t}|M_a|/(4q)$ and its chance of passing at most $e^{-cD^2/q^2}$. This test avoids the whole translated data, record and clock region $a+P$. When it fails the predicate vanishes on the state regardless of the other positions, even if those are in superposition. Hence the two evolutions agree until a discrepancy on the disjoint histories. The expected number of proposals is $N\lambda T$. A union bound gives discrepancy probability at most
+\[
+          C N\lambda T D^2 e^{-cD^2/q^2}\le e^{-c' n/q^2},
+\]
+because $D^2/q^2\ge64mn/q^2$ and $\log N=O(mD)$. This proves \pref{rare}.
+\end{proof}

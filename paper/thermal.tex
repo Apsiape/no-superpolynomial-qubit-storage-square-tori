@@ -1,0 +1,77 @@
+\section{Thermal storage time is size-independent on lines and commuting tori}\label{thermalsection}
+
+For thermal encodings we follow three correlations forwards from the encoder and backwards from the decoder. On a commuting square torus a classical variable may carry one unit of their total squared norm. On independent lines even that contribution decays.
+
+\begin{prop}[Thermal encodings on tori and lines]\label{bounded}
+On the square tori of \stref{class}, assume \eqref{averaged} with either reference generator. For every thermal encoding, every decoder and $T\ge0$,
+\[
+ \begin{aligned}
+ F(T)&\le \tfrac12+\tfrac12 e^{-T/C}
+       &&\text{for commuting interactions},\\
+ F(T)&\le \tfrac14(1+3e^{-T/C})
+       &&\text{for independent interacting lines}.
+ \end{aligned}
+\]
+Here the lines are open chains or rings with bounded local data and possibly noncommuting interactions within each line. Lines may cross on separate tensor factors, with boundedly many factors per site. The constant $C$ depends only on the fixed local, temperature and bath bounds. The bath need not factor over the lines.
+\end{prop}
+
+In particular both bounds apply to the filtered dissipation bound and to the complete exact Davies component with any Gibbs-stationary Markov addition. On commuting square lattices the latter already has a thermal lifetime bound $2(\log 2)C_\beta/\delta^2$ by \cite[Theorem A, (6)]{sheet}. Here the time at excess at least $\delta$ is at most $C\log(1/(2\delta))$, with a different constant. The second bound rules out any positive excess once $T\ge C\log 3$.
+
+\begin{proof}[Proof of \pref{bounded}]
+Let $A_i(v)$ be the forward coefficients in \eqref{pauli} and $Y_i(v)=T_{T:v}^*R^*P_i$ the observables of the final decoding pulled back to $v$. Both triples obey $\|\sum_i a_i B_i\|\le1$ for every real unit vector $a$. Moreover $\tr\sigma A_i=0$ by the reference marginal. Write
+\[
+ S(B)=\sum_{i=1}^3\sK{B_i}^2,\qquad
+ D_v(X)=-\Re\langle X,\LL_v X\rangle_{\rm KMS}.
+\]
+By Schatten H\"older, $S(A),S(Y)\le3$. The state coordinate map $X\mapsto GXG$ identifies the forward generator with the KMS adjoint of $\LL_v$, whereas $Y_i'=-\LL_vY_i$. Thus \eqref{score} and differentiation give
+\[
+ \begin{aligned}
+   4F(T)-1&=\sum_i\langle A_i(v),Y_i(v)\rangle_{\rm KMS},\\
+   S(A)'&=-2\sum_i D_v(A_i),\qquad
+   S(Y)'=2\sum_i D_v(Y_i)
+ \end{aligned}
+\]
+with derivatives almost everywhere. Suppose for all such direction-bounded triples that
+\[
+                     S(B)\le1+C\sum_i D_v(B_i).
+\]
+Then $S(A)-1$ from the left and $S(Y)-1$ from the right are bounded above at the midpoint by $2e^{-T/C}$. Cauchy--Schwarz gives the first score bound. If instead the constant term can be dropped for centred triples, $S(A(T))\le3e^{-2T/C}$, and pairing at the end gives the second.
+
+\paragraph{A reduction for the thermal question.}
+Even on a general square torus, if $D_v\ge c\,\Db_*$ for a fixed KMS-symmetric Markov generator's form, some instant has $\sum_i\Db_*(A_i)\le3/(2cT)$ for $T>0$. Use the encoding up to that instant and absorb the remaining evolution into the decoder. These are admissible channels and the encoding remains thermal. Insert the symmetric semigroup for duration $s$ between them. Spectral calculus with $(1-e^{-x})^2\le x$ and the score identity bound the change by
+\[
+                    \tfrac14\sqrt{3s\sum_i\Db_*(A_i)}.
+\]
+Taking $s$ a sufficiently small fixed multiple of $c\delta^2 T$ preserves at least half a margin $\delta$. This applies to the corresponding unperturbed reference generator for a filtered dissipation bound by \lref{form}. For the complete Davies component take its symmetric dissipator, since a stationary addition has nonnegative form by \stref{rotation}. Pairing opposite gaps gives KMS symmetry and the decoder can undo a commuting Hamiltonian drift.
+
+More generally, under \eqref{averaged} the same integrated bound holds for the average of the summed reference costs. Choose one time and one common rotation with cost at most that bound, allowing arbitrarily small slack. Rotate all three $A_i$ and $Y_i$ together. The rotation is a unitary conjugation preserving $\sigma$ and the score, so the new encoder and decoder are admissible. Apply the same insertion argument. By Lemma~\ref{davies}, diverging thermal lifetimes at fixed excess under exact Davies with additions would therefore give diverging thermal lifetimes for the unperturbed linewidth generator. This is a comparison of existence with adjusted time and margin.
+
+\paragraph{The filters control the site gradients.}
+Suppose we have the following uniform imaginary-time estimate for the orthonormal site operators.
+\[
+             \sup_{x,a,\,|u|\le\beta/2}\|e^{uH}F_{xa}e^{-uH}\|\le M .
+\]
+We show for $Z=\sigma^{1/4}X\sigma^{-1/4}$ and either convention that
+\[
+  g(Z)\le C\sum_{x,a}\sK{[F_{xa},X]}^2\le C'\Db_0(X).
+\]
+This is a linear comparison. Compare Bergamaschi and Chen \cite[Theorem VI.1]{bc} for their Gaussian chain sampler.
+
+To prove it, take the direct sum $f(t)=([F_{xa}(t),X])_{xa}$ of KMS spaces. As in \lref{obs}, expand $i[H,F_{xa}]$ into products of a bounded number of nearby site operators with bounded coefficient sum. Each operator occurs in only boundedly many expansions. The product rule, Cauchy--Schwarz and summation give $\|f'(t)\|\le C\|f(t)\|$. Indeed left and right multiplications cost the operator norms after conjugation by $\sigma^{1/4}$ and $\sigma^{-1/4}$ respectively. Real evolution preserves these bounds. The estimate also holds along $F\mapsto e^{uH}Fe^{-uH}$, $0\le u\le\beta/4$, using the hypothesis at $u\pm\beta/4$. Gronwall on this segment proves the first inequality since
+\[
+ \|[F,Z]G\|_2=\sK{[e^{\beta H/4}Fe^{-\beta H/4},X]}.
+\]
+
+For the second inequality, if $f(0)\ne0$ project $f(t)$ along its initial unit direction and divide by $\|f(0)\|$. The resulting scalar $b(t)$ has $b(0)=1$ and $|b(t)|+|b'(t)|\le Ce^{C|t|}$. The two Gaussian observations in the proof of \lref{obs} apply to this scalar by \eqref{integral}. Each has squared integral bounded below on its compact rectangle, by exactly the same compactness argument. Otherwise a locally uniform limit with value one at zero would have vanishing Gaussian convolution on an interval, or vanishing Fourier transform after Gaussian weighting on an interval. Entire continuation and Fourier uniqueness exclude both. Projection is contractive and now there are no surrounding words, so $\Db_0(X)\ge c\|f(0)\|^2$. When $f(0)=0$ the comparison is immediate.
+
+\paragraph{Commuting interactions.}
+Only terms incident to a site operator enter its imaginary-time conjugation. For the static estimate we use \cite[Eq.~(21), p.~10]{sheet}, v1.0.1, \href{https://doi.org/10.5281/zenodo.25182642}{doi:10.5281/\allowbreak zenodo.25182642}. In our notation it gives a rank-one dephasing $\Delta$ in a common energy basis such that
+\[
+                 \|(Z-\Delta Z)G\|_2^2\le C_s g(Z)
+\]
+for every operator, including the generally non-Hermitian $Z$ above. Dephasing commutes with the change of coordinates and is an orthogonal projection in the KMS norm. Hence $\sK{X-\Delta X}^2\le C\Db_0(X)$. At each diagonal entry the three real values of a Hermitian triple satisfying the direction bound form a vector of length at most one. Weighting by the Gibbs probabilities gives $S(\Delta B)\le1$. Orthogonality now gives the required triple inequality for $\Db_0$. A common rotation preserves $S$ and the direction bound, so averaging and using \eqref{averaged} proves the commuting case.
+
+
+
+For independent lines, Appendix~\ref{lineproof} proves the centred variance bound and verifies the imaginary-time hypothesis used above. The same differential inequalities give the second case.
+\end{proof}

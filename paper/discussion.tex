@@ -1,0 +1,89 @@
+\section{Strip costs and constructions for prepared qubits}\label{discussion}
+
+We first count the bonds cut in a strip construction. We then give two ways of protecting a prepared qubit. Fast nonlocal swaps use classical bits stored in magnets. Proposition~\ref{rare} uses rare local records and a translation-invariant generator.
+
+The cost of preparing a thermal state and the cost of recovering its missing regions are related. Hastings \cite[Eq.~(2), pp.~2--4]{hastings} treats thermal circuit triviality on two-dimensional commuting systems. Hwang and Jiang treat qubit plaquettes \cite[Theorems 18 and 39]{hj}, requiring no classical qubits and a nonempty boundary in Theorem 18, and Assumption 38 in Theorem 39. Brand\~ao and Kastoryano \cite{bk} patch under clustering and a Markov hypothesis. Chen and Rouz\'e \cite[Corollary III.3]{cr} obtain a squared logarithm in the exponent for preparation under uniform clustering in 2D. We examine how a squared logarithm arises when one recovers strips.
+
+\paragraph{A strip argument incurs two costs.}
+Suppose one removes alternating winding strips by bisection, restoring each erased region $A$ from a collar $B$ while leaving its exterior $C$ untouched. One possible recovery input is the Fawzi--Renner bound \cite[Theorem 5.1, (102)]{fr}. In nats the achievable root fidelity $\|\sqrt\rho\sqrt{\rho_{\rm rec}}\|_1$ is at least $\exp[-I(A:C|B)/2]$. If the error bound is polynomial in $N$ times $e^{-cw}$, a width $w$ proportional to $\log N$ suffices for any fixed inverse power. If each transverse cut costs $e^{O(w)}$ and costs multiply down a branch of depth $O(\log N)$, the resulting allowance is $\exp(O(\log^2 N))$.
+
+\paragraph{A lower bound on the number of bonds cut.}
+There is an example where the squared logarithm persists even with irregular partitions. Give each site a separate flag and spin for each axis. A bond in a positive coordinate direction contributes \mbox{$|10\rangle\langle01|+|01\rangle\langle10|$} on the two corresponding spins to $\Kth$ if the flag at its starting site is one, and zero otherwise. Partition whole sites into two colours. For each colour suppose a region $U$ containing it permits recovery of that erased colour from the rest of $U$, leaving $U^c$ untouched, with root fidelity for the full state bounded below uniformly by a positive constant. Partition each $U$ by a tree down to leaves of diameter $O(\log N)$, charging each split the original nearest-neighbour bonds between its children. In at least one of the two trees some branch costs $\Omega(\log^2 N)$ bonds.
+
+Consider one row or column, using just its own spins and flags. We write $d$ for the shortest distance along it from an erased site to $U^c$, ignoring lines missing either end. Relax the task on this line. Erase only the erased endpoint spin $A$, leave only the other endpoint spin $Q$ inaccessible and allow the map to use all remaining factors $B$ on the line, including the flags. The target is still the full line state on $ABQ$. The original task on that line is at least as hard, since the extra inputs can be discarded or left untouched as appropriate.
+
+The flags isolate this path as an open segment with probability at least $(1+e)^{-d-2}$. Prescribe the $d$ active bonds and two inactive neighbours. Each flag change costs at most one in log partition function by the bond norm, even conditional on all other flags. Since the flags in $B$ are classical, $I(A:Q|B)$ averages the conditional values. Each is nonnegative, and on this event the remaining spins outside the path factor out.
+
+For the isolated path put $n=d+1$, let $h_n$ be its adjacency matrix and $P=(I+e^{h_n})^{-1}$. The Jordan--Wigner transformation gives number-preserving hopping with one-particle matrix $h_n$. For a contiguous interval $D$, its entropy is
+\[
+ \tr\big[-P_D\log P_D-(I-P_D)\log(I-P_D)\big]
+\]
+with $P_D$ the principal submatrix. Indeed the spin strings to the left cancel in number-preserving moments and all other charged moments vanish. Peschel \cite[Eqs.~(8)--(12)]{peschel} gives the reduced density matrix of a free-fermion Slater determinant in terms of its correlation matrix. To apply this to the thermal interval, occupy the orthonormal columns of $\left(\begin{smallmatrix}\sqrt P\\ \sqrt{I-P}\end{smallmatrix}\right)$ as a Slater determinant on doubled modes. In an eigenbasis of $h_n$ tracing the added modes leaves independent Bernoulli occupations with means $(1+e^{\lambda})^{-1}$ at energy $\lambda$, exactly the Gibbs state. Restriction to $D$ gives independent occupations in the eigenbasis of $P_D$, yielding the displayed entropy.
+
+Here are details of the exponential lower bound. Use
+\[
+ (1+e^x)^{-1}-1/2=-2\sum_{j\ge0}\frac{x}{x^2+\pi^2(2j+1)^2},
+\]
+obtained by pairing opposite frequencies in the Fourier series at zero of the antiperiodic extension of $e^{-xt}$ on $(0,1)$, with midpoint value $(1-e^{-x})/2$. For $a=\pi(2j+1)$ the determinant of $h_l+iaI$ is $i^l D_l$ where $D_0=1,D_1=a,D_l=aD_{l-1}+D_{l-2}$. The inverse of $h_n+iaI$ has entry $(1,s)$ equal to $(-1)^{1+s}i^{-s}D_{n-s}/D_n$ by cofactors. Taking real parts shows $P_{1s}$ has sign $(-1)^{s/2}$ at even $s$, with magnitude at least $e^{-Cn}$ from $a=\pi$ alone since $1\le D_n\le(1+\pi)^n$ there. Off-diagonal entries of like parity vanish. Thus $b_*=|P_{1n}|$ for even $n$ and $b_*=|(P^2)_{1n}|$ for odd $n$ are at least $e^{-Cn}$, since in the latter case reflection gives the same sign for every term through an even site.
+
+Use $-x\log x=\int_0^\infty [x/(t+x)-x/(t+1)]\,dt$ in the four interval entropies. Integration by parts gives the logarithm of a ratio. Its numerator is the product of the two end-deleted principal minors and its denominator the product of the whole and middle determinants. The boundary terms vanish by cancellation of dimensions and traces at infinity and strict positivity at zero. By the Schur complement the integrand for $W=tI+P$ is
+\[
+ -\log\left(1-\frac{|(W^{-1})_{1n}|^2}{(W^{-1})_{11}(W^{-1})_{nn}}\right),
+\]
+with another nonnegative term for $I-P$. For $t\ge4/b_*$ the geometric series gives $|(W^{-1})_{1n}|\ge b_*/(2t^{l+1})$, with $l=1$ or $2$ respectively. Both diagonal entries are at most $1/t$. Integration gives at least $c b_*^{2l+1}$. Including the flag probability yields $I(A:Q|B)\ge e^{-Cd}$.
+
+Data processing gives $S(Q|AB)_{\rm rec}\ge S(Q|B)$ for the relaxed task. The change from the target is thus at least $I(A:Q|B)$ and at most $C'\sqrt t$ for trace distance $t$ by \cite[Lemma 2]{winter}, since $Q$ is a qubit. Root fidelity $f$ satisfies $1-f\ge t^2/2$ by \cite[Theorem 1, (46)]{fvg}. Hence the best fidelity on this line has deficit at least $e^{-Cd}$ after adjusting the constant. The original input and target factor by lines, grouping each axis separately even at a shared site. Optimal recovery fidelities multiply by \cite[Proposition 2]{berta} (take square roots), including for a joint channel. The uniform lower bound therefore bounds the sum of $e^{-Cd}$ over lines for each colour.
+
+Only $O(L^{1/4})$ lines have either distance below $b=c\log L$ for small enough $c$. Gaps between these rows and between these columns give a square of side $\Omega(L^{3/4})$ free of them. Each site there forces its row and column segments at distances $<b$ into its colour's $U$. Take a square grid of centres spaced about $b/20$ apart, each with a square of odd side $w\sim b$ with $w\le b$, inside the good square. Colour each centre by its square's majority. At least half the rows and half the columns meet that majority, so those full segments lie in its $U$. Joining horizontal and vertical neighbours and using the same diagonal in each grid face gives the Hex board of \cite[Hex Theorem, p.~820]{gale}. Take a simple monochromatic crossing, marking one centre for each grid level crossed.
+
+Follow a branch in that colour's partition tree. Delete each bond at the split that separates its ends. A crossing square is damaged when at least $w/8$ of its grid bonds have been deleted \emph{cumulatively}. Until then at least $3w/8$ complete rows and as many complete columns remain, forming a connected grid. Two successive such grids intersect since their offsets are at most $w/10$ in each coordinate. Under further deletions the surviving complete lines form a subset of the previous ones. Thus a split newly damaging $j$ squares of the current run leaves at most $j+1$ runs, each with its surviving grids inside one child. Follow the run with most marks, ending if none remain. If the mark counts before and after the split are $M,M'$, then $M\le j+(j+1)M'$, so $M+1\le 2^j(M'+1)$. Initially the count is $\Omega(L^{3/4}/b)$ and at a leaf it is bounded by the diameter constraint. Thus $\sum j=\Omega(\log L)$. Each newly damaged square accounts for at least $w/8$ deletions along this branch, and a bond belongs to only boundedly many squares by the spacing. This proves the claimed lower bound.
+
+The charge is specific to original bonds and whole-site recovery. The present argument instead extends positive weights with erasure flags. Fixed blocks and comparisons between purifications let us add the transport errors. On the example one can even sweep each independent line separately, crossing only two bonds at a time.
+
+\paragraph{Polynomial storage with stationary swaps.}
+For the complete exact component on commuting square lattices, \cite[Theorem A]{sheet} gives constant time for thermal encodings and an $O(N)$ ceiling for arbitrary encodings. At $H=0$ the qubit component is independent depolarisation at rate $2\kappa$. As observed in \cite[What can an expensive preparation buy?]{sheet}, the protecting Hamiltonian of Pastawski et al.\ \cite[Eqs.~(1), (7), pp.~3--4]{clock} fixes the uniform state and gives logarithmic time with initialised clock spins.
+
+At sufficiently low temperature an unrestricted Gibbs-stationary addition permits even a positive power. Our commuting example has $F(t)=1-o(1)$ as $N$ grows, uniformly for $0\le t\le N^{1/8}$, for the complete exact component or the linewidth reference generator. The addition is time independent and nonlocal. Its rate at the five data qubits grows with size. The encoder supplies a collection of reliable classical zeros. Random swaps use them to clear the error syndrome.
+
+\paragraph{One reliable bit.}
+Take a square Ising torus of even side $\ell$ with dimensionless energy $-b_I\sum_{\langle x,y\rangle} Z_x Z_y$ with $b_I=\beta J_{\rm bond}>\log 8$. This sufficient low-temperature condition requires the allowed bond strength to exceed $(\log 8)/\beta$. It fits inside an $\ell$-by-$\ell$ square with range two by placing successive coordinates along each cycle in the order $0,2,\ldots,\ell-2,\ell-1,\ell-3,\ldots,1$. Use the original torus coordinates to discuss its domain walls.
+
+The dual edges across disagreeing bonds form a boundary $w$ with probability proportional to $e^{-2b_I|w|}$. Each boundary has exactly two spin configurations, exchanged by a global flip. Call a wall set bad if some connected component has at least $m_I=\lfloor\ell/100\rfloor$ edges. As in \pref{four}, each smaller component bounds in a lifted box of radius $2m_I+2$ about any of its vertices. Its local filling by dual faces is unique since the only nonempty closed collection of faces is the entire torus. The union of the large components is itself a boundary. For a fixed such union of size $j$, deletion is injective and the weight ratio is $e^{-2b_I j}$. There are at most $j/m_I$ components. A walk on the doubled edges gives at most $\ell^2 4^{2u}$ choices for a component of size $u$. Summing over at most $2^j$ compositions gives
+\[
+ \Pr_\sigma(\text{bad})\le
+ \sum_{j\ge m_I} (32\ell^{2/m_I}e^{-2b_I})^j\le C e^{-c\ell}.
+\]
+The base of the geometric sum tends to $32e^{-2b_I}<1/2$. On good configurations flip the spins in the sum modulo two of the local fillings. The result is constant. Use this sign as a bit, plus meaning zero. On bad configurations use the spin at the origin. A one-spin flip between good configurations preserves the bit. Indeed only components meeting the changed plaquette can differ, and their old and new fillings and the flip itself fit in one proper box. The corrected constant configurations agree outside it. For each $w$ the two configurations have equal energy and opposite bits.
+
+Use normalised Pauli site basis operators. On diagonal states either base bath gives a classical single-spin process with bounded rate per site. Each filtered or resolved Pauli is a weighted permutation with possibly zero entries, and the linewidth correction vanishes since $M_J$ is diagonal. Rates are bounded by the fixed multipliers. In stationarity the expected number of entrances into the bad set equals that of exits, at most $C t\ell^2 e^{-c\ell}$ up to time $t$. Starting in Gibbs equilibrium conditioned on bit zero costs a factor two in path probabilities. Thus the probability of ever seeing a bad configuration by time $t$ is at most $C(1+t\ell^2)e^{-c\ell}$.
+
+Already a single such torus, with $\ell=L$ even, separates the time scales in \tref{breaking}. As $L$ grows, the conditional preparation gives bit zero with probability $1-o(1)$ uniformly up to $t=e^{cL/2}$ under either unperturbed generator. Equilibrium gives probability $1/2$ by flip symmetry. Thus the trace distance to equilibrium stays at least $1/2-o(1)$ even though the propagator has become entanglement breaking in polynomial time.
+
+\paragraph{Storing the qubit.}
+Reserve five free qubits. Pack $M=\Theta(N/\ell^2)$ groups of four disjoint magnets as above, taking $\ell$ even within two of $A\log N$ for a sufficiently large fixed $A$. All magnets are independent in the Hamiltonian and any remaining sites are free. Initialise each magnet independently in the conditional state just described.
+
+Use the five-qubit code with checks $XZZXI,IXZZX,XIXZZ,ZXIXZ$. They commute, and the identity and fifteen single-qubit Paulis $E_a$ have distinct four-bit commutation syndromes $a$, as one sees by counting anticommutations. Thus all sixteen sectors have equal dimension two, since the Paulis permute them transitively. For an isometry $V$ onto the zero sector, use the unitary identification
+\[
+       |\psi\rangle|a\rangle\longmapsto E_a V|\psi\rangle,\qquad E_0=I .
+\]
+Encode with $V$ and decode by the inverse identification followed by discarding the syndrome. On each magnet use the computational basis relabelled by its wall set and bit. Let $S_i$ swap the data syndrome with the four bits of group $i$, leaving the logical qubit and wall sets untouched. The Markov generator on states
+\[
+       \rho\longmapsto \frac{\Gamma}{M}\sum_{i=1}^M(S_i\rho S_i^\dagger-\rho),
+       \qquad \Gamma=N^{1/4}
+\]
+fixes the Gibbs state since $[S_i,H]=0$. Adding it preserves \eqref{averaged} by \stref{rotation}. The addition violates \eqref{local}. Its adjoint takes a syndrome Pauli $Z$ to $\Gamma(M^{-1}\sum_i Z_i-Z)$ of norm $2\Gamma$, where $Z_i$ reads the corresponding magnet bit. Under \eqref{local} the norm on this fixed data support would be bounded, since after subtracting $\mathcal M_b(I)Z$ from each summand only balls meeting the support contribute.
+
+Equivalently, run the base bath and insert the swaps at Poisson times of rate $\Gamma$ with independent uniform group choices. The data have independent Pauli errors of constant total rate $\lambda$ ($15\kappa/2$ for the exact component and $15/2$ for the linewidth reference generator). This independent clock representation has the stated generator by conditioning on one infinitesimal interval. The base evolution factors over the data and separate magnets, since every frequency decomposition of a local operator uses just its own factor. An unused group follows its undisturbed process up to selection. Through $T=N^{1/8}$ the probability of any repeated group, a bad magnet before use, or two data errors with no swap between them is at most
+\[
+ \frac{(\Gamma T)^2}{2M}
+   +4MC(1+T\ell^2)e^{-c\ell}
+   +\lambda^2\int_0^T\!\int_s^T e^{-\Gamma(v-s)}\,dv\,ds=o(1).
+\]
+The limit is for growing $N$ at fixed bath parameters. The outer terms count expected pairs. They are $O(N^{-1/4}\log^2 N)$ and at most $\lambda^2 T/\Gamma$, respectively. Take $cA>2$ in the middle term. Outside these events every swap receives four zeros. Before each swap the data therefore have the form $E_a V|\psi\rangle$ on pure inputs. The swap returns them to $V|\psi\rangle$ and transfers just the label $a$ to the magnets, preserving all reference correlations by linearity. The final decoder also corrects one outstanding Pauli. This proves the claimed score with no intervention during storage.
+
+\paragraph{Swap rates (argued).}
+The same budget suggests any exponent below $1/4$. For $0<\epsilon<1/4$ take $T=N^{1/4-\epsilon}$ and $\Gamma=N^{1/4-\epsilon/2}$. The two pair costs become $O(N^{-3\epsilon}\log^2N)$ and $O(N^{-\epsilon/2})$. The same magnet size still controls the middle term.
+
+\begingroup
+\input{rare}
+\endgroup

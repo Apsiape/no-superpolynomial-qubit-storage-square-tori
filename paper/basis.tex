@@ -1,0 +1,71 @@
+\section{One basis approximates all slow observables}\label{measurement}
+
+We prove \tref{basis} in three steps. Lemma~\ref{listC} bounds commutators for a list of measurement operators independently of its length. In \lref{ensembleC} repeated weak measurements give one pure-state decomposition of $\sigma$ with small average variance for every slow readout. The last step fits the decomposition into the dimension of the system, so the final measurement is in an orthonormal basis on the system itself.
+
+For almost commuting Hermitian pairs see Hastings \cite{almost} in operator norm and \cite{glebsky,fk} in normalised Hilbert--Schmidt norm. Ogata \cite{ogata} treats spatial averages. In \tref{basis} a single basis works for all Hermitian contractions, with Gibbs-weighted error controlled by each contraction's own local commutators.
+
+Use $u(T)$ also for general matrices, and put $d(T)=\|[G,T]\|_2$. For a list $R$ take the Euclidean sum in each quantity, for example $u(R)^2=\sum_s u(R_s)^2$. We write $P(N)$ for a polynomial bound which may increase from line to line. Its constants and all exponents below are uniform over the microscopic class.
+
+\subsection{Lists of measurement operators}
+
+\begin{lem}[A commutator bound independent of list length]\label{listC}
+Under Assumption~1 the following estimates hold uniformly in the list length.
+For Hermitian contractions $X$, \eqref{e1} gives $d(X)\le P(N)u(X)^\eta$ with fixed $0<\eta\le1$. If a finite list satisfies $\sum R_s^\dagger R_s=\sum R_s R_s^\dagger=I$, then
+\begin{equation}\label{e41}
+ \left(\sum_s\|[X,R_s]G\|_2^2\right)^{1/2}
+           \le P(N)(u(X)+u(R)+d(R))^\gamma
+\end{equation}
+for a fixed $0<\gamma<1$.
+\end{lem}
+\begin{proof}
+
+Take a single contraction $T$. Average its $e^{it{\Kth}}$ conjugates with a centred real Gaussian of variance two to form $T'$. The multiplier $e^{-x^2}$ at energy difference $x$ follows by integrating the Gaussian by parts to get the differential equation for the Fourier transform. Since \mbox{$|1-e^{-x^2}|\le C|1-e^{-x/2}|$}, we have \mbox{$\|(T-T')G\|_2\le C d(T)$}. A contour shift in the same integral gives $\|e^{s{\Kth}}T'e^{-s{\Kth}}\|\le e^{s^2/4}$. The right multiplication bound of Section~\ref{sweep} applied to $(T-T')F_{xa}$ gives $u(T')\le u(T)+P(N)d(T)^{\nu_0}$ with some $\nu_0>0$. For $Z=[F_{xa},T']$, $\|\sigma^s Z\sigma^{-s}\|\le C$ at small fixed $s>0$ by the local conjugation estimate. Interpolate $\sigma^{z/2}Z\sigma^{(1-z)/2}$ from 0 to $1+2s$ with Hilbert--Schmidt bounds $\|ZG\|_2,C$, evaluating at 1. Thus $\|Z^\dagger G\|_2\le C\|ZG\|_2^{2s/(1+2s)}$. The commutator of the adjoint has the same right norm as $Z^\dagger$. Summing the powers with H\"older over $O(N)$ tests controls the gradients of the real and imaginary Hermitian parts of $T'$ by polynomials times fixed positive powers of $u(T)+d(T)$ when this sum is at most one. Apply \eqref{e40} to both parts. Returning to $T$ costs at most $C d(T)+2d(X)$ by moving $X$ through $G$ on the right. This proves the single-contraction estimate with the right side of \eqref{e41}, shrinking $\gamma$ for arguments below one and using the trivial bound above one.
+
+For comparison with Gaussian matrix sums and concentration see Tropp \cite[Theorems 1.2 and 1.4]{tropp}. Here is a moment proof of the estimate we use twice. For independent real standard Gaussians $g_s$, a Hermitian sum $S=\sum g_s H_s$ in dimension $D$ satisfies
+\[
+                   \mathbb E\|S\|^2\le C\log(2D)\|\sum H_s^2\|.
+\]
+Indeed Gaussian integration by parts in $\mathbb E\tr S^{2n}$ yields the sum over $s,0\le j\le2n-2$ of $\mathbb E\tr H_s S^j H_s S^{2n-2-j}$. In an eigenbasis of $S$, bound each eigenvalue product in absolute value by weighted arithmetic-geometric means with weights $j/(2n-2),1-j/(2n-2)$, using symmetry of the squared matrix entries. Each trace costs at most $\tr H_s^2|S|^{2n-2}$. The $n=1$ case is direct. Iteration gives $D(2n)^n\|\sum H_s^2\|^n$, and one takes $n=\lceil\log(2D)\rceil$ and the $n$-th root. Use Hermitian block matrices with off-diagonal blocks $R_s,R_s^\dagger$. Their sum of squares is identity, giving $\mathbb E\|\sum g_s R_s\|^2\le C(1+N)$. For $T=\sum g_s R_s,\ M=1+\|T\|$, apply the single-contraction commutator estimate to $T/M$ and multiply back. After squaring, Hölder bounds the expectation by
+$P(N)(\mathbb E M^2)^{1-\gamma}(\mathbb E(Mu(X)+u(T)+d(T))^2)^\gamma$.
+Gaussian covariance gives the squared list quantities on the left and in the last two terms. This proves \eqref{e41}.
+\end{proof}
+
+\subsection{A simultaneous ensemble}
+
+\begin{lem}[Simultaneous variance bound]\label{ensembleC}
+Under Assumption~1 there are a fixed $\lambda_0>0$, a polynomial bound $P$ and, at each size, one ensemble $\sum_i v_i v_i^\dagger=\sigma$ satisfying \eqref{e42} below for every Hermitian contraction $X$.
+\end{lem}
+\begin{proof}
+Start with the single operator $I$. Append a common measurement by replacing $R_s$ by $B_\pm R_s$, with $B_\pm=((I\pm X/2)/2)^{1/2}$. Both resolutions of identity persist. For each outcome of positive probability define
+\[
+ p_s=\|R_sG\|_2^2,\qquad \rho_s=G R_s^\dagger R_s G/p_s .
+\] This refines a decomposition of $\sigma$, so the average variance $v(X)=\sum p_s\operatorname{Var}_{\rho_s}X$ of any fixed observable decreases or stays fixed, by convexity of the squared mean.
+
+For $u(X)\le t\le1$, the increments of $d(R),u(R)$ are bounded above by $P(N)t^\eta$ and $P(N)(t^\eta+d(R))$, respectively. In fact the convergent square-root series gives $d(B_\pm)\le C d(X)$ and $u(B_\pm)\le P(N)t^\eta$ since the product rule for $X^n$ costs at most $n$ copies of each site error and $2n^2 d(X)$ for moving powers through $G$. The weighted coefficients are summable. In the list product rule the old errors are preserved in summed squares by $\sum B_\pm^2=I$. In $[F,B_\pm]R_s G$ move $G$ left through $R_s$ at cost $C d(R)$ per site test and sum using $\sum R_s R_s^\dagger=I$. The $G$-commutator uses this resolution directly.
+
+For $t=2^{-J},\ldots,2^{-1},1$ in increasing dyadic order, append measurements while some Hermitian contraction satisfies $u(X)\le t,\ v(X)>P_0(N)t^{\lambda_0}$. Choose $C_0>128(1+\log d_{\max})$, with $d_{\max}$ the site dimension bound. Until the count exceeds $C_0(1+N)t^{-2\lambda_0}$ choices at some scale, summing the increments over geometric scales gives $d(R)\le P(N)t^{\eta-2\lambda_0}$, then \mbox{$u(R)\le P(N)t^{\eta-4\lambda_0}$}. For $\lambda_0<\eta/8$, \eqref{e41} and $\sum_s R_s^\dagger R_s=I$ give
+\[
+ b_X=\left(\sum_s\|X R_sG-R_s GX\|_2^2\right)^{1/2}
+              \le P(N)t^{\gamma'},\qquad
+        \gamma'=\min(\eta,\gamma\eta/2).
+\]
+Fix $0<\lambda_0<\min(\eta/8,\gamma')$, then $P_0\ge1$ large enough for $4b_X^2\le P_0(N)t^{\lambda_0}$.
+
+We write $a_s=\tr\rho_s X$. Since $B_+^2-B_-^2=X/2$, with $r=\pm1$,
+\[
+ \sum_{s,r}r p_{sr}(a_{sr}-a_s)
+   =\tfrac12\Re\sum_s \langle X R_sG,R_sG(X-a_s)\rangle_2
+   \ge\tfrac12(v(X)-b_X\sqrt{v(X)})\ge v(X)/4
+\]
+at a requested measurement. The inequality replaces $X R_sG$ by $R_s GX$. The sum of the squared norms of $R_sG(X-a_s)$ is $v(X)$. On the parent support use relative entropy $D(\rho\Vert\tau)=\tr\rho(\log\rho-\log\tau)$. Expanding the logs and using refinement gives a drop of exactly $\sum p_{sr}D(\rho_{sr}\Vert\rho_s)$ in mean entropy $-\tr\rho\log\rho$. For states $\rho,\tau$ on the parent support, their relative entropy dominates $\|\sqrt\rho-\sqrt\tau\|_2^2$ by $-\log x\ge2(1-\sqrt x)$ applied to eigenvalue ratios with squared overlaps of the eigenbases. Also $\|\rho-\tau\|_1\le2\|\sqrt\rho-\sqrt\tau\|_2$ by expanding the difference and trace Cauchy--Schwarz. Since $|a_{sr}-a_s|\le\|\rho_{sr}-\rho_s\|_1$, the drop is at least $\sum p_{sr}(a_{sr}-a_s)^2/4\ge v(X)^2/64$ by Cauchy--Schwarz. Available entropy is at most $N\log d_{\max}$ by comparison with the uniform state. Thus the count cannot exceed the bound.
+
+Refine the final states into pure states and pass to a subsequence as $J\to\infty$ at fixed size. Moments of orders one and two of a random pure density form a compact set of mixtures. In real moment dimension $m'$, any finite mixture reduces to at most $m'+1$ terms by varying weights along an affine dependence until one vanishes. The resulting bounded lists are a continuous image of a compact set. These moments control every average variance. Consequently there is one ensemble $\sum v_i v_i^\dagger=\sigma$ with
+\begin{equation}\label{e42}
+             V(X)=\sum_i\min_{|a|\le1}\|(X-a)v_i\|^2
+                           \le P(N)u(X)^{\lambda_0} .
+\end{equation}
+All earlier scale bounds persist under refinement. Use a scale between $u(X)$ and $2u(X)$, every scale when zero, and the trivial estimate above one.
+\end{proof}
+
+\subsection{From the ensemble to a basis}
+The ensemble in \eqref{e42} can have more vectors than the dimension of the system. Appendix~\ref{onebasispf} reduces the number of columns, changes coordinates to obtain an orthonormal basis and proves the thermal norm bound of \tref{basis}. The resulting channel fixes $\sigma$ exactly.

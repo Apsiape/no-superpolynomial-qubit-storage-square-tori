@@ -1,0 +1,56 @@
+\section{The comparison controls both orders of multiplication}\label{transport}
+
+The geometry must work even if we forcibly remove the entire block about to be changed. That extra freedom will let us compare vectors using only the common exterior.
+
+\subsection{The possible erasure sets}
+\begin{lem}[Geometry of erasures]\label{erasure}
+For the records of \lref{flags}, the chance of any whole-block loss on either specified side is at most $N\delta$. In its absence, even after forcing one block to be lost, the erased sets described below split into islands at separation at least $30h$ for sufficiently large $L$. With $M_*=m+96m+4$, each island uses at most $40(M_*+1)$ rectangles in a square of side $10^4(M_*+1)h$.
+\end{lem}
+\begin{proof}
+For side $x$, erase $B$ and every $U_i$ lost on that side. For $y$, erase $A$ and all its lost $U_i$'s. Unprocessed vertices have no loss. On either marginal the probability of any whole-block loss is at most $N\delta$. Off that event there is at most one lost vertex per block. Join lost vertices at periodic index distance at most two in both coordinates. A connected five-vertex subset would lift along a spanning tree with span at most eight in either coordinate. It could thus meet at most four blocks, a contradiction. Every larger connected set contains a connected subset of five by growing a tree. Components have size at most four. For the forced comparison overwrite one block by total loss. It joins at most $24m$ adjacent original components, so a common bound on the resulting component size is $M_*=m+96m+4$.
+
+For each component merge its $U_i$'s with all incident erased trimmed cells. Unattached erased cells stand alone. A cell incident to two lost vertices joins them in the defined graph. Opposite same-colour cells at a corner have distance at least $40h-O(1)$, since both are outside the corner square and lie in opposite quadrants. A nonincident cell is at distance at least $600h-80h-O(1)$ from a given $U_i$. Distinct vertex neighbourhoods have gap at least $600h-160h-O(1)$. These estimates give separation $30h$ for different islands. Each trimmed cell is the union of at most nine rectangles by the lines through its four corner cutouts. Each component lifts along its bounded tree for large $L$, so we can use at most $40(M_*+1)$ rectangles in a square of side $10^4(M_*+1)h$ per island. Enlargements by the distance levels are unions of enlarged rectangles, as required in \eqref{e21}. Both bounds are fixed before $D$.
+\end{proof}
+
+\subsection{Representatives of four targets}
+For each such pattern fix Hermitian contraction representatives $X',Y'$ on the surviving sites from \eqref{e21}, \emph{for both targets on each side separately}. In this section the original targets are rotated together with the state, and we suppress this notation. We write $\epsilon_{\rm isl}$ for the larger bound in \eqref{e21} and $g=g_X+g_Y$.
+
+\begin{lem}[Ordinary and forced representatives]\label{forced}
+In the ideal record mixture of \lref{flags}, take either side and the representatives from \pref{avoid} for $X,Y$, using their products for $XY,YX$ and zero on invalid patterns. For ordinary patterns and for those with one block overwritten by total loss, each of these four targets has root mean square error at most $d_*$ in \eqref{e36}.
+\end{lem}
+\begin{proof}
+In the true rotated density the errors of $X'Y'$ and $Y'X'$ for $XY,YX$ are at most $2\epsilon_{\rm isl}+2(d_X+d_Y)$. For example expand
+$(X'-X)Y+X'(Y'-Y)$.
+In the left summand move $Y$ through the true square root, paying $2d_Y$, then use its norm. In the second use $\|X'\|\le1$. The same bounds transfer to $\omega$ with an additional $C N^{-R_0/2}$ by \eqref{e9}, since differences have norm at most two. On patterns outside the stated geometry set both representatives to zero, retaining the product convention. Define the forced readout as a function of the loss set \emph{after} overwriting the current block, regardless of the original record there. In particular it does not depend even on whether the original pattern had a whole-block loss there. The root mean square error in the ideal record mixture on the full original lattice, for any of the four targets and for either ordinary or forced patterns, is at most
+\begin{equation}\label{e36}
+                 d_*=C(\epsilon_{\rm isl}+N g^\theta+N^{-R_0/2}+\sqrt{N\delta}).
+\end{equation}
+Indeed the ordinary good event suffices for both choices of the pattern, and all exceptional errors are bounded by two.
+\end{proof}
+
+Use the successive states of Section~\ref{records}. The readout on each side at a stage is the corresponding representative controlled on that side's records, with each available processed centre relabeled by that side. Both sides may still use the original centres at unreplaced vertices. Products are products of these same controlled contractions. Embed erasure sectors into fixed tensor registers by placing missing factors in a fixed pure state and storing the records separately. Use distinct records for the two sides. Extend the ordinary readouts by identity on unused slots, taking zero on invalid record values for their own side. The forced readout ignores the entire overwritten block, including its control registers even on padding. The exterior $J_i$ stays outside that block.
+
+\subsection{The comparison on purifications}
+\begin{lem}[Transport of both products]\label{purifications}
+For Hermitian contractions $X,Y$ and the successive block replacements of \lref{flags}, let $n\le N$ be the number of blocks and $b_*=(1+4n)d_*$ with $d_*$ from \lref{forced}. Then $\|[X,Y]G\|_2\le6b_*+C N^{-R_0/2}$.
+\end{lem}
+\begin{proof}
+Purify all states with a sufficiently large auxiliary, padding local input and output spaces equally. At each change there is a unitary $V_i$ on just the block interior and the auxiliary taking the preceding purification to the next one. Indeed diagonalize the identical outside marginal, expand the two purifications in the same outside eigenbasis and divide the nonzero coefficient vectors by the square roots of the eigenvalues. Each list is orthonormal, so match the lists and complete orthonormal bases. All physical readouts act trivially on the auxiliary.
+
+For any target on one side, insert its forced representative on each of the two consecutive vectors. The difference from the ordinary representative costs at most $2d_*$ on either vector. To see this, their difference uses only available registers and its squared norm is evaluated by the selected marginal of Section~\ref{records}. In each summand it is the squared difference of the two representatives on the original $\omega$ with the indicated sites ignored. Use the same original target between them on this full lattice and \eqref{e36} in root mean square. No target needs to act on missing registers. The forced representative on the two vectors is literally the same operator on the outside, independent of all changed-block flags. Thus it intertwines $V_i$. The error for that step is at most $4d_*$.
+
+Let $\psi_0$ be the initial purification, $V$ the product of the identifications, $\phi=V\psi_0$, and write $Z_j^*$ for the final representative of $Z$ on side $j$, with star a label. Initialization and telescoping over $n\le N$ blocks give
+\begin{equation}\label{e37}
+       \|Z_j^*\phi-VZ\psi_0\|\le (1+4n)d_*=:b_*,
+                \qquad Z=X,Y,XY,YX,\quad j=x,y .
+\end{equation}
+Only now use disjointness of the final selected systems. Outside the blocks the two readouts use opposite colours. Inside each processed block they use separate arm and centre registers and separate controls. Thus they commute on the full padded space. In order, compare
+\[
+ VXY\psi_0,\quad X_x^*Y_x^*\phi,\quad X_x^*Y_y^*\phi
+       =Y_y^*X_x^*\phi,\quad Y_y^*X_y^*\phi,\quad VYX\psi_0 .
+\]
+The costs, counting the equality, are $b_*,2b_*,0,2b_*,b_*$ by \eqref{e37} and contractivity. In particular no reference action is moved through an identification. Isometry and the initial trace comparison yield
+\begin{equation}\label{e38}
+                   \|[X,Y]G\|_2\le 6b_*+C N^{-R_0/2}.
+\end{equation}
+\end{proof}

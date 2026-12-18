@@ -1,0 +1,56 @@
+\section{Introduction}\label{intro}
+
+Can a cold two-dimensional system be a self-correcting quantum memory? In a magnet, a local error seldom reverses the magnetisation of the whole system. On a cold two-dimensional Ising torus this classical record can last for a time exponential in the side length (Appendix~\ref{discussion}). On the same square torus a qubit loses any fixed advantage over a classical record in polynomial time. This holds at fixed positive temperature for Gibbs-preserving Markovian baths with uniform dissipation in every single-site direction, even if we choose the bounded local interactions, prepare all the spins and decode them jointly.
+
+Bravyi and Terhal \cite[abstract]{bt} left open “the possibility for a self-correcting quantum memory based on 2D subsystem codes”. Our bound rules out superpolynomial passive storage for those codes on square tori under the stated bath condition, even with noncommuting terms. For commuting interactions this extends the bath class of \cite[Theorem~A]{sheet} and answers the request of Kastoryano and Brand\~ao \cite[Sec.~IX, item~3]{kb} for “direct proofs that certain classes of Hamiltonians are not good quantum memories”. The distinction between a bit and a qubit is essential here. An upper bound on the time to forget \emph{everything} would have to allow for the magnet.
+
+The distinction persists for the entire channel. Our earlier work on commuting square lattices left a question about the exact Davies bath. “The time of exact entanglement breaking remains undetermined” \cite[after Theorem~B]{sheet}. We give a polynomial upper bound on square tori for that bath and for a second generator with finite energy resolution.
+
+Dimension matters even for baths with exponentially decaying spatial tails. A three-dimensional commuting crystal with a quasi-local bath can store a thermally encoded qubit for stretched-exponential time at $1\le\beta\le2$ \cite[Theorem~B]{crystal}. Balasubramanian, Davydova and Lin \cite[Theorem 1.1 (informal), Theorem 3.16]{bdl} independently construct a three-dimensional memory below a temperature threshold with local jumps.
+
+\subsection{Two tests of passive storage}
+Prepare a Bell pair and encode one half in the lattice (Figure~\ref{experiment}). Leave the other half isolated. At time $T$ decode a qubit and project the pair onto the original Bell state. The success probability is the Bell fidelity $F(T)$. A product vector has squared overlap at most $1/2$ by Cauchy--Schwarz, hence so does any separable state. Keeping just the classical correlation in the computational basis attains $1/2$.
+
+{\setlength{\intextsep}{9pt plus 2pt minus 2pt}\input{experiment}}
+
+We fix a positive temperature and a Hamiltonian with uniform bounds on site dimension, interaction range, term strength and terms per site. The bath is Markovian and preserves the Gibbs state. The reference generator probes every single-site direction at uniform strength. We call this coupling \emph{complete}. The bath must supply at least a fixed positive multiple of the reference dissipation averaged over Hamiltonian rotations (Assumption~2). In Theorems~\ref{arbitrary} and~\ref{breaking}(D) only the Hamiltonian has to be local. The bath may be irreversible and time dependent.
+
+The first test allows any encoder and decoder.
+\par\nobreak\smallskip\noindent\textbf{Theorem D (informal).}
+On the square torus of $N$ sites, after time $N^b$ every encoding and decoding has Bell fidelity at most $1/2+o(1)$ as $N$ grows. Only the temperature and local bounds enter the power (\tref{arbitrary}).
+
+The second test lets the input be entangled with an arbitrary external system and asks for one simulation that works for every input.
+\par\nobreak\smallskip\noindent\textbf{Theorem F (informal).}
+By time $N^{b+2}$ a measurement followed by state preparation simulates the whole evolution with vanishing diamond-norm error. For the complete exact Davies--Metropolis bath with Hamiltonian drift and the canonical linewidth generator with orthonormal site lists, the evolution itself breaks all entanglement with the external system in polynomial time (\tref{breaking}).
+
+Why insist on all directions? At zero Hamiltonian a spin omitted by the bath can carry the qubit indefinitely. Omitting zero frequency would spare \emph{every} spin in that example \cite[Which noise and geometry?]{sheet}. At the other extreme, a reset to a pure state can supply fresh spins. The reset in the two-dimensional memory of \cite[Supplement, Eq.~(1), Theorem~1 and Sec.~VII]{dst} moves a faithful Gibbs state. We require stationarity of the total dynamics. Drives, feedback and entropy sinks that violate it lie outside the result.
+
+\subsection{Equilibrium and a common measurement}
+An encoder is thermal when the lattice alone starts in the Gibbs state. Its correlations with the isolated qubit can still be quantum. Studying this case first identifies the observables that long storage would require.
+
+\smallskip\noindent\textbf{Theorem A (informal).}
+For thermal encodings under the quasi-local filtered dynamics of \tref{storage}, every fixed positive advantage over one half disappears by a polynomial time with power $K$.
+
+Superpolynomial storage with a fixed advantage would require two slowly changing observables that fail to commute. We test each observable by its commutators with single-site operators in the norm weighted by the Gibbs state.
+\par\nobreak\smallskip\noindent\textbf{Theorem B (informal).}
+If both Hermitian contractions pass these tests with errors smaller than every inverse power of $N$, their mutual commutator is just as small in the same norm. Theorem~\ref{pair} gives a quantitative bound for every pair.
+
+One can even choose a basis before deciding which observable to measure.
+\par\nobreak\smallskip\noindent\textbf{Theorem C (informal).}
+A single orthonormal basis works for all Hermitian contractions. The error of replacing each by a diagonal observable is bounded by a polynomial in size times a positive power of its own local commutator error (\tref{basis}).
+
+For the linewidth comparison in Assumption~2, inserting this measurement during storage gives an input-dependent error bound even at short times.
+\par\nobreak\smallskip\noindent\textbf{Theorem E (informal).}
+With the linewidth reference generator, one Gibbs-preserving measure-and-prepare channel at each time $T\ge1$ gives a power-law error bound in $T$. The bound depends on size, ancilla dimension and how large the lattice state is relative to the Gibbs state (\tref{simulator}).
+
+\subsection{Storage times and their dependence on the bath}
+\input{landscape}
+For commuting interactions with complete exact Davies noise, including zero frequency, our earlier bounds \cite[Theorems A--C]{sheet} allow open axes and arbitrary finite subsets by padding. The linear bound there is sharper than the general polynomial in Table~\ref{landscape}. Theorem~\ref{arbitrary} answers the question in \cite[Noncommuting sheets]{sheet} for periodic $L\times L$ tori. For thermal encodings on commuting tori and independent lines, \pref{bounded} gives a constant bound even for the more general dynamics here.
+
+The earlier comparison \cite[Theorem B]{sheet} inserts a fixed dephasing at a uniformly random time and gives diamond error $O(\sqrt{N/T})$. Theorem~\ref{simulator} inserts the channel of \tref{basis} in a rotated basis. Theorem~\ref{breaking} takes a different route through the joint states constructed for \tref{arbitrary}.
+
+Figure~\ref{times} separates dimension from the range of protection. For free spins under on-site depolarisation a nonlocal clock attains order $\log N$ \cite[pp.~3--4]{clock}. With exponential tails, rare syndrome records suffice for order $\log\log N$ (\pref{rare}). Bounded-strength finite-range unital protection allows only constant time \cite[Theorem A]{companion}. Nonlocal Gibbs-preserving swaps with cold magnets reach $N^{1/8}$ (\stref{discussion}).
+
+\input{times}
+\input{literature}
+\input{route}

@@ -1,0 +1,44 @@
+\section{All junctions share one exterior map}\label{exterior}
+
+The tiling in Chen and Rouz\'e \cite[proof of Corollary III.3, Fig.~5, p.~27]{cr} has three patch types in two dimensions, following the preparation argument of Brand\~ao and Kastoryano \cite[Theorem 6, Eq.~(22), proof pp.~10--12]{bk}. Our three classes are the two colours and the junctions. At each junction we keep a margin on which both estimates will use the very same exterior congruence.
+
+Use $h=\lceil D\log(2N)\rceil$, with $D\ge1$ fixed at the end. At large $L$ take a checkerboard of nearly square cells with integer side lengths in $[600h,900h]$ and a multiple of 200 cells in each direction. Indeed the interval of possible counts has length tending to infinity, and the two nearest integer spacings suffice. Place boundaries between sites. Use the lifted cell corners as coordinate origins, with site coordinates half-integral. Around each vertex $i$ take the concentric squares $\Xi_i,U_i$ of radii $40h,80h$. Outside the $\Xi_i$'s write $A,B$ for the two colours, and $\Xi=\bigcup \Xi_i$. Denote the part of each colour in $U_i$ by $A_i,B_i$. We set $O=(\bigcup U_i)^c$. Juxtaposed region labels denote their union, or the corresponding joint system.
+
+Restore the cut around every $U_i$ by \eqref{e5}, denoting its factors by $U_{\rm per},F_{\rm per}$. The right generator truncated to radius $\lfloor h/100\rfloor$ has disjoint evolutions on $U_i J_i$, where $J_i\subset O$ is the outside margin of width $h/50$ up to rounding.
+
+\begin{lem}[Simultaneous truncation]\label{simultaneous}
+For the perimeter cuts and truncation above, the individual evolutions on $U_i J_i$ and their inverses have norms at most $e^{C h}$. For any prescribed $R_0>0$, at sufficiently large $D$ the terminal truncated factor satisfies
+\begin{equation}\label{e8}
+            \|\widehat F_{\rm per}^{-1} F_{\rm per}-I\|
+                    \le N^{-R_0}.
+\end{equation}
+
+\end{lem}
+\begin{proof}
+Each perimeter has $O(h)$ roots, giving the individual bounds. Use the disjoint sets $E_i=U_i J_i$, and let $\mathbb E_i$ remove $E_i$ by tracial averaging. In the difference between a real-time evolved root and its truncation let the part indexed by $S$ be obtained by
+$\prod_{i\in S}(1-\mathbb E_i)\prod_{i\notin S}\mathbb E_i$.
+These parts sum to the difference. For any fixed $H_0$, up to times $T\le c_{H_0}h$ they have norms at most $e^{-H_0 h(1+|S|)}$ for large $h$. For $|S|\le 2$ use \eqref{e4} at high rate and the cost $2^{|S|}$. For larger $S$, select all but the root's own set if present. Their $h$-enlargements are mutually well separated and miss both initial and truncation balls.
+
+To see the product gain, represent the evolution as $W^\dagger T_0 W$ with $T_0$ the local test normalised to norm one (restore the bounded factor afterwards). We write $W=W_0 W_1$ where $W_0$ cuts off the selected enlarged sets. Then $W_0^\dagger T_0 W_0$ misses all selected sets. Indeed $W_1=W_0^\dagger W$ has generator given by the removed boundary interactions conjugated by $W_0^\dagger$. More precisely a removed interaction at boundary $i$ is supported in the union of the corresponding enlarged set and the complement of \emph{all} the enlarged sets. Evolution with the cuts left open preserves this algebra, since the decoupled unitary factors over these systems. Thus its transported terms miss every other selected set. Sum all transported interactions at boundary $i$ and subtract their average over $E_i$. The difference has norm at most
+$b_T=C_q(h+1)e^{v_q T-q h}$
+by \eqref{e4}, absorbing the fixed range. Factor the unitary of the averaged generators out on the left of $W_1$ in the same way. It acts outside the selected sets. The transported differences still have the bounds $b_T$ and miss all other selected sets. The initial transported test still misses every selected set. If a nested commutator uses no difference for index $i$, every factor acts trivially on $E_i$, so $1-\mathbb E_i$ kills it. Thus every selected boundary must occur at least once. For multiplicities $n_i\ge1$ the sum over orders cancels the joint factorial in the simplex volume, leaving $\prod_i\big((2T b_T)^{n_i}/n_i!\big)$. The truncation is annihilated as well. Summing the multiplicities with the simplex volumes gives at most
+$2^{|S|}(e^{2T b_T}-1)^{|S|-1}$
+when $e^{2T b_T}-1\le1$. Choose $q$ sufficiently large for $H_0$, then $c_{H_0}$ small. This proves the gain, also for a reversed time list.
+
+Use this bound in the integral in \eqref{e5} for $|t|\le c_{H_0}h$ and at all intermediate real times. The integral of $|t k_0(t+i/2)|$ is finite. Conjugation by the truncated evolution in \eqref{e6} costs at most $e^{C h|S|}$, since the part misses every other $E_i$. There are at most $N^s$ subsets of size $s$ and $CN$ roots. Fix $H_0>C+4$. Beyond that time the absolute kernel weighted by $|t|$ costs $C\exp(-c e^{c_{H_0}h})$, where even the full conjugation cost $e^{CN}$ is affordable on choosing $D$ large. The geometric sum and \eqref{e6} give \eqref{e8}.
+\end{proof}
+
+Inside each isolated $U_i$ now cut between $\Xi_i$ and the four remaining quadrants, also separating the quadrants, and restore these cuts by \eqref{e5}. We write $U_{\rm ang}$ for their product of left rotations.
+
+\begin{lem}[One positive map for all junctions]\label{commonmap}
+With the choices of \lref{simultaneous} and $U_{\rm tot}=U_{\rm per}U_{\rm ang}$, the rotated density $U_{\rm tot}^\dagger\sigma U_{\rm tot}$ is within $O(N^{-R_0})$ in trace norm of the normalised weight
+\begin{equation}\label{e9}
+ \omega=\mathcal M\left(\bigotimes_i W_i\right),\qquad
+ W_i=G_{A_i}G_{B_i}G_{\Xi_i} F F^\dagger G_{\Xi_i}G_{B_i}G_{A_i},
+ \quad F=F_{{\rm ang},i}\widehat F_{{\rm per},i}.
+\end{equation}
+Here and below a local $G_E$ means the unnormalised isolated half $e^{-{\Kth}_E/2}$ with only terms contained in $E$, with the designated cuts if necessary. The two same-colour quadrants cannot interact across the central square. The map $\mathcal M$ tensors with identities on the unused exterior, applies congruence by $G_O$, and divides by the trace for the original inputs.
+\end{lem}
+\begin{proof}
+Substitute \eqref{e5} twice. The relative error in \eqref{e8} is at the far right of the amplitude. It passes through all common congruences before normalisation. The formula is completely positive for this fixed divisor.
+\end{proof}

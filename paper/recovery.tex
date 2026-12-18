@@ -1,0 +1,137 @@
+\section{A visible band suffices for recovery}\label{recovery}
+
+For the Markov structure of networks and chains see \cite{bp,kato}, and for locality estimates see \cite{cr,kuw,yang}. Our use of a band must allow an arbitrary exterior, since a stored qubit may still be correlated with a distant system.
+Lemma~\ref{rec} gives the operation used for islands and junctions. We extend the ball conjugation bound in \lref{balltest}, compare evolutions across two cuts in \lref{echo} and control their polar unitaries in \lref{polar}. Smoothing then gives the recovery matrix in the proof of \lref{rec} at the end of this section.
+
+We want to recreate an exit $Y$ using only a visible band $Z$, preserving correlations with an inaccessible entrance. The comparison will hold in positive order even if a later operation selects a very small part of the entrance weight. We treat two geometries at once. On a visible set $Z$ let ${\Kth}_Z$ be local with the original bounds, $G_Z=e^{-{\Kth}_Z/2}$. We set
+\[
+ \Omega_1=\Omega_l \Omega_r,\quad \Omega_0=\Omega_l \Omega_{r0},\quad \Omega_{r0}=\tr_Y \Omega_r,
+ \qquad r_i=G_Z \Omega_i G_Z .
+\]
+Here $Y$ temporarily denotes the exit system. The faithful weights $\Omega_l,\Omega_r$ act on disjoint entrance and exit collars of $Z$ and their respective external systems. In particular $r_0=\tr_Y r_1$. We will construct a matrix $\Gamma_*$ on $ZY$ with
+\begin{equation}\label{e10}
+ H_*=\tr_Y \Gamma_*^\dagger \Gamma_*\simeq_\eta I,\qquad
+            \Gamma_* (r_0\otimes I_Y) \Gamma_*^\dagger\simeq_\eta r_1 .
+\end{equation}
+In the second geometry we impose $H_*=I$ exactly in Section~\ref{correction}.
+
+\smallskip\noindent In the \emph{island} geometry $Z$ is the band between distance levels $h,2h$ of a set formed of a fixed bounded number of rectangles in a square of fixed side multiple of $h$. The entrance is outside. The collars are within $h/20$ of the two boundaries. For any matrix $T$ on $Z$ assume
+$\|\Omega^{\pm1/2}T \Omega^{\mp1/2}\|\le e^{C h}\|T\|$
+for $\Omega=\Omega_1,\Omega_0,\Omega_r,\Omega_{r0}$. We use the width parameter $w_0=h$.
+
+\smallskip\noindent In the \emph{junction} geometry use lifted coordinates centred at the vertex,
+\[
+ R=\max(|x|,|y|),\quad \varpi=\min(|x|,|y|),\quad
+ \ell_h=\lceil\sqrt{\log(10+h)}\rceil,\quad w(\varpi)=\ell_h+\varpi/100 .
+\]
+For $54h\le r\le66h$ take $|R-r|\le w(\varpi)$ divided into four isolated quadrants, possibly restricting two opposite quadrants to $\varpi\ge \ell_h$. The entrance is on the outside. Collars lie within radial distance $w(\varpi)/10$ of the respective boundaries. For the same four choices of $\Omega$, require on each visible ball of radius $j$
+\begin{equation}\label{e11}
+            \|\Omega^{\pm1/2} T \Omega^{\mp1/2}\|\le C e^{C(j+1)}\|T\| .
+\end{equation}
+We use $w_0=\ell_h$. The proof uses $\ell_h/\log h\to0$ and $\ell_h/\log\log h\to\infty$.
+
+Figure~\ref{figbands} locates the two cuts used in the proof.
+\input{bands}
+
+\begin{lem}[Recovery in positive order]\label{rec}
+For either band, with the geometric and conjugation bounds fixed and $h$ sufficiently large, there is a matrix $\Gamma_*$ acting only on $ZY$ satisfying \eqref{e10} with $\eta=C e^{-c w_0}$, uniformly in the entrance dimension.
+\end{lem}
+
+\begin{lem}[Conjugation on several balls]\label{balltest}
+In the junction geometry of \lref{rec}, the estimate \eqref{e11} extends to a union of four balls of radius $j$ with adjusted constants. One may include sites carrying identity and trace out disjoint factors.
+\end{lem}
+\begin{proof}
+For \eqref{e11}, a bound $B$ on the conjugated norms of all unitaries on a subset and their inverses means their congruences compare to $\Omega$ by $B^2$ in both orders. Average to replace the weight on that subset by identity times its normalised marginal. Several commuting averages multiply the comparison factors, by applying earlier averages to each successive inequality. The averaged weight commutes with all matrices on the union and any additional sites on which it was identity. Comparing back gives conjugation bounds with at most the product of the squared factors, by factoring the two positive square roots through the averaged one. This proves the version for four balls, overlapping or disjoint, and the version with free identity sites. Unitary comparisons also survive a partial trace on disjoint factors.
+\end{proof}
+
+\subsection{Echo estimates}
+
+Make a cut one third of the way across $Z$ from the entrance and a second cut two thirds across. In the junction they are $R-r=\pm w(\varpi)/3$, in that order. Delete all terms meeting both sides of a cut. We write ${\Kth}$ locally for ${\Kth}_Z$, ${\Kth}_s$ for the once-cut version and ${\Kth}_b$ for the twice-cut version. In each case the two cuts really separate the parts, since the defining level functions are Lipschitz and the width dominates the interaction range. There are no interactions through the ends of isolated sectors. For islands each level has $O(h)$ roots in a fixed range, by counting the boundaries of the expanded rectangles. Distances to the other cut and collars are at least $c h$. For junctions there are $O(1)$ roots per unit bin of $\varpi_0=\varpi(\text{root})$ and distances at least $c(\ell_h+\varpi_0)$. Indeed in each octant $R$ is a function of $\varpi$ of slope of absolute value at most $1/100$ up to bounded rounding, and $R,\varpi$ are 1-Lipschitz. These counts also hold near the diagonal joins. Restricting sectors only removes sites.
+
+Consider echoes $Q(t)=e^{-it{\Kth}_a}e^{it{\Kth}_b'}$ of two Hamiltonians differing at one cut, in either order. Their left generators are the crossing terms transported by $e^{-it{\Kth}_a}$, times a sign and $i$.
+
+\begin{lem}[Echo bounds]\label{echo}
+Under the hypotheses of \lref{rec}, take the echoes at either of the two cuts above. For $|t|\le 4\delta w_0$ with $\delta>0$ sufficiently small we have
+\begin{equation}\label{e12}
+ \|\Omega^{\pm1/2}Q(t)\Omega^{\mp1/2}-Q(t)\|
+       \le C |t| e^{-c w_0}.
+\end{equation}
+Also $Q(t)$ differs by that much from a unitary supported near that cut missing the collars and the far side of the other cut. For all real $t$ the log norm after conjugation is bounded by $C h$ for islands and by $C(1+|t|)$ for junctions. The bounds hold for inverse echoes too.
+\end{lem}
+\begin{proof}
+To localise the echo, truncate the transported terms to a sufficiently small fixed fraction of $h$ or $\ell_h+\varpi_0$. For \eqref{e12} the conjugation difference starts only at radii reaching a collar. Sum \eqref{e4} with the assumed conjugation cost, choosing the spatial rate larger than the cost per radius and then $\delta$ small. The sums are bounded by $C h e^{-c h}$ or $C\sum_{\varpi_0}e^{-c(\ell_h+\varpi_0)}$ after a fixed adjustment of $c$. Integrate the generator difference in the unperturbed unitary frame using \eqref{e6}. These arguments include inverse echoes.
+
+For all $t$ the log norm after conjugation is bounded by $C h$ for islands. In junctions the necessary bound is
+\begin{equation}\label{e13}
+           \log\|\Omega^{\pm1/2}Q(t)\Omega^{\mp1/2}\|\le C(1+|t|).
+\end{equation}
+Set $T=1+|t|$. Insert the two cancelling evolutions with an intermediate Hamiltonian restoring just the roots $\varpi_0\le M T$. The echo for the distant roots has bounded conjugated norm by the proof of \eqref{e12}, choosing $M$ large after fixing the rate so $v_q T$ is absorbed by the distant-root decay. In the near echo there are $O(M T)$ roots in four balls of radius $C_M T$ around the four axis points of radius $r$ when $|t|\ge\delta \ell_h$. Smaller times are covered by \eqref{e12}. Truncate their transported terms at radius $M'T$. The retained partial unitaries and inverses have conjugation bound $\exp(C(C_M+M')T)$ by the union version of \eqref{e11}. In \eqref{e6} for the conjugated evolutions the residual rate is at most
+\[
+ C_q M T e^{2C(C_M+M')T+v_q T}
+             \sum_{j\ge M'T-O(1)}e^{-(q-C)j}.
+\]
+Take $M'\ge 2C_M+2$, choose $q$ larger than the total linear cost per $j$, which is bounded independently of $M'$, then increase $M'$ to absorb $v_q$ and the time integral. The integrated rate stays bounded. This proves \eqref{e13}, including for inverses.
+\end{proof}
+
+\subsection{The polar comparison}
+
+Only the polar unitaries are needed. Let $G_a=e^{-{\Kth}_a/2}$, $Z_a=G_a \Omega G_a$, $V_a=Z_a^{-1/2}G_a\sqrt \Omega$.
+
+\begin{lem}[Polar comparison]\label{polar}
+Under the hypotheses of \lref{rec}, the polar unitaries for the once-cut and twice-cut Hamiltonians satisfy $\|V_b-V_s\|\le C e^{-c''w_0}$ for $\Omega=\Omega_r,\Omega_{r0}$.
+\end{lem}
+\begin{proof}
+Consider
+\[
+ L(z)=Z_b^{-iz} e^{-iz{\Kth}_b}e^{iz{\Kth}_s} Z_s^{iz}.
+\]
+It is unitary on the lower edge of $0\le\Im z\le1/2$. On the upper edge it equals
+\[
+ Z_b^{-it}V_b\sqrt \Omega\,Q(t)\Omega^{-1/2}V_s^\dagger Z_s^{it},
+ \qquad Q(t)=e^{-it{\Kth}_b}e^{it{\Kth}_s}.
+\]
+This follows by $Z_b^{1/2}G_b^{-1}=V_b\sqrt \Omega$ and $G_s Z_s^{-1/2}=\Omega^{-1/2}V_s^\dagger$ on the other end. Thus the log norms of $L,L^{-1}$ are at most $C|t|e^{-c w_0}$ near zero by \eqref{e12}, and bounded by $Ch$ or $C(1+|t|)$ elsewhere.
+
+Use the analytic majorant with real part
+\[
+          C e^{-c' w_0}\Re\left[\cosh(z-i/4)
+                      \sqrt{-iz}\sqrt{1/2+iz}\right].
+\]
+The square roots are principal and continuous to the edges. The arguments of the roots have opposite signs and their sum has magnitude at most $\pi/4$, while the cosh factor has argument of magnitude at most $1/4$. The real part inside the prefactor is therefore at least a constant times $\cosh(t)|z|^{1/2}|z-i/2|^{1/2}$. With $c'<\min(c,2\delta)$ this majorizes both edge bounds, using the factor $|t|$ near the upper origin and $|t|\ge4\delta w_0$ outside the short interval. On the vertical edges of expanding rectangles the matrix norms are bounded for each fixed system by direct multiplication. Apply the maximum principle to scalar pairings after division by the exponential of the analytic majorant, for both matrices.
+
+At $z=iy$ put $s'=\min(y,1/2-y)$. On the disk of radius $s'/2$ both log norms are bounded by $\epsilon=C e^{-c'w_0}\sqrt{s'}$. For a unit vector $v$ the squared norm of $L(z)v$ averaged on the circle is the sum of squares of its Taylor coefficients times the radius powers squared, by orthogonality. The constant term has squared norm at least $e^{-2\epsilon}$ by the inverse estimate. Hence $\|L'(iy)\|\le C\sqrt\epsilon/s'$. This is integrable at both ends. Since $L(0)=I,\ L(i/2)=V_b V_s^\dagger$, we obtain
+\begin{equation}\label{e14}
+                          \|V_b-V_s\|\le C e^{-c''w_0}.
+\end{equation}
+This argument has no dimension or condition-number loss.
+\end{proof}
+
+\subsection{Constructing the operation}
+\begin{proof}[Proof of \lref{rec}]
+
+For the once-cut Hamiltonian write $G_s=e^{-{\Kth}_s/2}$,
+$M=G_s \Omega_r G_s,\ M_0=G_s \Omega_{r0}G_s$,
+and $V=M^{-1/2}G_s\sqrt{\Omega_r},\ V_0=M_0^{-1/2}G_s\sqrt{\Omega_{r0}}$. These polar unitaries are identity between the entrance and the nearer cut because the isolated left half cancels. We set
+\[
+ W=V^\dagger V_0,\quad B=\sqrt{\Omega_r}W \Omega_{r0}^{-1/2},\qquad
+ \Gamma_s=G_s B G_s^{-1}
+     =M^{1/2}M_0^{-1/2}=V\sqrt{\Omega_r}\Omega_{r0}^{-1/2}V_0^\dagger .
+\]
+For the expression in $M,M_0$ use $G_s\sqrt{\Omega_r}V^\dagger=M^{1/2}$, and for the last use $V\sqrt{\Omega_r}G_s=M^{1/2}$, with the corresponding identities for $M_0$. Thus $\tr_Y \Gamma_s^\dagger \Gamma_s=I$. Define the column norm by $\|C\|_{\rm col}=\|\tr_Y C^\dagger C\|^{1/2}$. This is the norm of the stacked maps $v\mapsto C(v\otimes |y\rangle)$ over an orthonormal basis of $Y$. Left multiplication costs the operator norm and so does right multiplication by a matrix trivial on $Y$. The middle factor in the last expression for $\Gamma_s$ has column norm one. By \eqref{e14}, changing to the twice-cut system changes $\Gamma_s$ in column norm and $W$ in ordinary norm by at most $C e^{-c w_0}$. Their twice-cut versions are confined to the exit side of the second cut.
+
+Use $Q(z)=e^{-iz{\Kth}}e^{iz{\Kth}_s}$ and put
+\begin{equation}\label{e15}
+ \Gamma_* =G_Z\left(\int_{\mathbb R} k_0(t) Q(t) B Q(t)^{-1}\,dt\right)G_Z^{-1}
+     =\int_{\mathbb R}k_0(t+i/2) Q(t) \Gamma_s Q(t)^\dagger\,dt .
+\end{equation}
+The equality shifts the contour by $i/2$, using $Q(t+i/2)=G_Z^{-1}Q(t)G_s$. All vertical remainders vanish by the kernel bound at fixed finite size. The shifted kernel integrates to one. For $|t|\le\delta w_0$, \eqref{e12} and the support approximation just proved allow replacing the conjugated $\Gamma_s$ by $\Gamma_s$ with column error $C e^{-c w_0}$. Indeed the localised echo commutes with the twice-cut version. At long times the column norm is one. This bounds $\|\Gamma_*-\Gamma_s\|_{\rm col}$, and then $\|H_*-I\|$ by multiplying the stacked maps.
+
+For the order comparison the unshifted integral in \eqref{e15} gives
+\[
+ \Omega_1^{-1/2}G_Z^{-1} \Gamma_* G_Z \Omega_0^{1/2}
+ =\int k_0(t)
+ (\Omega_1^{-1/2}Q(t)\Omega_1^{1/2}) W
+ (\Omega_0^{-1/2}Q(t)^\dagger \Omega_0^{1/2})\,dt .
+\]
+Here $W$ commutes with $\Omega_l$. At short times the matrix integrand without the scalar is within $C e^{-c w_0}$ of $W$ by \eqref{e12}, \eqref{e14} and disjoint supports after the same replacements. The tail costs $C\exp(C h-c e^{\delta h})$ for islands and $C\int_{|t|>\delta \ell_h}e^{C(1+|t|)-\cosh t}\,dt$ for junctions by \eqref{e13}. Both are $O(e^{-c w_0})$. A matrix this close to a unitary has singular values within that error of one. Taking its product with its adjoint in this order and undoing the congruence proves \eqref{e10}.
+\end{proof}

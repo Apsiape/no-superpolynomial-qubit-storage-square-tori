@@ -1,0 +1,63 @@
+\section{The ensemble yields a common basis}\label{onebasispf}
+\begin{proof}[Completion of the proof of \tref{basis}]
+We start from the ensemble of \eqref{e42} in \stref{measurement}.
+
+We write $D$ for system dimension, $\op{tr}=\tr/D$. Remove the scalar part of ${\Kth}$ and write it in distinct nonconstant Hermitian product strings $F_j$ orthonormal for normalised trace with the identity in each site basis. We write ${\Kth}=\sum c_j F_j,\ S=\sum c_j^2,\ f(t)=\log\op{tr}e^{-t{\Kth}}$. Coefficients, support sizes, norms and incidence remain bounded by local expansion. We check
+\[
+      f(t)\le C t^2 S\quad (|t|\le 2),\qquad f(t)\ge c t^2 S\quad(0\le t\le1).
+\]
+Greedily colour the strings with a fixed number of colours of disjoint supports. The log trace exponential is convex by the variational formula maximizing the mean exponent minus entropy relative to uniform, which follows by nonnegativity of relative entropy and equality for the exponential state. Use convexity on the average of the colour sums scaled by the colour count, then trace factorization and the scalar exponential remainder with vanishing linear trace term. For the lower bound take a colour carrying a constant fraction of $S$ and trial density relative to normalised trace $\prod (I-\lambda t c_j F_j)$ over that colour, for fixed small $\lambda$. Its factors lie between $1/2$ and $3/2$, and its entropy cost is $O(\lambda^2 t^2 S)$ by Taylor expansion. The mean of $-t{\Kth}$ gets $\lambda t^2\sum_{\rm selected} c_j^2$ from the selected strings. Every other nonzero contribution matches a product of at least two selected strings by orthogonality. Disjointness makes the match unique and incidence bounds the number through each selected string. Bound two selected coefficients by half their summed squares and all others by constants to obtain error $O(\lambda^2 t^3 S)$. Choose $\lambda$ small.
+
+By convexity $f(t)-2f(t/2)$ increases for $t\ge0$. For a sufficiently large fixed $j$ the preceding bounds and a telescoping sum yield
+\[
+  cS/2\le f(1)-2^j f(2^{-j})
+    =\sum_{i=0}^{j-1}2^i\big(f(2^{-i})-2f(2^{-i-1})\big)
+    \le(2^j-1)(f(1)-2f(1/2)).
+\] Hence $\tr G/\sqrt D\le e^{-c_1 S}$. The same estimates for $R=D\sigma$ give $\op{tr}R^{-1},\op{tr}R^2\le e^{CS}$. For $Z=T^\dagger T$ we obtain
+\[
+ \op{tr} R Z\le e^{CS}\|T\|\sqrt{\op{tr} Z},
+ \qquad \op{tr} Z\le e^{CS}\|T\|\sqrt{\op{tr} R Z}
+\]
+by Cauchy--Schwarz, factoring through $R^{1/2},R^{-1/2}$ in the second. Use the second on each site commutator. At normalised trace the commuting orthogonal projections averaging out sites give variance bounded by the sum of their squared projection errors since their product projects to scalars. Each error is bounded by the site tests up to a constant by expanding a site unitary. Sum by Cauchy--Schwarz, then use the left inequality on the deviation from the tracial mean. This gives
+\begin{equation}\label{e43}
+               \operatorname{Var}_\sigma X\le P(N)e^{CS}u(X)^{1/2}.
+\end{equation}
+
+\paragraph{Reducing the number of columns.}
+Let $f_i=G^{-1}v_i$, so $\sum f_i f_i^\dagger=I$. Let $P_*$ cut to eigenvalues of $\sigma$ at least $e^{c_1 S}/D$, of rank $k\le D e^{-c_1 S}$. Its omitted mass is at most $e^{-c_1 S/2}$ by the trace estimate on $G$. Replace $f_i$ by $g_i=P_* f_i$, so the summed squared changes after $G$ equal $\tr\sigma(I-P_*)$ by the identity resolution. For any two lists of equal length the change of the square root of the expression in \eqref{e42} is at most twice the Euclidean norm of the column changes by using the same scalar choices both ways.
+
+Discard zero columns and for nonzero $g$ use the positive operator $L_g$ on Hilbert--Schmidt space with quadratic form
+\[
+                 L_g(Y)=|\langle Gg,Yg\rangle|^2/\|Gg\|^2 .
+\]
+It is bounded by $\|Yg\|^2$, so has norm at most $\|g\|^2$ and $\sum L_{g_i}\le I$. At $Y=XG$ one has $\min_{|a|\le1}\|(X-a)Gg\|^2=\|Yg\|^2-L_g(Y)$ by minimising the scalar quadratic.
+
+For $k>0$ draw $D$ independent samples from the nonzero columns with probabilities $\pi_i=\|g_i\|^2/k$. If draw $j$ selects column $i$, set
+\[
+ h_j=g_i/\sqrt{D\pi_i},\qquad Z_j=(g_i g_i^\dagger\oplus L_{g_i})/\pi_i .
+\]
+Then $0\le Z_j\le k I$ and $\mathbb E Z_j\le I$. For $a=\mathbb E\|\sum(Z_j-\mathbb E Z_j)\|$, Jensen using an independent copy, symmetry of each difference and the triangle inequality give $a\le 2\mathbb E\|\sum \varepsilon_j Z_j\|$ with independent uniform signs. Replacing signs by standard Gaussians costs at most the reciprocal mean absolute Gaussian by conditioning on their signs and using convexity. Apply the Gaussian estimate above conditionally on the draws with $Z_j^2\le k Z_j$ and dimension $D+D^2$. This gives $a\le C\sqrt{(1+N)k(a+D)}$. Solving and choosing a sample no worse than the mean gives simultaneously
+\[
+ \left\|\sum h_j h_j^\dagger-P_*\right\|,\quad
+ \left\|\sum L_{h_j}-\sum L_{g_i}\right\|
+   \le \zeta=C\left(\sqrt{(1+N)k/D}+(1+N)k/D\right).
+\]
+Thus the truncated variance changes by at most $2\zeta$ for \emph{all} $X$ since $\|XG\|_2\le1$. The concentration argument is an existence proof, with no numerical sampling.
+
+If $\zeta<1/2$, multiply the columns by $(\sum h_j h_j^\dagger)^{-1/2}$ on $P_*$. The summed squared change after $G$ is $\tr\sigma(P_*-\sqrt{\sum h_j h_j^\dagger})^2\le C\zeta^2$. In coordinates adapted to $P_*$ these $k$ rows now form an orthonormal list of length-$D$ vectors. Complete to a unitary with columns $e_i$, adding exactly the omitted mass in summed squared change after $G$. Thus their variance $V_{\rm bas}(X)$ on columns $G e_i$ obeys
+\[
+                 V_{\rm bas}(X)\le C V(X)+P(N)e^{-c_2 S}
+\]
+for some $c_2>0$. If $k=0$ or $\zeta\ge1/2$, the omitted mass bound or the bound on $k/D$ makes the remainder at least one for an enlarged polynomial and smaller $c_2$. Use any basis in that case. For the chosen basis also $V_{\rm bas}(X)\le\operatorname{Var}_\sigma X$ by the constant scalar choice. Replace the remainder by its minimum with \eqref{e43}, bounded by the geometric interpolation with weight $0<\lambda<c_2/(C+c_2)$ on \eqref{e43}. This cancels the exponential and gives a polynomial times a fixed positive power of $u(X)$, by \eqref{e42} and the trivial bound above one.
+
+\paragraph{The thermal norm.}
+Minimising the squared error separately in each column gives
+\[
+ w_i=\|G e_i\|^2,\qquad a_i=\frac{\langle G e_i,XG e_i\rangle}{w_i},
+ \qquad \|XG-G\mathcal Q(X)\|_2^2=V_{\rm bas}(X).
+\]
+Here $a_i$ is the $i$th diagonal entry of $\mathcal Q(X)$. Take adjoints and use \eqref{e1} to replace $GX$ by $XG$ at cost $d(X)$. This gives
+\[
+                     \|(X-\mathcal Q(X))G\|_2\le C N^{\zeta_C} u(X)^\nu
+\]
+for fixed $\nu>0$. On input $\sigma$ the measurement gives outcome $i$ with probability $w_i$. Preparing $G e_i/\sqrt{w_i}$ then returns $\sum_i G|e_i\rangle\langle e_i|G=\sigma$ on average. This proves \tref{basis}.\end{proof}

@@ -1,0 +1,161 @@
+\clearpage
+\section{Lean formalization}\label{lean}
+\noindent The Lean README uses the earlier numbers. Proposition~3.4 is \pref{rate}, Corollary~3.5 is \lref{davies} and Corollary~14.1 is Corollary~\ref{purepower}. For \S1 see \S\S\ref{intro}--\ref{results}, and for \S3.1 see \S\S\ref{generators}--\ref{exact} and \S\ref{refform}.\par\medskip
+
+\noindent
+The first five rows match printed results to their Lean proofs. Nothing outside the table is claimed as formalized: Theorem~\ref{basis} is stated in Lean, where its exponent $\zeta_C$ is named \texttt{a}, but not proved there, and Theorems~\ref{simulator} and~\ref{breaking} are not formalized. The last three rows show that the formal hypotheses are not vacuous: at $H=0$ two examples meet them with initial Bell score one, and the formal form agrees with \eqref{integral}.
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}p{.24\linewidth}p{.43\linewidth}@{}}
+\toprule
+Paper statement & Lean declaration & Scope and hypotheses\\
+\midrule
+Theorem~\ref{storage}\newline Thermal encodings\newline $F(t)<1/2+\delta$
+& \texttt{TwoD.TheoremA}
+& \raggedright\arraybackslash Tori of \stref{class}, $\beta>0$, any decoder. Lean requires \eqref{floor} and omits the spatial decay assumption \eqref{local}. One $K>0$ works for all parameters of the dissipation bound and $\delta>0$ at $t\ge N^K$ for large $N=L^2$. \\
+\addlinespace[.7em]
+Theorem~\ref{pair}\newline Thermal commutators\newline Additive error $C_p N^{-p}$
+& \texttt{TwoD.TheoremB}
+& \raggedright\arraybackslash Tori of \stref{class}, $\beta>0$, $L\ge1$. For Hermitian contractions, one $\theta>0$ works for all error powers $p>0$. \\
+\addlinespace[.7em]
+Theorem~\ref{arbitrary}\newline Arbitrary encodings\newline $T\ge N^b$, $N=L^2$
+& \texttt{TwoD.TheoremD}
+& \raggedright\arraybackslash Tori of \stref{class}, $\beta>0$, either reference generator. Under \eqref{averaged} the bound holds for all encoders and decoders. From the evolution equations of \stref{general} (\texttt{Evolves}) and the generator hypotheses, the proof derives the composition law, complete positivity and trace preservation of the propagator. \\
+\addlinespace[.7em]
+Proposition~\ref{rate}\newline Storage implies a pair, with rates\newline $T\ge1$, $\delta>0$
+& \texttt{TwoD.Proposition34}
+& \raggedright\arraybackslash Nonempty finite site sets, local bounds, $\beta>0$. For thermal encodings under \eqref{floor}, Lean proves the rate bounds. For fixed excess and superpolynomial times, a fixed pair $i\ne j$ has commutator norm bounded away from zero on a subsequence. \\
+\addlinespace[.7em]
+Lemma~\ref{davies}\newline Complete exact\newline Davies bath\newline $c=\kappa e^{-\beta^2/(32a)}$
+& \texttt{TwoD.Corollary35}
+& \raggedright\arraybackslash Tori of \stref{class}, $\beta,a,\kappa>0$, linewidth reference generator. With any Gibbs-stationary Markov addition, \eqref{averaged} holds almost everywhere with $\mu_v$ the Haar probability. The result does not assert that a propagator exists. \\
+\addlinespace[.7em]
+Thermal example
+& \texttt{TwoD.Nonvacuity}
+& \raggedright\arraybackslash $L\ge1$, $d_0\ge2$, $\beta,a>0$. At $H=0$ a thermal encoding attains $F(0)=1$ for the linewidth reference generator. \\
+\addlinespace[.7em]
+Linewidth identity
+& \texttt{TwoD.Nontriviality}
+& \raggedright\arraybackslash $H=0$, $\beta,a>0$, orthonormal site lists. The form is half the sum of squared KMS commutator norms for all $X$. \\
+\addlinespace[.7em]
+Averaged example
+& \texttt{TwoD.NonvacuityD}
+& \raggedright\arraybackslash $L\ge1$, $d_0\ge2$, $\beta,a>0$. At $H=0$ a point mass at the identity and $c=1$ allow $F(0)=1$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+\textbf{The quantifiers in the Lean statement of Theorem~\ref{arbitrary}.}
+The statement is \texttt{TheoremD\_statement} below. The order of the quantifiers matters. The exponent $b$ is quantified after the system bounds and $\beta$ but before the reference convention and $c$. The constant $C$ and starting size $N_0$ may depend on these bath parameters. The last line bounds the Bell score for every encoder $E$ and decoder $R$.
+
+\newpage
+\paragraph{Formal statement of Theorem~\ref{arbitrary} and its hypotheses.}
+\begingroup\footnotesize
+\begin{verbatim}
+abbrev SuperC (ι : Type) [Fintype ι] [DecidableEq ι] := Op ι →L[ℂ] Op ι
+abbrev Propagator (ι : Type) [Fintype ι] [DecidableEq ι] := ℝ → ℝ → SuperC ι
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+def TraceDual (L : Op ι → Op ι) (A : SuperC ι) : Prop :=
+  ∀ ρ X, trace (A ρ * X) = trace (ρ * L X)
+
+def GibbsStationary (β : ℝ) (H : Op ι) (L : Op ι → Op ι) : Prop :=
+  ∀ X, trace (gibbs β H * L X) = 0
+
+structure Evolves (L : Path ι) (P : Propagator ι) : Prop where
+  initial : ∀ u : ℝ, 0 ≤ u → P u u = 1
+  forwardAC : ∀ u v : ℝ, 0 ≤ u → u ≤ v →
+    AbsolutelyContinuousOnInterval (fun t => P t u) u v
+  backwardAC : ∀ u v : ℝ, 0 ≤ u → u ≤ v →
+    AbsolutelyContinuousOnInterval (P v) u v
+  forward : ∀ u v : ℝ, 0 ≤ u → u ≤ v → ∀ᵐ t ∂volume.restrict (Ioo u v),
+    ∃ A, TraceDual (L t) A ∧ HasDerivAt (fun s => P s u) (A * P t u) t
+  backward : ∀ u v : ℝ, 0 ≤ u → u ≤ v → ∀ᵐ t ∂volume.restrict (Ioo u v),
+    ∃ A, TraceDual (L t) A ∧ HasDerivAt (P v) (-(P v t * A)) t
+
+def rotation (H : Op ι) (t : ℝ) : SuperC ι := LinearMap.toContinuousLinearMap
+  { toFun := fun X => NormedSpace.exp ((Complex.I * t) • H) * X *
+      NormedSpace.exp ((-(Complex.I * t)) • H)
+    map_add' := by intros; simp only [mul_add, add_mul]
+    map_smul' := by intros; simp only [mul_smul_comm, smul_mul_assoc, RingHom.id_apply] }
+
+def Rotations (H : Op ι) := ↥(closure (range (rotation H)))
+
+def rotMap {H : Op ι} (U : Rotations H) : SuperC ι := U.val
+
+variable {S : Type} [Fintype S] [DecidableEq S] {e : Sites S}
+
+def AveragedFloor (conv : Convention) (c β : ℝ) (H : Alg e) (F : Tests e)
+    (L : Alg e → Alg e) (μ : Measure (Rotations H)) : Prop :=
+  ∀ X, c * (∫ U, D conv β H (orthList F) (rotMap U X) ∂μ) ≤ -(kms (G β H) X (L X)).re
+
+structure Averaged (conv : Convention) (c β : ℝ) (H : Alg e) (L : Path (Config e))
+    (P : Propagator (Config e)) (μ : ℝ → Measure (Rotations H)) : Prop where
+  evolves : Evolves L P
+  markov : ∀ᵐ t ∂volume.restrict (Ici (0 : ℝ)), Markov (L t)
+  stationary : ∀ᵐ t ∂volume.restrict (Ici (0 : ℝ)), GibbsStationary β H (L t)
+  probability : ∀ t ≥ 0, IsProbabilityMeasure (μ t)
+  measurable : ∀ s, MeasurableSet s →
+    AEMeasurable (fun t => μ t s) (volume.restrict (Ici (0 : ℝ)))
+  floor : ∃ F : Tests e, ∀ᵐ t ∂volume.restrict (Ici (0 : ℝ)),
+    AveragedFloor conv c β H F (L t) (μ t)
+
+def TheoremD_statement : Prop :=
+  ∀ (d₀ : ℕ) (r J : ℝ) (z : ℕ) (β : ℝ), 0 < β →
+    ∃ b : ℝ, 0 < b ∧ ∀ (conv : Convention) (c : ℝ), 0 < c →
+    ∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ 1 ≤ N₀ ∧ ∀ L : ℕ, N₀ ≤ L^2 →
+      ∀ T : ℝ, ((L^2 : ℕ) : ℝ) ^ b ≤ T →
+      ∀ (e : Sites (Torus L)) (h : Interaction e), Sheet d₀ r J z h →
+      ∀ M P μ, Averaged conv c β (energy h) M P μ →
+      ∀ (E : Channel Bit (Config e)) (R : Channel (Config e) Bit),
+        let N : ℝ := (L^2 : ℕ)
+        score E (P T 0) R ≤ 1/2 + 1/(2*N) + C * N^(-8 : ℝ)
+\end{verbatim}
+\endgroup
+
+\paragraph{The names in the formal statement.}
+\texttt{TwoD.TheoremD} proves \texttt{TheoremD\_statement}. The excerpt is from \texttt{lean/StatementsD.lean}. The other project definitions are in \texttt{lean/Statements.lean}.
+
+In the last declaration, $L$ is the side length. The predicate \texttt{Sheet} puts $H=\texttt{energy h}$ in the class of \stref{class} with bounds $d_0,r,J,z$. The generator path is \texttt{M}, called \texttt{L} in \texttt{Evolves}. The propagator \texttt{P} acts on states, and \texttt{TraceDual} relates its generator to that on observables. Thus \texttt{P T 0} is $T_{T:0}$ and \mbox{\texttt{score E (P T 0) R}} is $F(T)$.
+
+The type \texttt{Convention} selects the linewidth or frequency reference generator. In \texttt{AveragedFloor}, \texttt{D conv} gives $\Db_0$ on orthonormal site lists, \texttt{kms (G β H)} is the KMS pairing and \texttt{Rotations H} is $\mathcal G$. This predicate expresses \eqref{averaged} at one time. The structure \texttt{Averaged} requires it almost everywhere, with a measurable family of probabilities $\mu_v$, Gibbs-stationary Markov generators and a propagator satisfying the forward and backward equations.
+
+\paragraph{Axioms of the formal result.}
+\begin{verbatim}
+'TwoD.TheoremD' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+\texttt{propext} identifies logically equivalent propositions. \texttt{Classical.choice} selects an element of a nonempty type. \texttt{Quot.sound} identifies related elements in the quotient. The proof uses only these three axioms. The assumptions on the system and bath are explicit hypotheses.
+
+\paragraph{Lean and library versions.}
+\begin{verbatim}
+lean-toolchain   leanprover/lean4:v4.35.0
+Lean commit      eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Lake             5.0.0-src+eb6cafb
+
+lake-manifest.json (Git revisions)
+mathlib          56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible        dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph      a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets     df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop            4a174c490d8707121c4a9290800489f105d85e07
+Qq               dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries        66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli              c24fe6078c630e89b489bffe59b3e20ac30d12c8
+
+SHA-256 of lean/SHA256SUMS
+4621bf5e8bc30132ee5b4ffd8899065b70f7013a4cc32b756d14676b1cf3862e
+\end{verbatim}
+
+\paragraph{Reproduction.}
+The Zenodo link on p.~\pageref{archive} (concept DOI \texttt{10.5281/zenodo.25304972}) opens the latest version. Choose the archive whose \texttt{lean/SHA256SUMS} has the SHA-256 digest above. With Lean~4.35.0 installed through \texttt{elan}, run these commands in order from \texttt{lean/}.
+\begin{verbatim}
+lake exe cache get
+lake build Solution SolutionD
+lake env lean -j1 -M6144 scripts/AuditD.lean
+\end{verbatim}
+The first command fetches the cache. The second builds both libraries. A plain \texttt{lake build} builds only \texttt{Solution}, which covers Theorems~\ref{storage} and~\ref{pair}, Proposition~\ref{rate}, the thermal example and the linewidth identity. \texttt{SolutionD} covers Theorem~\ref{arbitrary}, Lemma~\ref{davies} and the averaged example.
+
+The last command prints the axiom dependencies of all 6,154 named declarations imported by \texttt{Solution} and \texttt{SolutionD}, including the eight in the table. Each list is a subset of the three axioms shown for \texttt{TwoD.TheoremD}. For optional checks that replay the proofs in the Lean and Nanoda kernels and compare the proved statements with the statement files, see \texttt{lean/README.md}.

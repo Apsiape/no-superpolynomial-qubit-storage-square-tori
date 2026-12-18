@@ -1,0 +1,48 @@
+\section{Interpolation recovers the single-site tests}\label{testproofs}
+We use the rotated state, powers and jump labels of \stref{entropy}.
+
+\begin{proof}[Proof of \lref{shortD}]
+For one orthonormal site basis operator let $J_l$ be the reference jump of \stref{generators}, including $e^{-\beta\ad_H/4}$ in the linewidth convention. Thus \lref{form} uses $\widehat J_l=\tau^{-1/4}J_l\tau^{1/4}$. At physical time $\beta v$ the time density in \eqref{integral} becomes $dv/\cosh(2\pi v)$. For $z=1/2+iy$, multiplying the symmetrically weighted commutator on both sides by $\tau^{iy/2}$ gives the identity
+\begin{align*}
+ \sK{[\alpha_v(\widehat J_l),X_z]}
+ &=\|\alpha_{v-y/2}(J_l)\rho^z
+          -\rho^z\alpha_{v+y/2}(\mathcal T_{1/2}(J_l))\|_2\\
+ &=\|E_z(\alpha_{v-y/2}J_l)\|_2 .
+\end{align*}
+At $v=t+y/2$, $|t|\le1$, the time density is bounded below by a positive constant times $e^{-\pi|y|}$. Both label measures have density bounded below on $|l|\le1$. Hence for $\mathcal A=[-1,1]^2$, $\lambda_{\rm im,1}=\lambda_{\rm im,0}+\pi$, \eqref{lineform} gives \eqref{rectangle}.
+
+Here are details of the interpolation with changing Schatten norm. For a matrix family $A(z)$ and target $x+iv$ take a norming matrix for the bilinear pairing $\tr D A(x+iv)$, of norm one in Schatten class $1/(1-x)$. Keeping its two singular vector matrices, replace each positive singular value $\lambda$ by $\lambda^{(1-z+iv)/(1-x)}$, leaving zeros zero. This gives an analytic $D(z)$ of norm one in class $1/(1-\Re z)$ on every vertical line.
+
+Use this test on $A(z)=E_z(\alpha_t J_l)$ at $x=s$. The scalar $g(z)=\tr D(z)A(z)$ is bounded on the left edge by $2\|J_l\|\le C_0$ by the Gaussian kernels for $|l|\le1$. On the right edge of $0\le\Re z\le1/2$ use the norm in \eqref{rectangle}. Multiply $g(z)$ by
+\[
+ e^{(z-iv)^2}C_0^{2z-1}C_1^{-2z},
+ \qquad C_1=C e^{\lambda_{\rm im,1}|v|/2} \mathcal B(t,l).
+\]
+The left bound is $e^{-(y-v)^2}$ and the right squared integral is at most one since $e^{-2(y-v)^2+\lambda_{\rm im,1}|y|}\le C e^{\lambda_{\rm im,1}|v|}$. Cauchy's formula on expanding rectangles bounds the value at $s+iv$ by a fixed constant. On the left integrate the Gaussian divided by the distance to the test point. On the right use Cauchy--Schwarz with the inverse distance in $L^2$. The horizontal sides vanish at fixed size. Undoing the factors proves \eqref{shortinter}, with a zero bound obtained by positive regularisation. Squaring and using H\"older in \eqref{rectangle} yields \eqref{shortobs}.
+\end{proof}
+
+\begin{proof}[Proof of \lref{removeD}]
+The test $X_z$ need not satisfy the operator norm hypothesis of \lref{obs}. Instead apply the observation argument to the error itself. For fixed $z=s+iv$ put
+\[
+ b_*(t)=\max_A\|E_z(\alpha_t A)\|_{1/s}
+\]
+over the unfiltered site basis operators. We have $\|\alpha_t A\|\le1$ and $\|\mathcal T_z(\alpha_t A)\|\le2$ by the commutator series of \lref{central}, uniformly in $v,t$. Expand $i[\Kth,A]$ into a bounded sum of words of bounded length with bounded coefficients by incidence and local dimension. The product rule bounds the derivative norm of every tested function by $C b_*(t)$. Integration in either direction gives $b_*(t)\le e^{C|t|}b_*(0)$.
+
+For $b_*(0)>0$ take a maximising basis operator and apply a norming linear functional at zero to its error as a function of $t$. Divide by $b_*(0)$ to obtain $g(0)=1$, $|g(t)|+|g'(t)|\le C e^{C|t|}$ with constants independent of $v$. Because $E_z$ is linear in the basis operator, the corresponding observations in \eqref{shortobs} are convolutions of $g$. For dimensionless gap $\Delta=\beta w$ and $a'=a/\beta^2$ the two multipliers are
+\[
+ e^{-a'\Delta^2-\Delta/4+i l\Delta/\beta},
+ \qquad c_0\sqrt{\gamma(l)}\,e^{-a'(\Delta-\beta l)^2}.
+\]
+Completing the square and using Fourier inversion gives, up to continuous scalar factors bounded above and away from zero in modulus,
+\[
+ \int_{\mathbb R} e^{-u^2/(4a')} e^{-i\Omega u}g(t'+u)\,du ,
+ \qquad
+ (\Omega,t')=
+ \begin{cases}
+ (-1/(8a'),\,t+l/\beta)&\text{linewidth},\\
+ (\beta l,\,t)&\text{frequency}.
+ \end{cases}
+\]
+
+The squared integral of these observations over $\mathcal A$ has a uniform positive lower bound. Otherwise the growth and derivative bounds give a locally uniform subsequential limit of the functions $g$. Gaussian domination gives a continuous limiting observation vanishing throughout the rectangle. Fix $l=0$. Translating the integration variable and dividing by the nonzero factors in $t'$ gives the entire bilateral Laplace transform of $e^{-u^2/(4a')}e^{-i\Omega u}g(u)$, zero on an interval. Its Fourier transform therefore vanishes. Convolving with narrowing Gaussians recovers the continuous function, contradicting $g(0)=1$. Combining this with \eqref{shortobs} and the growth estimate, including its zero case, proves \eqref{bareD}.
+\end{proof}

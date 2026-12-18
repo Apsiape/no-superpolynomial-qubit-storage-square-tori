@@ -1,0 +1,147 @@
+\section{Setting and assumptions}\label{setting}
+Assumption~1 fixes the Hamiltonian class. Assumptions~2 and~3 give two ways to compare the bath with a specified reference generator. Assumption~4 concerns just one interval and enters only the assertion about additions in \tref{breaking}(X).
+
+\subsection{The lattice and its Gibbs state}\label{class}
+\assumption{1}{model}{amodel}
+We take $\Lambda=(\mathbb Z/L\mathbb Z)^2$, $N=L^2$, with periodic maximum distance. For $H=\sum_e h_e$, we fix bounds $d_0,r,J,z$ on site dimension, term diameter, term norm and terms incident at a site. At fixed $0<\beta<\infty$ we allow arbitrary Hermitian terms at each size and drop scalar offsets. The allowed sizes can be any unbounded set. Neither translation invariance nor consistency between sizes is required.
+
+Long-range loop interactions \cite{glio} and bosonic modes \cite{hamma} change these assumptions. Examples of entropic order persisting to high temperature \cite{han,hk} use bosonic degrees of freedom beyond our bounds on local dimension and term strength.
+
+The equilibrium state is $\sigma=e^{-\beta H}/\tr e^{-\beta H}$. We give the definitions below on finite systems so that individual estimates also apply away from the square lattice.
+
+\subsection{Norms and single-site tests}\label{norms}
+We set $\Kth=\beta H$ and $G=\sqrt\sigma$. The right norm is $\|T\|_\sigma=\|TG\|_2$, with Hilbert--Schmidt norm for ordinary trace. We denote the operator norm by $\|\cdot\|$. At site $x$ we choose a Hermitian operator basis $(F_{xa})_a$ orthonormal for ordinary trace and extend by identity. We write
+\[
+       g_X=g(X)=\sum_{x,a}\|[F_{xa},X]G\|_2^2,\qquad u(X)=\sqrt{g_X}.
+\]
+Orthogonality makes this sum basis independent. A family of Hermitian contractions is \emph{almost invariant} if $g_X$ is negligible, meaning $O(N^{-p})$ for every fixed $p>0$.
+
+We write $\tau=\sigma\otimes I/2$ when the untouched qubit is present, and $\tau=\sigma$ otherwise. This weight extends $u$ and the right norm to the joint system.
+
+The Kubo--Martin--Schwinger~(KMS) pairing and its norm are
+\[
+ \langle X,Y\rangle_{\rm KMS}=\tr\sqrt\tau X^\dagger\sqrt\tau Y,\qquad
+ \sK X=\sH{\tau^{1/4}X\tau^{1/4}} .
+\]
+All logarithms are natural. In estimates $C,c$ may vary from line to line. The comparison constant $c$ in Assumption~2 is fixed.
+
+\subsection{Markov dynamics and two reference generators}\label{generators}
+We use Heisenberg generators, with star for their action on states. A Markov generator on observables has a Hamiltonian term and dissipators
+$\mathcal D_J(X)=J^\dagger XJ-\{J^\dagger J,X\}/2$. The completely bounded norm takes the supremum of operator map norms under identity extensions. We use the trace norm $\|X\|_1=\tr\sqrt{X^\dagger X}$ and the diamond norm (the corresponding supremum of induced trace norms) without a factor of one half.
+
+For local filters see \cite{ckg} and for finite jump lists see \cite{dll}. At each site the reference generator uses a finite Hermitian list whose traceless projections $A$ satisfy
+$\sum_A|\tr AZ|^2\ge f_0\tr Z^2$ for every traceless Hermitian $Z$, with fixed $f_0>0$. Scalar parts of the list may be retained in the jump formulas. We sum over all sites without volume normalisation.
+
+We set $\ad_H=[H,\cdot]$ and $A(t)=e^{it\ad_H}A$. In the following formulas the operators $A$ are the original Hermitian operators of each site list, not their traceless projections. We fix one reference convention and its parameters for all these operators and sizes.
+\begin{itemize}
+\item The linewidth convention uses $J_z=e^{-a\ad_H^2-\beta \ad_H/4}A(z)$ with uniform probability on $[-1,1]$, $a>0$.
+\item The frequency convention \cite[Sections I--II, (2.4) and (2.8)]{ckg} uses
+$J_\nu=c_0\sqrt{\gamma(\nu)}e^{-a(\ad_H-\nu)^2}A$ with Lebesgue measure, $c_0\ne0$, $a=1/(4\sigma_E^2)$. Take
+$\gamma(\nu)=\exp[-\beta\max(\nu+\beta\sigma_E^2/2,0)]$ or a positive multiple of $\exp[-(\nu+\omega_0)^2/(2\sigma_\gamma^2)]$ with $2\omega_0=\beta(\sigma_E^2+\sigma_\gamma^2)$.
+\end{itemize}
+In both cases we set
+\[
+ M_J=\sum_l J_l^\dagger J_l,\quad
+ B=\tfrac i2\tanh(\beta \ad_H/4)M_J,\qquad
+ \LL_{\rm ref}=i[B,\cdot]+\sum_l\mathcal D_{J_l},
+\]
+including the measures in the sums. Frequencies here are output minus input energy.
+
+We write $\Db(X)=-\langle X,\LL_{\rm ref}X\rangle_{\rm KMS}$ and reserve $\Db_0$ for orthonormal site lists. Lemma~\ref{form} proves symmetry and stationarity for both conventions.
+
+\subsection{Two dissipation bounds}\label{general}
+\assumption{2}{averaged dissipation, for a specified reference generator}{abath}
+We write $T_{v:u}$ for evolution of states from $u$ to $v$, using $T_t$ for $T_{t:0}$. The instantaneous Markov generator $\LL_v$ acts on observables. We require locally absolutely continuous propagators obeying the forward and backward equations and $\LL_{v*}(\sigma)=0$ almost everywhere, with $H$ fixed.
+
+We use the KMS pairing $\langle X,Y\rangle_{\rm KMS}=\tr G X^\dagger G Y$. We use $\Db_0$ for the form of the specified reference generator with orthonormal site lists (\stref{generators}). We let $\mathcal G$ be the compact closure of $X\mapsto e^{itH}Xe^{-itH}$ and $\mu_{\rm H}$ its Haar probability. We allow any measurable family of probabilities $\mu_v$ on $\mathcal G$. For some size-independent $c>0$ we require, almost everywhere,
+\begin{equation*}\tag{F1}\label{averaged}
+ -\Re\langle X,\LL_v X\rangle_{\rm KMS}
+       \ge c\int_{\mathcal G}\Db_0(\mathcal U X)\,d\mu_v(\mathcal U)
+       \qquad\text{for all }X .
+\end{equation*}
+Neither spatial decay nor symmetry is required in this assumption. A point mass at the identity tests the reference form directly.
+
+\assumption{3}{filtered dynamics}{afilt}
+We call a generator quasi-local if it is a sum of maps $\mathcal M_b$ on balls $b$, tensored with identity elsewhere, with
+\begin{equation*}\tag{C1}\label{local}
+ \sup_x\sum_{b\ni x,\ {\rm rad}(b)\ge v}\|\mathcal M_b\|_{\rm cb}
+                  \le K_0 e^{-\mu v}\qquad(v\ge0).
+\end{equation*}
+Here $K_0,\mu>0$ are independent of size. The bound includes coherent terms. Only the total generator need fix the Gibbs state in the Schr\"odinger picture. We allow piecewise continuous time dependence with uniform bounds, imposing the generator conditions at each time.
+
+The filtered dissipation bound requires \eqref{local} and
+\begin{equation*}\tag{C2}\label{floor}
+ \LL=s\,i[H,\cdot]+\mathcal S,\qquad
+ -\Re\langle X,\LL X\rangle_{\rm KMS}\ge r_0 \Db(X),\qquad
+ \Db(X)=-\langle X,\LL_{\rm ref}X\rangle_{\rm KMS} .
+\end{equation*}
+Here $s$ is real, $\mathcal S$ is a KMS-symmetric Markov generator and $r_0>0$ is fixed. This gives stationarity since $\mathcal S(I)=0$ and $[H,\sigma]=0$. This assumption is on the total generator. The spatial summands in \eqref{local} need not be separately stationary.
+
+The proof of \tref{storage} and the estimate in \pref{rate} use only \eqref{floor} and stationarity. Corollary~\ref{three} uses \eqref{local} to meet the spatial hypotheses of \cite[\S1.3]{crystal}. The inequality in \eqref{floor} extends to the reference qubit by expanding in an orthonormal matrix basis there. By \lref{form}, Assumption~3 gives Assumption~2 for the chosen convention with the point mass at the identity and $c=r_0 f_0$.
+
+\paragraph{A spanning list can have vanishing strength.}
+At $H=0$ on qubits take one spin with normalised Pauli directions $Z,(Z+\epsilon X)/\sqrt{1+\epsilon^2},(Z+\epsilon Y)/\sqrt{1+\epsilon^2}$. These span for every $\epsilon>0$, yet the dissipation of $Z$ is $O(\epsilon^2)$. More directly, scaling a complete orthonormal list on one spin by $e^{-N}$ slows its whole linewidth generator by $e^{-2N}$. Encoding directly to that spin with all others maximally mixed is thermal and loses $O(te^{-2N})$ in fidelity by integration. Linear span alone cannot give the theorem.
+
+\subsection{The exact Davies bath and the jump condition}\label{exact}
+For spectral projections $\Pi_E$ of $H$ write $w$ for the physical output energy minus the input energy. The corresponding gap of $\Kth$ is $\beta w$, and the energy released in \cite[Eq.~(2)]{sheet} is $\omega=-w$. For each site basis operator $A$ in the orthonormal bases of \stref{norms} use
+\[
+ A_w=\sum_{E'-E=w}\Pi_{E'}A\Pi_E,\qquad
+ r(w)=\min(1,e^{-\beta w}),\qquad J_{A,w}=\sqrt{\kappa r(w)}\,A_w .
+\]
+The \emph{complete exact Davies component} sums the dissipators of all these jumps, including $w=0$, with fixed $\kappa>0$ and no volume normalisation. Equal gaps stay together. We call this Davies--Metropolis coupling the exact Davies bath.
+
+For exact breaking we consider two unperturbed generators. One is the complete exact component with drift $-i[H,\cdot]$ on states. The other is the canonical linewidth generator of \stref{generators} with orthonormal site lists.
+
+\assumption{4}{no-jump bound}{ajump}
+On one unit interval the state generator must admit a representation
+\[
+ Z\longmapsto \mathsf N_v Z+Z\mathsf N_v^\dagger+\mathcal J(Z)+\mathcal J'_v(Z),
+ \qquad \op{ess\,sup}_v\|\mathsf N_v\|\le e^{P(N)} ,
+\]
+where $\mathcal J$ is the full jump gain of the chosen unperturbed generator, $\mathcal J'_v$ is completely positive and $P$ is a fixed polynomial.
+
+\subsection{The exact bath dominates a rotation average}\label{rotation}
+
+We use the following elementary interpolation rule. A bounded analytic matrix on a vertical strip, continuous on its closure with boundary norms $M_0,M_1$, has norm at relative position $s$ at most $M_0^{1-s}M_1^s$. Test by a unit dual functional, divide by the exponential interpolating the two bounds, and multiply by $e^{\epsilon z^2}$ on the rescaled unit strip. The maximum principle on growing rectangles and then $\epsilon\downarrow0$ prove the rule (approximate zero bounds from above).
+
+If $P$ is unital completely positive and $P_*\sigma=\sigma$, Schwarz applied to $X$ and $X^\dagger$ gives contraction of both $\|XG\|_2$ and $\|GX\|_2$. We set $S_zX=\sigma^{z/2}X\sigma^{(1-z)/2}$. On $\Re z=0,1$ the extra imaginary powers are unitary, so $S_z P S_z^{-1}$ contracts Hilbert--Schmidt norm. The strip rule at $1/2$ proves KMS contraction. Applied to a frozen Markov semigroup and differentiated at zero, it gives
+\[
+ -\Re\langle X,\LL X\rangle_{\rm KMS}\ge0
+\]
+for every stationary addition. This explains why \eqref{averaged} is stable under such additions, even if they are nonlocal or lack detailed balance.
+
+\begin{lem}[Complete exact Davies bath]\label{davies}
+On the square tori of \stref{class}, the complete exact Davies component of \stref{exact} plus any Gibbs-stationary Markov remainder satisfies \eqref{averaged} for the linewidth reference generator with
+\[
+ \mu_v=\mu_{\rm H},\qquad c=\kappa e^{-\beta^2/(32a)} .
+\]
+For propagators with the regularity of \stref{general}, Theorems~\ref{arbitrary} and~\ref{simulator} apply without a restriction on spectral multiplicities or gap spacings.
+\end{lem}
+\begin{proof}
+Average $\mathcal U^{-1}\LL_{\rm ref}\mathcal U$ over $\mu_{\rm H}$, using orthonormal site lists. The corresponding negative form is the average of $\Db_0(\mathcal U X)$ since the rotations are KMS isometries. In a jump product the two gaps $w,w'$ supply the character with phase $e^{it(w-w')}$ or its conjugate on the generating one-parameter group. If $w\ne w'$ it integrates to zero by translation invariance. When $w=w'$ it leaves the entire grouped product. Equivalently this is the infinite Ces\`aro average at each finite size. The same projection retains only the zero gap of the correction $B$, where its multiplier vanishes. In the linewidth jumps the label contributes a phase of modulus one. Thus the average is $\sum_{A,w} q(w)\mathcal D_{A_w}$, with
+\[
+ q(w)=e^{-2aw^2-\beta w/2},\qquad
+ \log\frac{q(w)}{r(w)}=-2aw^2+\frac{\beta |w|}2\le\frac{\beta^2}{32a}.
+\]
+After subtracting $c$ times this generator the remaining rates $\ell(w)=\kappa r(w)-c q(w)$ are nonnegative. They satisfy $\ell(w)=e^{-\beta w}\ell(-w)$. Pairing opposite gaps using $A_{-w}=A_w^\dagger$ and $A_w\sigma=e^{\beta w}\sigma A_w$ gives stationarity, including the self-paired zero gap. KMS contraction for this difference and for the prescribed remainder now gives \eqref{averaged}. The comparison itself is independent of dimension.
+\end{proof}
+
+For later use, \eqref{averaged} holds with any inert $d$-dimensional system and weight $\tau=\sigma\otimes I/d$. Indeed the real quadratic form splits over the Hermitian real and imaginary parts since the generator preserves adjoints and the KMS pairing of Hermitian matrices is real. The reference form has the same property by symmetry. Expanding a general joint test in ancilla matrix units gives the sum of the complex block forms divided by $d$ on both sides.
+
+\subsection{The Bell score and entanglement breaking}\label{bell}
+We write $\Phi$ for the projector on $(|00\rangle+|11\rangle)/\sqrt2$. A completely positive trace-preserving (CPTP) channel $E$ encodes one half in a system with $N$ sites. The system alone is in state $E(I/2)$. A \emph{thermal encoding} has $E(I/2)=\sigma=e^{-\beta H}/\tr e^{-\beta H}$. For evolution $T_t$ on states and a CPTP decoder $R$, the Bell score and excess are
+\[
+ F(t)=\tr\Phi\,[(R T_t E)\otimes\id](\Phi),\qquad (F(t)-1/2)_+ .
+\]
+A product vector has squared overlap at most $1/2$ by Cauchy--Schwarz, hence so does any separable state. Encoder and decoder may depend on the system and the time and act globally. Only the lattice links them. There is no intervention during storage.
+
+An \emph{entanglement-breaking} channel leaves the system separable from any ancilla, even one initially entangled with it. Measuring the system and preparing a state conditional on the outcome gives such a channel.
+
+\begin{lem}[Monogamy of Bell fidelity]\label{monogamy}
+For a joint state of one reference qubit and $k$ output qubits, the average of the $k$ Bell fidelities against that reference is at most $\tfrac12+\tfrac1{2k}$.
+\end{lem}
+\begin{proof}
+For the common reference $R$ and outputs $Q_j$, stack as block columns the isometries inserting the Bell vector on $R Q_j$. The column operator times its adjoint is $\sum_j\Phi_{R Q_j}$. The Gram matrix has identity diagonal blocks. Contracting the shared Bell index gives $1/2$ times a relabelling in each off-diagonal block. Bounding its quadratic form by that on the vector of block norms gives operator norm at most $1+(k-1)/2$. Dividing by $k$ gives the claimed average.
+\end{proof}
+
+\input{glossary}

@@ -1,0 +1,8 @@
+TwoD.TheoremA
+TwoD.TheoremB
+TwoD.Proposition34
+TwoD.Nonvacuity
+TwoD.Nontriviality
+TwoD.I.theoremA
+TwoD.I.theoremB
+TwoD.I.proposition34

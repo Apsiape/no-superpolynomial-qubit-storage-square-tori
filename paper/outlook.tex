@@ -1,0 +1,22 @@
+\section{Discussion and open questions}\label{outlook}
+How much storage time can one gain by preparing all the spins? A thermal encoding fixes the system marginal, while a prepared state may supply both clocks and spare spins. Even at zero Hamiltonian the range of the dynamics matters. We first discuss this gap, then the effect of a long wait on a sequence of learning experiments.
+
+\subsection{Preparation, temperature and explicit sizes}\label{open}
+
+\input{questions}
+
+\paragraph{Starting sizes.}
+The compactness argument for \tref{storage} leaves $N_0(\delta)$ implicit. For $T\ge N^b$, \tref{arbitrary} gives $F(T)<1/2+\delta$ for any fixed $\epsilon>0$ once
+\[
+ N\ge\max\{N_*(\epsilon),(1+\epsilon)/(2\delta)\}.
+\]
+Indeed for sufficiently large $N$ the remainder is strictly smaller than $\epsilon/(2N)$. The bath-dependent $N_*(\epsilon)$ is itself non-explicit. An explicit $N_0(\delta)$ and useful temperature dependence of the time powers remain to be found.
+
+\subsection{Learning with long gaps}
+\input{learning}
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The proofs compare observables in a common purification and use entropy production to control a swap across a thermal cut. The estimates uniform in size are analytic. Exact computations test the finite identities. Theorems~\ref{storage}, \ref{pair} and~\ref{arbitrary}, Proposition~\ref{rate} and Lemma~\ref{davies} are proved in Lean.
+
+Appendix~\ref{checks} separates the finite tests from the analytic bounds. Appendix~\ref{lean} matches the printed results to their Lean declarations and gives the formal statement of \tref{arbitrary}, its axioms and the commands to check the proofs.

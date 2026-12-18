@@ -1,0 +1,71 @@
+\section{Junction recovery can preserve trace exactly}\label{correction}
+
+The preceding matrix gives a map on states which almost preserves trace. For a junction, exact trace preservation protects one marginal even on branches where we can only compare the other marginal by a large factor.
+
+\begin{lem}[Exact recovery channel]\label{channel}
+In the junction setting of \lref{rec}, suppose also that the logarithm of the condition number of $\Omega_{r0}$ is bounded by $C_0 h^\kappa$ for fixed $C_0,\kappa>0$. For sufficiently large $h$ there exists a completely positive trace-preserving map $\mathcal R$ from $Z$ to $ZY$ such that $\mathcal R(r_0)\simeq_{C e^{-c\ell_h}} r_1$, with identity action on the entrance system.
+\end{lem}
+\begin{proof}
+We will right multiply $\Gamma_*$ by $I+T$ on $Z$. The required additional estimate on $T$ is smallness of
+\begin{equation}\label{e16}
+                        \Omega_0^{-1/2}G_Z^{-1} T G_Z \Omega_0^{1/2}.
+\end{equation}
+An ordinary operator norm bound on $T$ alone would leave the conjugation in \eqref{e16} uncontrolled.
+
+We write $L',R'$ for the entrance and exit parts at the entrance-side cut, $L_0$ for the entrance collar. For $x\in L'$ put
+\begin{multline*}
+ u(x)=a_0\big(\dist(x,R')-\epsilon_0(\ell_h+\varpi(x))\big),\qquad
+ b_x(E)=\sup_{U_x}\|[U_x,E]\|,\\
+ \|E\|_*=\|E\|+\sum_{x\in L'}e^{u(x)} b_x(E),
+\end{multline*}
+using all site unitaries. Choose $\epsilon_0>0$ small so $u(x)\ge c a_0(\ell_h+\varpi(x))$ on $L_0$ by the level distances, then $a_0$ sufficiently large. This norm is adjoint invariant and submultiplicative by the product rule.
+
+We record three bounds with proofs.
+
+\smallskip\noindent\textit{(1)}~For $E$ on $Z$,
+\begin{equation}\label{e17}
+                         \|\Omega_l^{-1/2} E \Omega_l^{1/2}\|\le C\|E\|_* .
+\end{equation}
+Average out $L_0$, then allow sites back in increasing bins $j$ of $\varpi$. The initial term commutes with $\Omega_l$. Each difference costs at most the sum of $b_x(E)$ on the restored bin by telescoping the averages. Its active collar sites lie in four balls of radius $C(\ell_h+j+1)$ around the axis points. Apply \eqref{e11} to the entrance collar alone, where $\Omega_r$ commutes with the tests, and use the union and free-site argument of Section~\ref{recovery}. The cost $C e^{C(\ell_h+j)}$ is absorbed by the chosen $a_0$.
+
+\smallskip\noindent\textit{(2)}~Conjugations by $e^{it{\Kth}},e^{it{\Kth}_s},M_0^{it}$ have norm at most $C e^{C|t|}$ on this algebra. The last unitary splits into an isolated left evolution and an arbitrary right unitary, the latter costing one. For local evolution transport $U_x$ backwards and use \eqref{e4}. A matrix on a ball has commutator with $E$ bounded by twice its norm times the sum of the site bounds there, by averaging $E$ off that ball. On balls contained in $L'$, $u$ is Lipschitz with constant at most $a_0(1+\epsilon_0)$ and there are $O((j+1)^2)$ centres per site at radius $j$. Choose the ball rate larger than this Lipschitz cost. For balls reaching $R'$ use $2\|E\|$ times the factor norm. Then $u(x)\le a_0(j+C)-a_0\epsilon_0(\ell_h+\varpi(x))$. There are at most $C(\ell_h+\varpi+1)$ visible sites per bin of $\varpi$ by the band width, so the sum of the weights for these centres is at most $C_{a_0}e^{a_0 j}$. This proves the claimed bounds. The generators of these actions cost $O(h^C)$ in this norm. For a local generator use
+$[U_x,[{\Kth},E]]=[{\Kth},[U_x,E]]+[[U_x,{\Kth}],E]$.
+The summand $[\Kth,[U_x,E]]$ uses $\|{\Kth}\|=O(h^2)$, the second the preceding bounded-radius estimate. A right-only generator commutes with every left $U_x$, and the log norm after removing a scalar is bounded by $O(h^C)$ for $M_0$ by the hypothesis and $\|{\Kth}_s\|$.
+
+\smallskip\noindent\textit{(3)}~For $J=H_*-I$,
+\begin{equation}\label{e18}
+                              \|J\|_*\le C e^{-c \ell_h}.
+\end{equation}
+The ordinary norm follows from \eqref{e10}. In the second integral in \eqref{e15}, transport any $U_x$ on the left back through $Q(t)$ and truncate short of $R'$. The truncated operator commutes with $\Gamma_s$, which acts on the right and $Y$. By \eqref{e4} the column commutator costs $C_q e^{v'_q |t|-q\,\mathrm{dist}(x,R')}$, with $v'_q$ enlarged for two evolutions. All right multiplications in this bound are trivial on $Y$. The shifted kernel has all exponential moments. Passing to the column Gram matrix costs at most twice the column norm times the commutator bound, using the adjoint test as well. Take $q>a_0$ and sum with the weights using the same bin count. The factor $e^{-a_0\epsilon_0(\ell_h+\varpi)}$ absorbs the polynomial and gives \eqref{e18}.
+
+For Hermitian $E$ on $Z$ use the real-linear splitting
+\begin{equation}\label{e19}
+ P(z)=\operatorname{Ad}_{Q(z) M_0^{iz}} E,\qquad
+ \mathcal T(E)=-\frac{i}{2\pi}\int_{\mathbb R-i/2}
+                      \frac{e^{-z^2}}{z}P(z)\,dz ,
+\end{equation}
+where $\operatorname{Ad}_B E=B E B^{-1}$. Shifting to just below the real axis gives $E/2$ plus $-i/(2\pi)$ times the principal value integral, since the lower semicircle from left to right contributes $i\pi E$. At real $t$ the matrix $P(t)$ is Hermitian. Thus $\mathcal T(E)+\mathcal T(E)^\dagger=E$. From item 2,
+\[
+                  \|\mathcal T(E)\|_*\le C\log(10+h)\|E\|_* .
+\]
+On $|t|\le(10+h)^{-C'}$ subtract $P(0)$ and use the polynomial derivative bound with $C'$ larger than its degree. On the remainder use $C e^{C|t|}$ and the Gaussian. The contour shift is justified at each size by bounded matrix powers on horizontal strips and the Gaussian decay.
+
+On the original contour $Q(t-i/2)=G_Z Q(t)G_s^{-1}$ and $G_s^{-1}M_0^{1/2}=\sqrt{\Omega_{r0}} V_0^\dagger$. Therefore
+\[
+ G_Z^{-1}P(t-i/2)G_Z
+        =\operatorname{Ad}_{Q(t)\sqrt{\Omega_{r0}}V_0^\dagger M_0^{it}} E.
+\]
+In \eqref{e16}, the factors from $Q(t)$ and its inverse cost $C e^{C|t|}$ by \eqref{e13}. The remaining conjugation is by $\Omega_l^{-1/2}V_0^\dagger M_0^{it}$, because the two end weights commute. Apply \eqref{e17} and item 2, using that $V_0$ is right-only. Integration proves that \eqref{e16} for $\mathcal T(E)$ costs at most $C\|E\|_*$.
+
+We write $l=\log(10+h)$, $j=\|J\|_*$. Solve
+\[
+                   T=\mathcal T(-J-JT-T^\dagger J-T^\dagger H_*T).
+\]
+For the constant $C$ in the $Cl$ bound, the ball of radius $b=2Clj$ maps into itself, since $Cl(j+2jb+(1+j)b^2)\le b$ for large $h$. The Lipschitz constant is at most \mbox{$Cl(2j+2(1+j)b)<1/2$} by \eqref{e18} and the choice of $\ell_h$. Iteration from zero converges by the geometric bound on successive differences. The splitting identity gives
+$(I+T)^\dagger H_*(I+T)=I$.
+The estimate on \eqref{e16} gives norm $O(j)$ there for $T$. Hence congruence by $I+T$ preserves $r_0$ within $1\pm O(j)$, by taking $G_Z \Omega_0^{1/2}$ as its amplitude. We have proved that
+\begin{equation}\label{e20}
+             \mathcal R(B)=\Gamma_*((I+T)B(I+T)^\dagger\otimes I_Y)\Gamma_*^\dagger
+\end{equation}
+is completely positive and trace preserving, acts only on $Z$ to create $Y$, and satisfies $\mathcal R(r_0)\simeq_{C e^{-c \ell_h}} r_1$ with the entrance history untouched. The Kraus columns come from inserting a basis of $Y$. Formula \eqref{e19} never uses the entrance history as an input operator.
+\end{proof}

@@ -1,0 +1,112 @@
+\section{Each successful trial preserves one marginal exactly}\label{marginals}
+
+For each success of \lref{failure} we keep one marginal exact and reconstruct the other. Lemmas~\ref{cleantrial} and~\ref{tracedtrial} control the substitutions after tracing. Lemma~\ref{collartrial} puts the comparison state in the form required by \lref{channel}. Summing then proves \pref{junction}.
+
+The successful amplitude before the common halves is, apart from its scalar,
+\[
+                 F P V=U U_n^\dagger F_e P U_f^\dagger .
+\]
+This uses commutation of $U_f$ with $F_e P$, with no commutation of $U_n$ required. Thus $U$ cancels exactly in \eqref{e23}. Remove $U_B$ temporarily on the output. Define
+\[
+ \Omega'=U_n^\dagger F_e P P^\dagger F_e^\dagger U_n,\qquad
+ \Omega=F_r P P^\dagger F_r^\dagger .
+\]
+\begin{lem}[Comparison of the two weights]\label{cleantrial}
+For a successful trial with history \eqref{e25}, use the two weights just defined.
+Both are exactly identity on $Z_A$ in the sense of tensoring with identity. The weight $\Omega$ factors across the empty band $|R-r|\le6w(\varpi)$. We have $\Omega'=\Omega$ in the early case and comparison in both orders by $e^{C\ell_h}$ in the late case.
+\end{lem}
+\begin{proof}
+In the late trial $F_\circ$ misses $Z_A$ by \eqref{e24}, $U_n$ misses it by $\varpi<3\ell_h/4$, and $P$ misses it by \eqref{e25}. The clean $\Omega$ separates into an inner and an outer weight with an empty band $|R-r|\le6w(\varpi)$, because all earlier factors are on the inner side. On the early trial $\Omega'=\Omega$. On the late trial they compare in both orders by $e^{C\ell_h}$. Indeed the relative amplitude is
+\[
+              P^{-1}(F_r^{-1}F)(F^{-1}U_n^\dagger F)(F^{-1}F_\circ)P .
+\]
+Each middle product and its inverse have four-ball expansions of size at most $e^{C_q \ell_h}$ by Section~\ref{trials}, \eqref{e7} and the $O(\ell_h)$ support radius of $U_n$. For an identity plus a rapidly decaying error one can take the inverse by the geometric series, since sizes are submultiplicative. Apply \eqref{e25} to the expansion of the product, then square the bounds. In particular both comparison directions hold on the remaining tensor factors after removing the common identity.
+\end{proof}
+
+\subsection{The actual extension and its traced expression}
+
+The actual weight with $U_B$ removed is
+\begin{equation}\label{e30}
+ F_A^\dagger G_{A0}G_{B0}G_\Xi
+           [ F_B \Omega' F_B^\dagger ]
+              G_\Xi G_{B0}G_{A0} F_A .
+\end{equation}
+The bracket is still identity on $Z_A$. Replace that identity by the outer square of $\sum_j |j\rangle_{Z_A}|j\rangle_T$ in a product basis, keeping all other factors unchanged. Tracing the auxiliary $T$ returns \eqref{e30} exactly. Call the marginal after tracing physical $A$ instead $r^+$ on $J B \Xi T$.
+
+We write $u,v$ for the indices of $A$ outside $Z_A$, $j,l$ for those in $Z_A$, and $B_{uv}$ for the $u,v$ blocks of the bracket with its middle identity removed. Then $r^+$ is obtained by applying $|u\rangle\langle v|\mapsto B_{uv}$, with $T$ untouched, to
+\begin{equation}\label{e31}
+                    (G_{A0}F_A F_A^\dagger G_{A0})^{\mathsf T},
+\end{equation}
+followed by congruence by $G_{B0}G_\Xi$. Indeed the coefficient of $B_{uv}\otimes |j\rangle\langle l|$ before that congruence is the $(v,l),(u,j)$ entry before the \emph{full} transpose. The map is completely positive. Decompose $[B_{uv}]\ge0$ into outer squares of block vectors $b_u$, then the corresponding Kraus matrices have columns $b_u$. This also shows why the two comparisons to follow are order comparisons. Replacing a bracket tensored with the middle identity preserves order through the entangled insertion, and replacing the weight inside \eqref{e31} preserves order through full transpose and the map. There is no partial transpose of an entangled positive inequality.
+
+\subsection{Comparisons only for the recovered marginal}
+
+Use $\Omega$ in place of $\Omega'$, paying the ratio just proved. Truncate $F_B$ to radii $w(\varpi_0)/1000$ up to fixed offsets. In $F_A$ on the early trial make the same truncation. On the late trial drop \emph{all} roots of the direct cut, the short end edges and the long-edge parts with $\varpi_0\le 2\ell_h$, then truncate as above. Write hats for the results. Their inner and outer lists are disjoint, miss the active part of $\Omega$, and reach the middle only within its collars. Indeed a retained ball about a long-edge root at transverse value $\varpi_0$ changes $R$ by at most $w(\varpi_0)/1000+O(1)$ and $w$ by at most a hundredth of that. Its distance in the radial variable to that edge is less than $w(\varpi)/10$ at large $\ell_h$. In the shortened sector the retained roots are further than their radii from the end edges, since $\varpi_0-\ell_h>w(\varpi_0)/1000+O(1)$ for $\varpi_0>2\ell_h$.
+
+\begin{lem}[Truncation in the traced expression]\label{tracedtrial}
+For either trial in \lref{cleantrial}, with the hatted filters specified above,
+\begin{equation}\label{e32}
+ \begin{split}
+ F_B \Omega F_B^\dagger &\simeq_{C e^{-c \ell_h}}
+                      \widehat F_B \Omega\widehat F_B^\dagger,\\
+ e^{-\chi}\widehat F_A\widehat F_A^\dagger
+       &\le F_A F_A^\dagger\le e^\chi\widehat F_A\widehat F_A^\dagger ,
+ \qquad
+ \chi=\begin{cases}C e^{-c \ell_h}&\text{early trial},\\ C\ell_h&\text{late trial}.\end{cases}
+ \end{split}
+\end{equation}
+\end{lem}
+\begin{proof}
+For $A$ apply \eqref{e6} in reversed time. Conjugating a radius $s$ omitted factor by the truncated partial inverse costs $C e^{C(s+1)}$ by \eqref{e7}. At the $O(\ell_h)$ removed roots the total rate after this cost is $O(\ell_h)$. At all others the sum starts at $s\ge c(\ell_h+\varpi_0)-O(1)$ and there are boundedly many roots per bin of $\varpi_0$. The arbitrary tail rates give $C e^{-c \ell_h}$ for that sum. This proves both bounds by integrating \eqref{e6} including its inverse. The second line of \eqref{e32} is used \emph{inside \eqref{e31}}, never on the physical output of \eqref{e30}.
+
+For $B$ the relative matrix needed is
+$\Omega^{-1/2}\widehat F_B^{-1}F_B \Omega^{1/2}$.
+The truncated partial filters commute with $\Omega$. For an omitted radius $s$ at $\varpi_0$, its ball lies in the four balls of radius $C(s+1)$ by $s\ge c(\ell_h+\varpi_0)-O(1)$. Conjugation by $\Omega^{-1/2}$ costs $C e^{C(s+1)}$ on that support. In fact the same norm is obtained using conjugation by $P^{-1}F_r^{-1}$, since $F_r P=\Omega^{1/2}V'$ for a unitary $V'$ (multiply on the left by $\Omega^{-1/2}$). Apply \eqref{e7} at a rate exceeding the history cost in \eqref{e25}, then that history estimate. The opposite sign follows by adjunction. This bound also works on the intersection with the active support of $\Omega$ with any identity sites added freely, by the averaging argument of Section~\ref{recovery}. After conjugation by the truncated partial inverse, the support on the active sites is confined to that original intersection, since every retained factor misses all active sites. Its ordinary norm costs $C e^{C(s+1)}$ by \eqref{e7}. Thus even the extra $\Omega$ conjugation in \eqref{e6} costs only another exponential in $s+1$, which the omitted tail absorbs. Integration proves the top line of \eqref{e32}.
+\end{proof}
+
+\subsection{Factorization after tracing}
+
+Call the comparison marginal using $\Omega$ and both hats $r_*$.
+
+\begin{lem}[A band after tracing]\label{collartrial}
+For the extension of \eqref{e30} and the comparison filters of \lref{tracedtrial}, the weight $r_*$ satisfies the junction hypotheses of \lref{channel}, and
+\begin{equation}\label{e33}
+ r^+\simeq_{C e^{-c \ell_h}}r_*\ \text{on the early trials},\qquad
+          e^{-C\ell_h}r_*\le r^+\le e^{C\ell_h}r_*\ \text{on the late trials}.
+\end{equation}
+More precisely,
+\begin{equation}\label{e34}
+                      r_*=G_Z \Omega_l \Omega_r G_Z,\qquad
+ G_Z=G_{Z_A}^{\mathsf T}\otimes G_{Z_B},
+ \quad Z=T\cup Z_B .
+\end{equation}
+The entrance history is $J$ and outer $B$. The exit $Y$ is $\Xi$ and inner $B$.
+\end{lem}
+\begin{proof}
+The order comparisons follow from Lemmas~\ref{cleantrial} and~\ref{tracedtrial} through the positive maps in \eqref{e31}. To verify \eqref{e34}, pull the middle halves in \eqref{e31} and the final congruence through the maps on the other indices. The bracket now equals $\Omega\widehat F_B\widehat F_B^\dagger$ and separates by side. Its maps on the nonmiddle $A$ indices are a tensor product because their block matrices factor. The remaining transposed input is also a product on the two sides, including the two disjoint middle collars. The $B$ exterior halves separate, and $G_\Xi$ is inner only. Even where $\varpi<\ell_h$ on the shortened $A$ side, the halves are those of separate inner and outer pieces and the hats have no direct connection between them. This proves the factorization with identity on unused visible sites. The transposed isolated Hamiltonian obeys the same local bounds.
+
+We verify the hypotheses of Sections~\ref{recovery}--\ref{correction}. A unitary on a subset of a ball in the $T$ collar can be tested on the transposed hatted filter in \eqref{e31} before the commuting exterior halves. Transposition takes a unitary test back to its complex conjugate. On the $B$ collar test on the hatted bracket before the exterior congruence, using disjointness from the active part of $\Omega$. The comparisons cost $e^{C(j+1)}$ at radius $j$ by \eqref{e7} on each filter and its inverse. They pass through the positive contractions of indices just described, since the test is on untouched visible sites. Average over the two subsets as in Section~\ref{recovery} to allow joint ball matrices, either end separately, and the exit trace. This proves \eqref{e11}.
+
+Here is a direct check of the support estimate even for a collar ball far from the axes. Recenter on a collar site, doubling the ball radius if necessary. Denote its transverse coordinate by $\varpi_0$ and by $j$ the radius after a term of the expansion for $F_r^{-1}(\cdot)F_r$. Its centre obeys $|R-r|\le 2w(\varpi_0)+O(1)$. Overlap with $P_i$ requires
+\[
+ \varpi_0\le j+j_i+C,\qquad
+ B_0(\ell_h+j_i+1)\le r-r_i\le j+j_i+2\ell_h+\varpi_0/50+C
+\]
+by \eqref{e25}. In particular $(B_0-2)(j_i+\ell_h)\le 2j+C$. Thus in the overlap case $\varpi_0+\ell_h=O(j+1)$ and the ball lies in the union of the four axis balls of radius $C(j+1)$. The chronological estimate after \eqref{e25} costs $e^{C(j+1)}$. Without overlap the term commutes with the history. Summing \eqref{e7} at a rate above this cost and using $F_rP=\Omega^{1/2}V'$ proves the claimed bound under the history conjugation as well.
+
+Faithfulness and the log condition bounds follow by comparing each input and each block matrix to its extreme eigenvalues times identity. For an identity block matrix the map is trace times identity on the output with untouched reference. Thus ratios multiply. Each filter and inverse costs $e^{C h}$ by total root strength, $P^{\pm1}$ costs $2^{O(h)}$, and all isolated halves and inverses cost $e^{C h^2}$ by area. The fixed number of maps and congruences therefore give log condition numbers $O(h^2)$, also after the exit trace. Scalar branch coefficients do not enter. The sector ends are isolated, so the two distance and root bounds of Section~\ref{recovery} hold without any extra connections.
+\end{proof}
+
+\subsection{Applying the operation}
+\begin{proof}[Conclusion of the proof of \pref{junction}]
+
+Use \eqref{e20} for $r_*$. By \eqref{e33}, positivity and partial trace,
+\[
+ \mathcal R(\tr_Y r^+)\simeq_{C e^{-c \ell_h}}r^+
+ \quad\text{or}\quad
+ \mathcal R(\tr_Y r^+)\le 2e^{2C\ell_h}r^+
+\]
+respectively. In the \emph{actual} extension of \eqref{e30}, name its old $\Xi$ register $\Xi^x$, discard only inner $B$, and apply $\mathcal R$ to $T Z_B$ to create inner $B$ and $\Xi^y$. Discard $T$ and restore $U_B$. This leaves $J A \Xi^x$ exact by trace preservation on disjoint factors. Tracing $A,\Xi^x$ before recovery gives exactly $\tr_Y r^+$, so the displayed bounds give the required comparisons on $J B \Xi^y$. Restoring $U_B$ commutes with taking the protected marginal and restores the target on the other one.
+
+Sum all successes with their actual scalar weights. The omitted final failure is at most $C e^{-c h}$ of the original in order. All late trials together start with at most the fraction \eqref{e29}, and the sum of their successful input weights is bounded by this same fraction. This passes through the original congruences and either target trace. On the second marginal, uniformly under the hypotheses of \pref{junction} as $h$ grows, their total contribution is at most $2e^{2C\ell_h-\sqrt h}=o(1)$ of the target, and the early trials alone give the lower ratio $1-o(1)$. The protected side has only the final failure deficit. This proves \eqref{e22}. Interchanging which two quadrants are protected gives its reverse, for exactly the same input \eqref{e9}.
+\end{proof}

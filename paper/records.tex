@@ -1,0 +1,57 @@
+\section{Averaging over records cancels the larger errors}\label{records}
+
+The $o(1)$ error in \pref{junction} vanishes uniformly in the junction as $h$ grows, but can exceed any inverse power of $N$. We cancel it within each block by recording one vertex we may have to avoid.
+
+Partition the vertices into $100$-by-$100$ blocks in index space. We take $m=10^4$, ordering the positions in each block once. At position $i$, let $u_i,v_i,d_i$ be the $x,y,J_i$ marginals of $W_i$. List the orientations of \eqref{e22} in order of protection, $y$ then $x$. Their marginal pairs are
+\[
+ (u_i+e_i,\ v_i+\Delta_i^y),\qquad
+ (u_i+\Delta_i^x,\ v_i+f_i).
+\]
+We write $\epsilon=C e^{-c h}$ for the high-precision error bound. Thus
+\[
+ \|u_i^{-1/2}\Delta_i^x u_i^{-1/2}\|\le\epsilon,\qquad
+ \|v_i^{-1/2}\Delta_i^y v_i^{-1/2}\|\le\epsilon .
+\]
+The same relative norms of $e_i,f_i$ tend to zero. Tracing either of the latter down to $J_i$ gives relative norm at most $\epsilon$ there, by equality of the two exterior reductions of each joint weight.
+
+Each side has a record $0,1,\ldots,m$, denoting no loss or loss of just the indicated position. Record spaces are orthogonal direct sums, and all relative comparisons use only the indicated summands. A missing register carries an erasure label. The ideal weight for each side is uniform on its records with the corresponding product of original marginals, retaining \emph{every} $J_i$. Construct the joint weight by averaging uniformly over both records, and independently with probability one half over orientations where both sides survive, using the full joint weight of the chosen orientation at that position. At a double loss we use $d_i$. At a position $j$ kept only by $x$ use $u_j+c_j e_j$, and at a position kept only by $y$ use $v_j+c'_j f_j$.
+
+Fix the $x$ record, and let $R$ be the retained indices. When $y$ loses $j\in R$, use
+\begin{equation}\label{e35}
+          c_j=\tfrac12-\tfrac{m+1}{2}
+                  \prod_{\substack{s\in R\\s<j}}
+                 \big(2\,\mathbf 1\{\text{high precision on }x\text{ at }s\}\big).
+\end{equation}
+\begin{lem}[Cancellation at a fixed record]\label{telescoping}
+Use the two orientations of \pref{junction} independently as above, with uniform records and coefficients \eqref{e35} and their exchanged counterparts. For fixed $m$ and sufficiently large $h$, the one-sided weights are positive. On either side, conditional on its record, the marginal agrees with the ideal product up to relative order error $C_m\epsilon$, with $C_m=m2^{m-1}(1+(m+1)2^m)$.
+\end{lem}
+\begin{proof}
+Use the exchanged rule for $c'_j$. With $r$ earlier retained positions, the prefix product is zero or $2^r$. The largest absolute coefficient is $((m+1)2^{m-1}-1)/2$, attained at $j=m$ with all earlier positions retained and precise. We use the simpler upper bound $1+(m+1)2^m$. Thus it suffices that both less accurate relative errors be smaller than $(1+(m+1)2^m)^{-1}$. This sufficient threshold is of order $2^{-m}/(m+1)$. It is legitimate because $m$ is fixed while the errors tend to zero. In particular each one-sided factor is positive and its relative norm at most two.
+
+Ignore the $\epsilon$ errors momentarily, including the exterior reductions of $e_i,f_i$. With $c_j=1/2$ throughout, the $x$ product conditional on its record, omitting a possible exterior-only position, averages to $\prod_{s\in R} m_s$ where $m_s=u_s+e_s/2$. The adjustment in \eqref{e35} contributes
+\[
+   -\tfrac12\sum_{j\in R}
+       \left(\prod_{s<j,\ s\in R}u_s\right)e_j
+       \left(\prod_{s>j,\ s\in R}m_s\right)
+                 =\prod_{s\in R}u_s-\prod_{s\in R}m_s .
+\]
+The probability $1/(m+1)$ cancels, and the weighted orientation bits on earlier positions select exactly $u_s$. The terms containing $c'_j f_j$ disappear on tracing at this precision. The reversed calculation is simultaneous since the two coefficients occur on distinct single-sided positions. Restoring the errors costs at most $C_m\epsilon$ on each ideal marginal in relative order. Indeed multiply each tensor product on both sides by its ideal inverse square root, telescope the at most $m$ changes of norm at most $(1+(m+1)2^m)\epsilon$ between factors of norm at most two at large $h$, and average. Thus $C_m=m2^{m-1}(1+(m+1)2^m)$ suffices. This treats all degrees in the errors without a series truncation.
+\end{proof}
+
+Denote the two ideal record weights by $T_x,T_y$, with common exterior $T_J=\bigotimes d_i$, and the joint construction by $S$. We write $z=C_m\epsilon<1/8$, $\delta=4z$, $q=(1-\delta)/(1+z)$.
+
+Figure~\ref{figrecords} shows how to distribute the weights between the flag sectors.
+\input{recordfig}
+
+\begin{lem}[Erasure of a whole block]\label{flags}
+With the weights and parameters above, one can add a flag on each side so that side $s$ has exactly $(1-\delta)T_s$ on survival and $\delta T_J$ on erasure. The joint exterior is unchanged. Successive replacements in \eqref{e9} preserve the outside marginal and give product record weights on either side.
+\end{lem}
+\begin{proof}
+We set $qS$ in the double-survival sector. For $s\in\{x,y\}$ the sector where only side $s$ survives receives weight
+\[
+                       (1-\delta)T_s-q S_s\ge0 .
+\]
+The exterior weight so far is $2(1-\delta)T_J-q S_J$. It is at most $T_J$ by $S_J\ge(1-z)T_J$ and the scalar inequality $(1-4z)(1+3z)/(1+z)\le1$. Fill the double-erasure sector by the positive remainder. Now the marginal on side $s$ has exactly $(1-\delta)T_s$ on survival and $\delta T_J$ on loss. The full exterior is \emph{exact}.
+
+Replace arbitrary blocks successively in \eqref{e9} before $\mathcal M$. The outside of a changed block, including all earlier records and outputs, has unchanged marginal because the entire joint exterior of this block is unchanged before applying $\mathcal M$. In particular all intermediate states have trace one. For either side alone with \emph{all unprocessed sites} and the exterior retained, its marginal is exactly a mixture of the original corresponding marginals of $\omega$, with product record weights over the processed blocks. This follows by linearity and partial trace before $\mathcal M$. There is no comparison factor raised to the number of blocks.
+\end{proof}

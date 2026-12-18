@@ -1,0 +1,14 @@
+\section{Two projections control the spread along a cut}\label{supportpf}
+\begin{proof}[Proof of \lref{supportcut}]
+Work with the two projected coordinates and root counts specified there. A radius $j$ factor projects to an interval of length $O(j+1)$ in either coordinate. Through any coordinate bin the sum of twice the sup norms times $e^{q\,\mathrm{length}}$ is bounded for every fixed $q$, by counting possible root bins and using the arbitrary rates of \eqref{e5}.
+
+In a nested commutator for conjugation, start with at most four intervals of total length $l$ in one coordinate, counting occupied unit bins including the endpoints. Keep the union enlarged by each attached interval. Nonzero commutators require intersection. A step growing the union hits one of at most eight endpoints, including when it bridges a gap. To see the series explicitly, differentiate $A T A^{-1}$ for $A'=H A$, obtaining $[H,A T A^{-1}]$, and iterate the integral equation. At fixed size it converges absolutely by the exponential series. For a fixed list of $n$ growing steps whose interval lengths sum to $m'$, the internal steps have total rate at most $C(l+m')$ at every stage. On a bounded time interval of length $T_0$, summing $u$ internal steps and all interlacings costs at most
+\[
+ \sum_{u\ge0}\binom{n+u}{n}
+ \frac{T_0^{n+u}(C(l+m'))^u}{(n+u)!}
+ =\frac{T_0^n}{n!} e^{CT_0(l+m')}.
+\]
+Sum the growing factors using the endpoint bound at rate $q+CT_0$, then sum in $n$. The resulting sum of term norms weighted by $e^{q m'}$ is at most $C_q e^{C l}$ times the initial norm. This argument applies to partial evolutions, inverse evolutions, adjoints and fixed concatenations. One can keep the same term list in both coordinates, discarding vanishing commutators.
+
+We apply these lists to the balls of \eqref{e7}. Indeed each projected coordinate stays within $O(s+1)$ plus the sum of extension lengths from its initial centres. In the four-point case the two independent choices of projected centres $\pm r,\pm r$ give precisely those four points. Cauchy--Schwarz combines the two weighted lists using twice the rate. Rounding changes only constants. For a single ball the centre can be arbitrary.
+\end{proof}

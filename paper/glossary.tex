@@ -1,0 +1,51 @@
+\subsection{Geometry and notation}\label{notations}
+We use periodic maximum distance and lift a small region to the plane. Juxtaposition denotes union for regions and tensor product for their systems. Figure~\ref{picture} shows the two colours and a junction. We use the rounding convention of \stref{sweep}.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.775\linewidth}@{}}
+\toprule
+Term & Definition\\
+\midrule
+Scale and cell & We take $h=\lceil D\log(2N)\rceil$. A cell is a checkerboard rectangle with both sides in $[600h,900h]$ and boundaries between sites.\\[4pt]
+Junction and centre & At vertex $i$ we set $R=\max(|x|,|y|)$ in centred coordinates. The junction square is $U_i=\{R\le80h\}$ and its centre is $\Xi_i=\{R\le40h\}$.\\[4pt]
+Colours and margin & We set $\Xi=\bigcup_i \Xi_i$. The trimmed colours $A,B$ partition $\Xi^c$ and $A_i=A\cap U_i$, $B_i=B\cap U_i$. The margin $J_i$ is the outside collar of $U_i$ of width $h/50$.\\[4pt]
+Block and record & A block is a $100\times100$ array of vertices. Each side records $0$ for no loss or $i\in\{1,\dots,10^4\}$ for loss of position $i$.\\[4pt]
+Flag & Each side has a separate binary indicator of survival or erasure of the whole block, retaining its exterior in either case.\\[4pt]
+Island & We join lost vertices at index distance at most two. An island $I$ consists of a component's lost squares $U_i$ and incident erased trimmed cells, or one unattached erased cell.\\[4pt]
+Hole and band & $I^{+j}$ is the $j$-neighbourhood. The hole in the reconstruction is $Y=I^{+2h}$ and the visible band is $Z_b=I^{+3h}\setminus Y$. The exterior is the entrance and $Y$ the exit.\\[4pt]
+Junction band & With $\varpi=\min(|x|,|y|)$, $\ell_h=\lceil\sqrt{\log(10+h)}\rceil$ and $54h\le r\le66h$, the band is $|R-r|\le w(\varpi)=\ell_h+\varpi/100$ in isolated quadrants, omitting $\varpi<\ell_h$ in two opposite quadrants in late trials.\\[4pt]
+Patch & A patch $P$ is a junction $U_i$ or an island with its buffer, $P=Y\cup Z_b$. Opening it deletes the specified boundary terms.\\[4pt]
+Cut and root & A thermal cut deletes terms crossing a boundary. A root is a chosen site of a restored term. Each factor has support in an assigned ball about its root.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Symbol & Meaning & Definition\\
+\midrule
+$\Lambda,L,N$ & Torus, side length and number of sites & \S\ref{class}\\
+$d_0,r,J,z$ & Bounds on dimension, diameter, norm and incidence & \S\ref{class}\\
+$\Kth,G,\tau$ & $\beta H$, Gibbs square root, weight including any ancilla & \S\ref{norms}\\
+$\|\cdot\|_\sigma,\|\cdot\|_{\rm KMS}$ & Right and symmetric norms & \S\ref{norms}\\
+$F_{xa},g_X,u(X)$ & Site basis, sum of squared tests and its square root & \S\ref{norms}\\
+$\LL_{\rm ref},\Db,\Db_0$ & Reference generator, form and orthonormal-list form & \S\ref{generators}\\
+$T_{v:u},\LL_v$ & State propagator and observable generator & \S\ref{general}\\
+$c,r_0$ & Dissipation constants in Assumptions 2 and 3 & \S\ref{general}\\
+$\mathcal G,\mu_{\rm H},\mu_v$ & Rotation group, Haar probability and averaging law & \S\ref{general}\\
+$A_w,r(w)$ & Gap component and Metropolis factor & \S\ref{exact}\\
+$\Phi,E,R,F(t)$ & Bell projector, encoder, decoder and score & \S\ref{bell}\\
+$A_i,d(X)$ & Pauli coefficients and commutator norm with $G$ & \S\ref{contact}\\
+$S\simeq_\epsilon T$ & $(1-\epsilon)T\le S\le(1+\epsilon)T$ & \S\ref{sweep}\\
+$A_i,B_i,G_E$ & Colours in $U_i$ and unnormalised Gibbs square root on $E$ & \S\ref{exterior}\\
+$R,r$ & Junction radius coordinate and trial radius & \S\ref{recovery}\\
+$\Omega_l,\Omega_r$ & Weights on the entrance and exit collars & \S\ref{recovery}\\
+$r_0,r_1$ & Recovery input and target weights & \S\ref{recovery}\\
+$\Gamma_*,H_*$ & Recovery matrix and its trace test & \S\ref{recovery}\\
+$X_z,E_z$ & Relative powers and their local test error & \S\ref{entropy}\\
+$d,k$ & Ancilla dimension and number of output qubits & \S\ref{extension}\\
+$d=\dim S$ & System dimension in the proof of Theorem~\ref{breaking} & \S\ref{branching}\\
+\bottomrule
+\end{tabular*}
+\end{center}

@@ -1,0 +1,60 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/broken.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rule.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/records.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/operators.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/planes.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/syndromes.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/blocks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/intervals.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/gaussian.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/precision.py",
+      "usage": "ignore"
+    }
+  ]
+}

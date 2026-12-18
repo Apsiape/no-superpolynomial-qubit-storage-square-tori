@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\def\capmark#1{\draw[line width=1.1pt] (.18,#1+.11)--(.55,#1+.11);
+ \draw[->,>=stealth,line width=.8pt] (.365,#1+.11)--(.365,#1-.19);}
+\def\examplemark#1{\fill[sea!65!black] (.365,#1+.15)--(.51,#1)--(.365,#1-.15)--(.22,#1)--cycle;}
+\def\lineitem#1#2#3#4{\node[anchor=west] at (.72,#1) {#2};
+ \node[anchor=east] at (12.95,#1) {#3};
+ \node[anchor=east,text=sea!70!black] at (14.9,#1) {\bfseries #4};}
+\fill[black!9] (0,0) rectangle (15,.76);
+\node[anchor=west] at (.08,.38) {\bfseries (a)\quad Dimension under Assumption 2};
+\node[anchor=east] at (14.87,.38) {\itshape Time by system};
+\capmark{-.45}\lineitem{-.45}{Square tori, every encoding \quad \tref{arbitrary}}{$\le N^b$}{Here}
+\examplemark{-1.2}\lineitem{-1.2}{2D Ising magnets with nonlocal swaps \quad \S\ref{discussion}}{$\ge N^{1/8}$}{Here}
+\examplemark{-1.95}\lineitem{-1.95}{3D crystal \cite[Theorem B]{crystal}, Corollary~\ref{three}}{$\ge \exp(cL^{\eta_{\rm cr}})$}{Earlier}
+\examplemark{-2.7}\lineitem{-2.7}{4D toric code \cite{ahhh}, grouped sites in \S\ref{planes}}{$\ge \exp(cL)$}{Others}
+\fill[black!9] (0,-4.1) rectangle (15,-3.34);
+\node[anchor=west] at (.08,-3.72) {\bfseries (b)\quad Free qubits with on-site depolarisation};
+\node[anchor=east] at (14.87,-3.72) {\itshape Range of protection};
+\capmark{-4.56}\lineitem{-4.56}{Bounded strength and range, fixed dimension \cite[Theorem A]{companion}}{$O(1)$}{Earlier}
+\examplemark{-5.31}\lineitem{-5.31}{2D, exponential tail (\ref{rare})}{$\ge \tfrac18\log\log N-\tfrac{13}{8}\log\log\log N+O(1)$}{Here}
+\capmark{-6.06}\lineitem{-6.06}{Any unital Markov protection \cite[\S1]{companion}}{$O(\log N)$}{Earlier}
+\examplemark{-6.81}\lineitem{-6.81}{Nonlocal clock Hamiltonian \cite[pp.~3--4]{clock}}{$\Theta(\log N)$}{Others}
+\draw[black!65] (0,-7.23)--(15,-7.23);
+\end{tikzpicture}
+\caption{At fixed positive Bell excess, capped arrows give upper bounds and diamonds give constructions. Here, Earlier and Others identify the source. In (a) $L$ is the side length. We treat grouped sites in \pref{four}. Thermal encodings work on the crystal at $1\le\beta\le2$ with the linewidth generator and on the 4D torus at low temperature with the complete exact Davies bath. The magnets use Gibbs-stationary swaps of rate $N^{1/4}$ at $\beta J_{\rm bond}>\log 8$. In (b) $H=0$, depolarisation has fixed rate and the protection is unital.}\label{times}
+\end{figure}

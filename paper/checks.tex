@@ -1,0 +1,54 @@
+\section{Finite checks}\label{checks}
+
+\paragraph{Records and flags.}
+Run all commands in this appendix from \texttt{anc/}, starting with
+\begin{verbatim}
+python -I -B records.py
+python -I -B operators.py
+\end{verbatim}
+The program \texttt{records.py} expands both conditional marginal polynomials in independent errors for every pair of records and every orientation at $m=1,\ldots,6$. At $m=10^4$ it checks both possible prefix products at every positive length, the empty product and the maximum coefficient magnitude. It tests the flag inequalities at scalar endpoints with a common ratio for four choices of $z$.
+
+The program \texttt{operators.py} builds joint matrices for $m=1,2,3$ with qubit registers, traces out registers and assembles the four flag sectors. It uses identity perturbations of size zero and $2^{-22}$, certifying positivity of the local factors and flag comparisons by diagonal dominance.
+
+Both programs use exact rational arithmetic. Each prints a pass for the rule and a rejection for each of two mutations, one in the cancellation and one in the flags. The proof for arbitrary fixed block size, including $10^4$, is the telescoping identity in \stref{records}.
+
+\paragraph{Four-dimensional lattice.}
+Run \texttt{python -I -B planes.py}. This checks star and cube incidences, single-face syndromes, one coordinate cut splitting stars and all translates of the specified plane pair for $L=3,4$. It reports a pass and rejects a missing face. The probability estimate in \pref{four} and the doubled energy estimate are analytic.
+
+\paragraph{Syndrome swap.}
+Run \texttt{python -I -B syndromes.py}. The check words and swap rule are in the program. It checks commutation, independence, the 16 syndromes and all 256 label pairs, then rejects a repeated check and a noninvertible swap. The magnet and waiting-time bounds are analytic.
+
+\paragraph{Rare records.}
+Run the two independent programs
+\begin{verbatim}
+python -I -B blocks.py
+python -I -B intervals.py
+\end{verbatim}
+The program \texttt{blocks.py} uses integer masks and searches for the matrix. The program \texttt{intervals.py} uses tuples and distinct nonzero check columns. For $n=7,k=3,d=1$ they test the recording operations, all noisy words for a single record against every final syndrome, and three successive correctable phase masks. They exhaust the relative-phase vote on four blocks and a separate marker test on a square of side three with one position reserved and threshold parameter one.
+
+Each prints a rejection of a shortened schedule, then a pass with the same rows, sum of corrections, marker signs, count of accepted patterns and a matching digest. The scale tests use integer parameters, with floating-point logarithms in \texttt{blocks.py} and decimal bounds in \texttt{intervals.py}. These are finite checks of the rules and estimates. The large-size claims follow from the proof.
+
+
+\paragraph{Bond convention for the strip example (\S\ref{discussion}).}
+Read the four bits of a site from most to least significant as horizontal flag, horizontal spin, vertical flag, vertical spin. Use integer labels $0,\ldots,15$. The ordered pair $(a,b)$ has index $16a+b$, with $a$ the starting site. In the chosen direction a zero initial flag gives a zero column. A one flag exchanges unequal corresponding spin bits with amplitude one and gives zero for equal bits. All other bits stay fixed. Sum once over positive horizontal and vertical bonds, using the same rule at the seam. The dimensionless matrix is $\beta H$. The open segment used in \stref{discussion} has just the unflagged two-spin terms along its path.
+
+\paragraph{Checking the bond rule.}
+The file \texttt{rule.json} gives the nonzero spin entries, axis masks and flag positions. To check the rule using only the Python standard library, run
+\begin{verbatim}
+python -I -B check.py
+\end{verbatim}
+
+For each axis \texttt{check.py} compares all $256^2$ entries from the masks with a separate four-bit string calculation in the same file and checks Hermiticity in integers. It compares the sorted list of nonzero two-spin triples (row, column, value) with the hard-coded literal \texttt{[[1,2,1],[2,1,1]]}. It validates the two \texttt{step} fields against $(1,0)$ and $(0,1)$ but never uses them to place bonds. The test distinguishes the initial flag from the terminal one on an ordered pair. It does not exercise lattice orientation or periodic seams. The expected output is
+\begin{verbatim}
+PASS 131072 bond entries
+REJECT broken rule: axis 1, row 18, column 3
+\end{verbatim}
+The negative control \texttt{broken.json} reads the vertical flag at the terminal site. The separate command \mbox{\texttt{python -I -B check.py broken.json}} exits with status one. These checks cover the finite local rule. They make no claim about the optimization over recovery channels. No floating-point computation is used in the proofs.
+
+\paragraph{High-temperature comparison.}
+Run
+\begin{verbatim}
+python -I -B gaussian.py
+python -I -B precision.py
+\end{verbatim}
+The program \texttt{gaussian.py} checks the completed square of \S\ref{open} by rational interpolation in the two gaps and the frequency. It tests the folded cycle on edges. The program \texttt{precision.py} eliminates the frequency from a quadratic form and tests the inverse permutation on all pairs. Each program specifies the sizes it tests. Both print a pass and reject changes to the Gaussian and the permutation. The integration, the metric bound for all sizes and the transfer of the gap are analytic.

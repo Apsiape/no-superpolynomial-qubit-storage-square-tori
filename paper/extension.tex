@@ -1,0 +1,129 @@
+\section{Two outputs can share one reference}\label{extension}
+
+The patch estimate \eqref{onepatch} leaves the exterior matrix unrestricted. We must therefore combine the local conditions without multiplying inverse norms across the lattice. We do this by projecting in Hilbert--Schmidt space, then imposing the exact exterior equality of \stref{records} before using the exterior matrix. Lemma~\ref{jointD} supplies the common exterior. We divide the registers, reconstruct the islands by \lref{recoverD} and obtain the two-output extension in \lref{twooutD}. Lemma~\ref{powerD} chooses the time scale for iteration.
+
+\subsection{Localising the two patch lists}
+\begin{lem}[Simultaneous junction constraints]\label{jointD}
+Suppose the regularised state $\rho$ in the common rotation of \lref{kmsD} meets the error premise of \lref{openD} for every junction, with $p_0=10\chi+20$ and $B_*=N^\chi$ as in \stref{patches}. For sufficiently large $N$, one can use the local rotations $U_{\rm loc}$ below so that $U_{\rm loc}^\dagger\rho U_{\rm loc}$ lies within $4N^{-9}$ in trace norm of a density
+\begin{equation}\label{freeext}
+ \omega=\mathcal M_Z\left(\bigotimes_i W_i\right),\qquad
+ \mathcal M_Z(X)=Z_O(X\otimes I)Z_O^\dagger ,
+\end{equation}
+where $W_i$ are the weights of \eqref{e9}, $Z_O$ acts on the exterior and the ancilla, and the identity acts on their unused factors.
+\end{lem}
+\begin{proof}
+Take $p_0=10\chi+20$. For one restoration with $O(h)$ roots, truncate the two generator lists to radii $\lfloor h/100\rfloor$. Leave the angular restorations intact. For any fixed $q>0$ the terminal norm error can be bounded by $C_q e^{-qh}$. Indeed \eqref{e4}--\eqref{e6} bound the omitted generator sum by $C_{q'}h e^{-q'h/110}$ for any fixed $q'$. The unweighted integrated norms of the full and retained lists are at most $Ch$, independently of $q'$. Variation of constants costs at most $e^{2Ch}$ for partial propagators. Increase $q'$ after fixing $C,q$. For an island the truncated lists on the two boundaries now have disjoint supports within $h/20$ of the respective boundaries.
+
+\paragraph{The truncations reproduce the junction weights.}
+The perimeter in \eqref{onepatch} was restored for a single square. In \eqref{e9} all perimeters are restored simultaneously. We replace both retained perimeter lists at each junction by the corresponding retained lists of the simultaneous restoration. We show the error is small \emph{at that junction}.
+
+At fixed path parameter the two Hamiltonians differ only near other perimeters, at distance at least $400h$ from the chosen crossing term $T$ for large $h$. The difference has norm at most $CN$. Duhamel's formula bounds the difference of the two real evolutions of $T$ at time $v$ by
+\[
+ C_q N |v| e^{v_q|v|-qh}.
+\]
+Indeed the integral involves commutators with the difference Hamiltonian. Truncating the single-cut evolution to distance $h$ by \eqref{e4} makes these commutators zero for the truncated operator. Integrate the bound against the two generator kernels of \eqref{e5}, which have every exponential moment. Tracial truncation contracts and the retained ball differences telescope. Summing over roots gives a difference at most $C_q N h e^{-qh}$ in each retained generator at the junction. Variation of constants costs $e^{Ch}$ again. Since $N\le e^h$, increasing $q$ gives any prescribed fixed rate. The angular list in an isolated square is already identical, since disconnected components cancel in the evolutions.
+
+In particular choose terminal errors at most $N^{-10\chi-30}$. The other factors and $\|Z\|_2$ in \eqref{onepatch} cost at most $B_*$ each, with only a bounded number of factors. Thus after these substitutions the error in each instance of \eqref{onepatch} is at most $N^{-10}$ for large $N$. We write $U_i^{\rm loc}$ for the resulting junction unitary and $F_i=F_{{\rm ang},i}\widehat F_{{\rm per},i}$ for the right factor. Both act on $U_i J_i$ and the latter is exactly the factor in \eqref{e9}. The exterior remains unrestricted.
+
+\subsection{Intersecting the amplitude conditions}
+Vectorise matrices so that $LXF$ acts by $L\otimes F^{\mathsf T}$ on the two indices. We write $\mathcal V(D)$ for the doubled space of a region $D$. For junction $i$ let $g_i$ be the product of normalised isolated halves on $A_i,B_i,\Xi_i$. The local constraint on $U_i J_i$ is the subspace
+\[
+ V_i=(U_i^{\rm loc}\otimes F_i^{\mathsf T})
+       \big(\operatorname{span}\{g_i\}\otimes\mathcal V(J_i)\big).
+\]
+Use the orthogonal projection onto $V_i$ tensored with identity on the rest. It is a contraction regardless of the conditioning of the factors defining $V_i$. The projections commute by disjointness. By \eqref{onepatch} with the substitutions, telescoping bounds the distance of $\psi$ from their joint range by $N^{-9}$. This range is the tensor product of the $V_i$ with the remaining free space, precisely the image of all matrices on the exterior and ancilla under the indicated factors. Normalising the projected vector costs at most another $N^{-9}$.
+
+We write $\mathcal H_R$ for the ancilla space and $U_{\rm loc}=\prod_i U_i^{\rm loc}$. Then $\omega_{\rm true}=U_{\rm loc}^\dagger\rho U_{\rm loc}$ is within $4N^{-9}$ in trace norm of the density $\omega$ of a unit amplitude
+\[
+ \left[\left(\bigotimes_i g_i\right)\otimes Z_O\right]\prod_i F_i ,
+\]
+where $Z_O$ acts on the exterior $O$ and $\mathcal H_R$. The trace estimate follows by expanding the difference of the two amplitude products and applying Hilbert--Schmidt Cauchy--Schwarz. Absorb the local normalisations into $Z_O$. We have \eqref{freeext},
+where $W_i$ are exactly the weights in \eqref{e9} and the identity is on the unused exterior and ancilla. The map is completely positive with a fixed normalisation. It commutes with reductions of interior registers. Its output trace depends only on the joint $J_i$ marginal. We need neither invertibility nor a norm bound for $Z_O$.
+\end{proof}
+
+\subsection{Dividing the registers}\label{allocateD}
+Apply \pref{junction} to the original faithful $W_i$ before the possibly singular congruence $\mathcal M_Z$. The two orientations have relative errors $\epsilon=C e^{-c_J h}$ on the protected marginal and $o(1)$ on the other, uniformly over the junctions as $h$ grows. The latter errors reduce to at most $\epsilon$ on $J_i$ because the two marginals of a joint weight agree there. In the blocks of size $m=10^4$ of \stref{records}, the less accurate errors eventually fall below $(1+(m+1)2^m)^{-1}$. Thus \eqref{e35} applies to these very inputs. Its prefix products cancel the less accurate errors in the two record averages, leaving relative error at most $z_b=C_m\epsilon$ on each ideal record marginal.
+
+The second flag of \stref{records} is essential here. At $z_b<1/8$ it gives exactly $(1-\delta_b)T_s$ on survival of side $s$ and $\delta_b T_J$ on its whole-block loss, where $\delta_b=4z_b$ and $T_J$ is the product of the original exterior marginals. Tensor these weights over blocks and apply $\mathcal M_Z$ once. Equality on the entire exterior gives trace one by \eqref{freeext}. On each side with the exterior retained the marginal is exactly a mixture of restrictions of $\omega$, with the record probabilities in \stref{records}. Indeed the interior partial traces commute with $\mathcal M_Z$, and every ideal record has the same exterior after division by its record probability.
+
+We retain a single ancilla. Give $O\cap A$ to side $x$ and $O\cap B_{\rm col}$ to side $y$, splitting even the margins $J_i$ by colour. Give surviving $A_i,\Xi_i^x$ to $x$ and $B_i,\Xi_i^y$ to $y$, with their own records. Tracing the opposite colour of the exterior now just restricts the corresponding marginal further. Thus each side together with the ancilla sees the claimed restriction in each of its records. The two sides use disjoint quantum inputs. For either side the probability of any whole-block loss is at most $N\delta_b$. Otherwise its missing sites form the islands of \stref{patches}.
+
+\subsection{Reconstructing one island}
+\begin{lem}[Reconstruction of separated islands]\label{recoverD}
+For the rotated state of \lref{kmsD}, suppose the error premise of \lref{openD} holds for each island with the truncation of \lref{jointD}, $p_0=10\chi+20$ and $B_*=N^\chi$ as in \stref{patches}, for sufficiently large $N$. For each island $I$ in a pattern without whole-block loss there is a channel $\mathcal R_I$ supported in $I^{+4h}$ that ignores $I^{+h}$ on input and changes $\rho$ by at most $C(e^{-c_Rh}+N^{-10})$ in trace norm. Their product ignores the union of the $I^{+h}$ and changes $\rho$ by at most $CN(e^{-c_R h}+N^{-10})$.
+\end{lem}
+\begin{proof}
+For an island $I$ use its own truncated left unitary $U_I$ and the simultaneous restoration of the two boundaries of $Z_b$. By \eqref{onepatch}, normalising and squaring the approximating amplitude gives a density within $4N^{-10}$ of $U_I^\dagger\rho U_I$ in trace norm, of the form
+\begin{equation}\label{islandD}
+ r_1=G_{Z_b}\Omega_l \Omega_r G_{Z_b},\qquad
+ \Omega_l=M_E F_l F_l^\dagger M_E^\dagger,\qquad
+ \Omega_r=G_Y F_r F_r^\dagger G_Y .
+\end{equation}
+Here $M_E$ is a matrix on $E$ and the ancilla, absorbing normalisation. Indeed the isolated patch half factors into the halves on $Z_b,Y$, and the outer and inner filters $F_l,F_r$ have disjoint collars. In particular $M_E F_l$ and $\Omega_r$ have disjoint supports. Approximate $M_E$ by an invertible matrix at fixed size and renormalise, with at most another $N^{-10}$ trace norm error by continuity.
+
+We verify the four conjugation bounds of \lref{rec}. The unweighted estimates put each $F_j F_j^\dagger$ between $e^{-Ch}I$ and $e^{Ch}I$. Hence $\Omega_l,\Omega_r$ compare within these factors to $M_E M_E^\dagger,G_Y^2$ respectively, both trivial on the visible band. Their product has the product comparison, and these inequalities persist on tracing $Y$. Whenever $e^{-u}\Omega'\le \Omega\le e^u\Omega'$ with $\Omega'$ trivial on the band, factor $\Omega^{1/2}T \Omega^{-1/2}$ through $(\Omega')^{1/2}T(\Omega')^{-1/2}=T$ for a band test. Each outside factor costs $e^{u/2}$, and the opposite signs work as well. This applies to $\Omega_l\Omega_r,\Omega_l\tr_Y \Omega_r,\Omega_r,\tr_Y \Omega_r$ independently of the condition number and dimension at the entrance.
+
+Use \lref{rec} with the Hamiltonian restricted to $Z_b$ and the stated collars. In \eqref{e10} we have $\eta=C e^{-c_R h}$. Stack the Kraus operators $\Gamma_*(I\otimes |j\rangle)$, for a basis $j$ of $Y$, into a column $V$. Its squared norm operator $V^\dagger V=H_*$ differs from identity by at most $\eta$. Replacing it by $V H_*^{-1/2}$ gives a trace-preserving channel on the band creating $Y$, with column change $O(\eta)$ in operator norm. Expanding the two column products and tracing the Kraus index gives trace norm change $O(\eta)$ on any normalised state including an ancilla, since $\|V\|\le\sqrt{1+\eta}$. The relative error in \eqref{e10} costs at most $\eta$ in trace norm at the normalised target. Returning to the actual input and target costs at most twice the approximation error by contraction.
+
+Conjugate discard-$Y$-then-recover back by $U_I$ on input and output. The resulting channel $\mathcal R_I$ acts within $I^{+4h}$ and ignores $I^{+h}$ on input, since the truncated pre-rotation misses this set and the set is discarded. It moves $\rho$ by at most $C(e^{-c_Rh}+N^{-10})$ in trace norm. Within a good pattern supports are disjoint. For $J\ne I$, the support $J^{+4h}$ of $\mathcal R_J$ misses $I^{+h}$ by the $30h$ separation. Thus the product ignores the union of all $I^{+h}$. Telescoping with trace contraction bounds its error on $\rho$ by $CN(e^{-c_R h}+N^{-10})$.
+\end{proof}
+
+\subsection{Reconstruction in the common coordinates}
+\begin{lem}[Two-output extension with one reference]\label{twooutD}
+Suppose the error premise of \lref{openD} holds for both lists in the single rotation of \lref{kmsD}, with $p_0=10\chi+20$, $B_*=N^\chi$ as above and terminal truncation errors at most $N^{-10\chi-30}$ as in the proof of \lref{jointD}. For sufficiently large $N$ there is a joint state of two outputs and the single ancilla. Each output together with that ancilla differs in trace norm from the regularised state at the chosen time, before rotation, by at most
+\begin{equation}\label{twoD}
+ C\big[N(e^{-c_R h}+e^{-c_J h}+e^{-q h})+N^{-9}\big]
+\end{equation}
+Here $c_R,c_J$ are the recovery and junction rates and $q>0$ is the fixed spatial rate used in the reconstruction.
+\end{lem}
+\begin{proof}
+Use the allocation of registers in \stref{allocateD} and the product of recovery channels in \lref{recoverD}. The retained registers are in the coordinates of $U_{\rm loc}$. Fill the missing sites by independent maximally mixed states, conjugate back by $U_{\rm loc}$ and apply the recovery product. For a restriction of $\omega_{\rm true}$ the filling is an average of unitary conjugations on the missing sites. After conjugation back, each such unitary is within $\epsilon'=C_q N e^{-qh}$ of a contraction supported on the union of $I^{+h}$ by \eqref{e4}. Indeed the angular and retained perimeter generators have bounded roots per site and every fixed spatial rate by \stref{cuts}. There are only two stages. The factor $N$ bounds the initial support size.
+
+For $\epsilon'<1/2$ the singular values of the contraction lie in $[1-\epsilon',1]$. Its polar unitary has the same support and is within $2\epsilon'$ of the original unitary. The recovery product ignores its conjugation exactly. Averaging therefore costs at most $4\epsilon'$ in trace norm. Using the restriction of $\omega$ in place of $\omega_{\rm true}$ costs at most $4N^{-9}$ by contraction.
+
+Use only the side's own record to control this procedure, and return a fixed state on a whole-block loss. Both maps act on disjoint inputs, leaving the ancilla untouched. Undo the rotation of \eqref{lineform} on each output. We obtain one joint state on two outputs and the ancilla. The errors just bounded, including the probability of a whole-block loss, give \eqref{twoD}. The construction uses its projected amplitude.
+\end{proof}
+
+\subsection{Choice of the time power}\label{choicesD}
+\begin{lem}[Choice of the time power]\label{powerD}
+Under Assumptions~1 and~2 with either reference generator, one can choose a finite $b$ depending only on the local bounds and $\beta$ as follows. For $T\ge N^b$, divide $[0,T]$ into $k-1$ equal intervals, $2\le k\le N$. For sufficiently large $N$, on each interval and for any joint input with ancilla dimension $d\le2^k$, the selected time and rotation meet the premise of \lref{openD} for every patch. The error in \lref{twooutD} is $O(N^{-9})$.
+\end{lem}
+\begin{proof}
+Fix the local bounds and $\beta$, then $m_1,u_0,s$ and the numerical geometry, including block size and the rectangle and diameter bounds. The unweighted cut strengths and prefix differences are at most $C_{\rm geo}h$ by the perimeter counts. For the generators in \eqref{e5} multiply this bound by $\max_{y=0,1/2}\int |t k_0(t+iy)|dt$, allowing also the uniform sum of tracial differences at one fixed rate for retained lists. With these bounds use the choices in steps (1)--(3) of \stref{conclusion} for \lref{rec} and \pref{junction}. This fixes $c_R,c_J>0$. The positivity requirement of \eqref{e35} imposes only a lower threshold on $h$. Take $q=1$ in \eqref{twoD} and
+\[
+ c_*=\min(c_R,c_J,1),\qquad D\ge\max(1,12/c_*),\qquad
+ h=\lceil D\log(2N)\rceil .
+\]
+Then \eqref{twoD} is $O(N^{-9})$.
+
+Take $C_s\ge1$ bounding the coefficients of $h$ in the logarithms of all single-patch strip, prefix, inverse and fixed product bounds of \stref{patches}, and the unweighted truncated bounds above, up to fixed prefactors. The short comparisons and moving-frame estimates give these independently of $D$ and the later tail rates. Choose an integer $\chi\ge10+3C_s(D+1)$, giving $B_*=N^\chi$ for large $N$. This also covers the step counts and local sums. Choose the local truncation rates to meet the terminal tolerance $N^{-10\chi-30}$ as above. Set
+\[
+ p_0=10\chi+20,\qquad
+ b=2+\left\lceil\frac{p_0+(4S_0+1)\chi+2}{s\vartheta}\right\rceil .
+\]
+This power depends only on the local bounds and $\beta$. In particular it is independent of $c,r_0,f_0$, the Gaussian parameter $a$, the remaining reference parameters and the desired Bell excess. These bath parameters can affect the prefactors and the non-explicit starting size.
+
+Divide $[0,T]$ into $k-1$ equal intervals for $2\le k\le N$. With $d\le2^k$ we have $B_d\le CN$. On any interval with any actual input, \eqref{budgetD} gives $\mathcal I\le CN^2/T$. For $T\ge N^b$ the right side of \eqref{halfD} is at most $C N^{-p_0-2}$, hence at most $N^{-p_0}$ eventually. This verifies the premise of \eqref{onepatch} for all patches and ancillas used here.
+\end{proof}
+
+\subsection{Many outputs and the Bell score}
+Figure~\ref{figsplit} shows two successive splits with the growing ancilla.
+\input{splitfig}
+
+\begin{proof}[Completion of the proof of \tref{arbitrary}]
+Start with the encoded half of a Bell pair. At the selected time in an interval use the state of \lref{twooutD} with the choices of \lref{powerD}. On one output apply the entire remaining prescribed evolution to $T$ and the decoder as a channel, then keep its decoded qubit inert. Propagate the other output only to the end of this interval. In the next interval start from the resulting joint state, with the original reference and all previously decoded qubits as the ancilla. No marginal constraint is imposed on this state. The dimension bound $d\le 2^k$ holds at every step.
+
+Relative to the unsplit evolution from that step's input, the error in either output--ancilla marginal at the split is at most
+\[
+ e_N=2e^{-N}+O(N^{-9})
+\]
+by regularisation and \eqref{twoD}. Old ancilla marginals change by at most the same amount by partial trace. The two subsequent channels are compatible since their inputs are disjoint. By induction, after $j$ splits the continuing output with the reference and each saved qubit with the reference are within $j e_N$ of their respective targets, the unsplit pair at that interval end and the original decoded pair. Indeed each continuing error contracts under its subsequent channel and each old error increases by at most $e_N$. Decode the last output at $T$. All $k$ reference--qubit pairs are within $k e_N$ of the intended decoded pair.
+
+By \lref{monogamy}, averaging the $k$ scores yields
+\[
+ F(T)\le \frac12+\frac1{2k}+k e_N .
+\]
+Taking $k=N$ proves the result.
+\end{proof}
+
+The dephased Bell pair has overlap $1/2$ and admits extensions to any number of copies of the classical label. Thus this use of many outputs is compatible with perfect retention of a classical bit.

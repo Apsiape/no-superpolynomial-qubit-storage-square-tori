@@ -1,0 +1,68 @@
+\section{One channel approximates the evolution for all inputs}\label{commonchannel}
+
+The extension in \stref{extension} depends on the state. For inputs dominated by the Gibbs state there is another option. We can choose a measurement once, propagate any proposed test backwards and estimate what the measurement loses. In the proof of \tref{simulator} $\Db_0$ is the linewidth form in \eqref{averaged}.
+
+Lemma~\ref{basisE} controls the error of the measurement in \tref{simulator}. For \tref{breaking}(D), minimax gives a single channel with two outputs. Lemmas~\ref{minF}--\ref{finF} turn this channel into a measure-and-prepare approximation. Lemmas~\ref{fixedF} and~\ref{areaF} restore stationarity and reduce the error. For part~(X), Lemmas~\ref{unitsF}--\ref{ballF} use the last unit of evolution to obtain exact breaking. Section~\ref{thermalsection} treats thermal encodings separately.
+
+\subsection{From a local form to a common basis}\label{powerE}
+Take $\mathcal Q$ from \tref{basis} and use $\zeta_C,\nu$ for its two exponents. With the exponents $s_0,\alpha,\xi$ of \stref{contact}, put
+\[
+ b_E=\max(1,\zeta_C+\nu/2),\qquad
+ \lambda=\min(1,\alpha/2,\nu\xi/2).
+\]
+\begin{lem}[Cost of a common measurement]\label{basisE}
+Under Assumption~1, use the linewidth form with orthonormal site lists. For every Hermitian contraction $Y$,
+\begin{equation}\label{onebasis}
+ \sK{(I-\mathcal Q)Y}\le C_* N^{b_E}\Db_0(Y)^\lambda .
+\end{equation}
+
+\end{lem}
+\begin{proof}
+Use the smoothing calculation in the proof of \pref{rate}. Here $Y$ is a test, with no storage hypothesis. Suppose $\epsilon=\Db_0(Y)\le1$ and set $Z=\int\varphi(t)e^{it\ad_H}Y\,dt$ with standard normal density $\varphi$. This remains a Hermitian contraction. Integrating the $H$ estimate in \lref{obs} and moving the rotation onto each site basis operator $A$ gives
+\[
+ \sK{Y-Z}\le CN\epsilon^{\alpha/2},\qquad
+ \sK{[A,Z]}\le C\epsilon^{\alpha/2}.
+\]
+Indeed the empty words suffice and $\int e^{C|t|}\varphi(t)\,dt$ is finite. For $W=[A,Z]$,
+\[
+ \|\sigma^{-s_0}W\sigma^{s_0}\|\le 4 e^{(\beta s_0)^2/2}.
+\]
+The basis operator costs at most two by short conjugation. The smooth factor uses the translated density $\varphi(t+i\beta s_0)$ by contour shift in each matrix entry. Interpolate $\sigma^z W\sigma^{1/2-z}$ in Hilbert--Schmidt norm between $-s_0$ and $1/4$ at zero. The weight of the small edge is $4s_0/(1+4s_0)$. Summing squares over at most $N d_0^2$ basis operators gives $u(Z)\le C\sqrt N\,\epsilon^{\xi/2}$.
+
+The sole planar input here is \tref{basis}. It gives
+\[
+ \|(Z-\mathcal Q Z)G\|_2
+       \le C N^{\zeta_C+\nu/2}\epsilon^{\nu\xi/2}.
+\]
+For a Hermitian matrix the KMS norm is at most the right norm by Cauchy--Schwarz. The dual of $\mathcal Q$ fixes $\sigma$, so \stref{rotation} gives KMS contraction. Returning to $Y$ costs at most $2\sK{Y-Z}$. For $\epsilon>1$ use the bound two. This proves \eqref{onebasis}.
+
+\end{proof}
+
+\subsection{Insertion at a random time}
+\begin{proof}[Proof of \tref{simulator}]
+Define the channel by its action on observables,
+\[
+ \mathcal B_T^*=\frac1T\int_0^T\!\int_{\mathcal G}
+ T_{v:0}^*\,\mathcal U^{-1}\mathcal Q\,\mathcal U\,T_{T:v}^*
+ \,d\mu_v(\mathcal U)\,dv .
+\]
+On states each integrand preserves $\sigma$ and breaks entanglement by composition with a measurement and preparation. The average has both properties by convexity and closedness in finite dimension.
+
+Given any Hermitian contraction $Y$, put $Y_v=T_{T:v}^*Y$. This is a Hermitian contraction with $\partial_vY_v=-\LL_v Y_v$ almost everywhere. Thus
+\[
+ 2c\int_0^T\!\int_{\mathcal G}\Db_0(\mathcal U Y_v)\,d\mu_v(\mathcal U)\,dv
+ \le \sK{Y_T}^2-\sK{Y_0}^2\le1 .
+\]
+Replacing $\mathcal Q$ by the identity in the integral gives $T_{T:0}^*$. Apply KMS contraction to the earlier propagator, use \lref{basisE} on $\mathcal U Y_v$, and apply Jensen's inequality to the joint average. We obtain
+\[
+ \sK{(T_{T:0}^*-\mathcal B_T^*)Y}
+ \le E_T:=C_* N^{b_E}(2cT)^{-\lambda}.
+\]
+
+For a Hermitian contraction on the system and an ancilla of dimension $d$, the Hermitian real and imaginary parts of each block have norm at most one. In the symmetric norm for $\tau=\sigma\otimes I/d$ the squared error sums the block squares with weight $1/d$, giving at most $4d E_T^2$. Pinching $\rho$ in this basis costs at most $d$ in order, by Cauchy--Schwarz on the sum of the $d$ components after applying $\sqrt\rho$. Each diagonal block is bounded by the system marginal, so
+\[
+ \rho\le d^2m\tau,\qquad M=\tau^{-1/4}\rho\tau^{-1/4}\le d^2m\sqrt\tau,\qquad
+ \tr M^2\le d^2m\,\tr M\sqrt\tau=d^2m.
+\]
+Pairing $M$ with the symmetrically weighted error and taking the supremum over joint tests gives $2d^{3/2}\sqrt m\,E_T$ in trace norm. The same $\mathcal B_T$ has served throughout.
+\end{proof}

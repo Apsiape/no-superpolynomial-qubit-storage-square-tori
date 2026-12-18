@@ -1,0 +1,191 @@
+\subsection{From a split for each input to one channel}\label{branching}
+
+We prove \tref{breaking}. We write $S$ for the system and $d=\dim S\le d_0^N$. We can assume $d>1$. For a propagator $\mathcal T$ of duration $N^b$ we first construct a channel with two interchangeable outputs whose common marginal is close to $\mathcal T$. In the terminology of channel extendibility this marginal is 2-extendible. See Heinosaari and Miyadera \cite[Definition 4 and Proposition 12]{hm} on self-compatibility and Lami et al.\ \cite[Extendibility of Gaussian channels]{lami} for the broadcast formulation.
+
+\begin{lem}[One symmetric channel for all inputs]\label{minF}
+Under Assumptions~1 and~2 with either reference generator, let $\mathcal T$ have duration $N^b$, with $b$ as in \lref{powerD}. For sufficiently large $N$ there is a symmetric channel $B:S\to S\otimes S$ whose marginal $B_1$ satisfies $\|\mathcal T-B_1\|_\diamond\le\epsilon+2\sqrt\epsilon$, where $\epsilon=2e^{-N}+O(N^{-9})$.
+\end{lem}
+\begin{proof}
+Use \eqref{twoD} with one reference of dimension $d$. This extends the range $\log d\le N$ used in \stref{entropy}. The only size cost there is
+\[
+ B_d\le 2\|\Kth\|+2N\log d_0=O(N).
+\]
+Indeed the form comparison splits into a normalised sum over reference entries on both sides (\stref{rotation}). The strip estimates use a normalised state and the reconstruction in \lref{rec} and \stref{extension} is uniform in the entrance dimension. In \eqref{budgetD} we get production at most $2B_d/N^b$, within the allowance of \stref{choicesD}. Thus for each input including the reference there is a joint output on the reference and two outputs with both desired marginals correct to
+\[
+ \epsilon=2e^{-N}+O(N^{-9})
+\]
+in trace norm. Here we undo the chosen rotation, propagate each output to the end of the interval and include the regularisation error.
+
+For a density $p$ on $S$, write $\psi_p$ for the projector on $(I\otimes\sqrt p)\sum_i|ii\rangle$ in reference-first order. Symmetrise the two outputs just obtained for $\psi_p$. Their joint state's reference marginal is within $\epsilon$ of $p^{\mathsf T}$. Change it to $p^{\mathsf T}$ exactly at a cost of at most $2\sqrt\epsilon$ in joint trace norm. Indeed the root fidelity is at least $1-\epsilon/2$ by \cite[Theorem 1]{fvg}. Purify the joint state, enlarge the purifying system as needed and use Uhlmann's theorem \cite{uhl} on the reference. The two purifications then have trace norm distance at most $2\sqrt{1-(1-\epsilon/2)^2}$. Discard the extra system and symmetrise again.
+
+Every extension of $p^{\mathsf T}$ arises by applying a channel on the second half of $\psi_p$. Compare purifications to get an isometry on the support of $p$, trace out the environment and complete the channel on the orthogonal complement by preparing a fixed state. Averaging the channel with its output swap preserves the symmetric extension. Thus some symmetric channel $B:S\to S\otimes S$, with marginal $B_1$, gives
+\[
+ f(B,p):=\|(\id\otimes(\mathcal T-B_1))(\psi_p)\|_1
+                 \le \epsilon+2\sqrt\epsilon .
+\]
+This continuous function is convex in $B$ and concave in $p$. For concavity, purify a mixture by coherently adjoining orthogonal flags to the component purifications on the reference side. This changes the canonical purification only by an isometry on its reference support. Dephasing the flags can only decrease the norm and gives the weighted sum of the individual norms.
+
+Apply Sion's minimax theorem \cite[Theorem 3.4]{sion} on the compact convex sets of these symmetric channels and of densities. The maximum over $p$ is the diamond distance. Indeed one may test a Hermiticity-preserving difference on states, by embedding an arbitrary test in the off-diagonal blocks of a Hermitian test with its adjoint and then splitting into positive and negative parts. Convexity reduces to pure states and Schmidt decomposition reduces the reference to dimension $d$. Hence
+\[
+ \min_B\|\mathcal T-B_1\|_\diamond
+ =\min_B\max_p f(B,p)=\max_p\min_B f(B,p)\le \epsilon+2\sqrt\epsilon .
+\]
+
+\end{proof}
+
+\begin{lem}[Branching on consecutive intervals]\label{branchF}
+Take $m=\lceil2\log_2 d+10\log_2(2N)\rceil$ successive intervals as in \lref{minF}. There is a permutation-invariant broadcast channel to $2^m$ outputs. Each marginal is the composition, in time order, of the $m$ chosen marginal channels.
+\end{lem}
+\begin{proof}
+At depth $j$ apply the chosen $B$ for interval $j$ to every output. Each final marginal is exactly the composition of the $m$ marginal channels, since all discarded branches preserve trace. Symmetrise the $2^m$ outputs. The broadcast channel $\mathcal E$ now satisfies $\mathcal U_\pi\mathcal E=\mathcal E$ for every output permutation $\pi$.
+\end{proof}
+
+\begin{lem}[Channel de Finetti approximation]\label{finF}
+Under Assumptions~1 and~2 with either reference generator, take $b$ from \lref{powerD}. For sufficiently large $N$, a propagator of duration at least $N^{b+2}$ is within $O(N^{-7/2})$ in diamond norm of a measure-and-prepare channel.
+\end{lem}
+\begin{proof}
+Apply \lref{branchF} to the first $m$ intervals of length $N^b$. The permutation invariance is the symmetry in Chiribella's finite de Finetti theorem for channels \cite[Theorem 5 and (16)]{chir}. With one retained output of dimension $d$, that theorem puts its marginal within $2d^2/2^m$ in diamond norm of a measure-and-prepare channel. Telescoping the marginal errors gives total distance at most
+\[
+ m(\epsilon+2\sqrt\epsilon)+2(2N)^{-10}=O(N^{-7/2}).
+\]
+Here $m=O(N)$, so $N^{b+2}$ suffices. Postcompose by the actual evolution for any remaining time. This preserves entanglement breaking and contracts the error.
+
+\end{proof}
+
+\subsection{Fixing the Gibbs state and reducing the error}
+
+The next two arguments start with a channel $\mathcal T$ at diamond distance at most $0<\delta<1$ from an entanglement-breaking channel $\mathcal B$. A rank-one Kraus list $K_i^{\rm mp}=b_i a_i^\dagger$, $\|b_i\|=1$, exists for $\mathcal B$ by \cite[Theorem 4]{hsr}. By Stinespring continuity of Kretschmann, Schlingemann and Werner \cite[Theorem 1, (18)]{ksw}, $\mathcal T$ has Kraus operators
+\[
+ A_i=K_i^{\rm mp}+E_i,\qquad \sum_i E_i^\dagger E_i\le\delta I .
+\]
+Here the observable cb norm is dual to the state diamond norm. One can keep the chosen rank-one list, padding by zeros. In fact, on each purified input Uhlmann's theorem gives real overlap at least $1-\delta/2$ optimised over contractions between the two environments. The overlap is affine in the input density and real linear in the contraction. Minimax gives a single contraction. Dilate it to a unitary on a doubled environment, rotating only the dilation of $\mathcal T$. Squaring the difference of the two isometries gives the displayed inequality.
+
+\begin{lem}[Preserving a faithful state]\label{fixedF}
+If $\mathcal T$ fixes a faithful state $\sigma$ and has diamond distance at most $0<\delta<1$ from an entanglement-breaking channel, there is a measure-and-prepare channel fixing $\sigma$ at diamond distance at most $\delta+24\delta^{1/4}+16\delta^{1/2}$ from $\mathcal T$.
+\end{lem}
+\begin{proof}
+Suppose $\mathcal T(\sigma)=\sigma>0$. We first make a rank-one list whose output on $\sigma$ lies below $\sigma$. Set $h=\delta^{1/4}$. For each index, suppressed for clarity, project $\sqrt\sigma a$ onto
+\[
+ \{\sqrt\sigma E^\dagger y:\|y\|\le 1/h\}.
+\]
+At a minimiser put $a'=a-E^\dagger y$ and $s=\|\sqrt\sigma a'\|$. If $s=0$ take $L=0$, since $a'=0$. Otherwise put $x=\sigma a'/s$. The projection inequality says that $y$ maximises $\Re y^\dagger Ex$ on the ball, so $y^\dagger Ex=\|Ex\|/h$ and
+\[
+ a^\dagger x=s+\|Ex\|/h,\qquad \|Ax\|\ge s.
+\]
+The last step uses $h\le1$. Normalising $Ax=b(a^\dagger x)+Ex$ gives $u=Ax/\|Ax\|$ with $\|u-b\|\le2\|Ex\|/(a^\dagger x)\le2h$. Take $L=u(a')^\dagger$. Since $xx^\dagger\le\sigma$,
+\[
+ L\sigma L^\dagger=s^2 uu^\dagger
+      \le Axx^\dagger A^\dagger\le A\sigma A^\dagger .
+\]
+
+Regard each list as a stacked column. The column with entries $b_i(a_i-a'_i)^\dagger$ has norm at most $\sqrt\delta/h$, by the bound on the $E_i$. Hence the column with entries $b_i(a'_i)^\dagger$ has norm at most $1+\sqrt\delta/h$. The column $L$ is within
+\[
+ v=\sqrt\delta/h+2h(1+\sqrt\delta/h)=3\delta^{1/4}+2\delta^{1/2}
+\]
+of $K^{\rm mp}$. Rescale $L$ by $1/(1+v)$ to get a contraction within $2v$ of $K^{\rm mp}$. Its map $\mathcal S$ has $\mathcal S(\sigma)\le\sigma$ and is within $4v$ of $\mathcal B$ in diamond norm, by expanding the difference on the two sides of the input and tracing the environment. For the missing effect $I-\mathcal S^*(I)$ prepare
+\[
+       \frac{\sigma-\mathcal S(\sigma)}{\tr(\sigma-\mathcal S(\sigma))}.
+\]
+A zero denominator forces a zero effect by faithfulness. The added map costs the norm of the missing effect, at most $4v$. This completes a measure-and-prepare channel fixing $\sigma$ within $\delta+24\delta^{1/4}+16\delta^{1/2}$ of $\mathcal T$.
+\end{proof}
+Applied to \lref{finF}, this gives error $O(N^{-7/8})$.
+
+\begin{lem}[Contraction of area]\label{areaF}
+Suppose each successive channel on $S$ is within diamond distance $\delta_k\in(0,1)$ of an entanglement-breaking channel. Set $q_k=2\sqrt{\delta_k}$. The Kraus lists above give products $P_j$ satisfying $\sum_j\|P_jx\wedge P_jy\|\le\|x\wedge y\|\prod_k q_k$ for every $x,y$. The composition is within $2d^3\prod_k q_k$ of an entanglement-breaking channel in diamond norm.
+\end{lem}
+\begin{proof}
+For orthogonal unit vectors $x,y$, using ordinary parallelogram area,
+\[
+ \sum_i\|A_ix\wedge A_iy\|
+ \le\sum_i(\|E_ix\|\,\|A_iy\|+\|K_i^{\rm mp}x\|\,\|E_iy\|)\le 2\sqrt\delta .
+\]
+Indeed $K_i^{\rm mp}x\wedge K_i^{\rm mp}y=0$, and both channel columns are isometries. Gram--Schmidt gives the same bound multiplied by $\|x\wedge y\|$ for arbitrary vectors. On successive blocks with diamond errors $\delta_k$ put $q_k=2\sqrt{\delta_k}$. Form Kraus products $P_j$ with the entire sequence as index. Summing first over the last index and iterating gives
+\[
+ \sum_j\|P_jx\wedge P_jy\|\le\|x\wedge y\|\prod_k q_k .
+\]
+It is this area estimate that multiplies under composition.
+
+We write $s_{j,1}\ge s_{j,2}\ge\cdots$ for the singular values of $P_j$ and $P'_j$ for its first singular term. The operator norm of the second exterior power is bounded by the sum of its column norms. Hence
+\[
+ \sum_j s_{j,1}s_{j,2}
+ \le\sum_{l<r}\sum_j\|P_je_l\wedge P_je_r\|
+ \le \binom{d}{2}\prod_k q_k .
+\]
+In the normalised Choi state, replacing $P_j$ by $P'_j$ costs in trace norm at most
+\[
+ d^{-1}(\|P_j\|_2+\|P'_j\|_2)\|P_j-P'_j\|_2\le2s_{j,1}s_{j,2}.
+\]
+The effects only decreased. Fill the trace loss by a fixed preparation, at most doubling the error since the lost trace is bounded by the trace norm difference. The completed Choi state is separable. Passing to diamond norm costs at most $d$ by the purified-input formula, which multiplies on both sides by $\sqrt{d p^{\mathsf T}}\otimes I$. The resulting error is at most
+\[
+        4d\binom{d}{2}\prod_k q_k\le 2d^3\prod_k q_k .
+\]
+\end{proof}
+
+\begin{proof}[Conclusion of \tref{breaking}(D)]
+Blocks of length $N^{b+2}$ give $\delta_k\le1/16$, hence $q_k\le1/2$, for sufficiently large $N$. By \lref{areaF}, taking $O(N+N^{a_*})$ such blocks with a sufficiently large constant makes the bound at most $e^{-8N^{a_*}}$. Even after the faithful-state construction the error is at most $e^{-N^{a_*}}$ for large $N$.
+\end{proof}
+
+\subsection{A depolarising component and exact breaking}\label{exactend}
+
+For part (X) we need a lower bound in completely positive order on one last interval. Both unperturbed generators obey the no-jump bound of Assumption~\ref{ajump} (\stref{exact}). In the usual representation $\mathsf N_v$ is minus half the total loss matrix plus the anti-Hermitian drift. There are at most $d^2$ frequencies, all $O(N)$, and the component of a site basis operator at one frequency has norm at most one by orthogonality of the energy domains and ranges. The linewidth multiplier is bounded on the real axis. The $\tanh$ in the correction costs at most $\sqrt d$ in passing through Hilbert--Schmidt norm. Thus even these crude estimates give $\|\mathsf N_v\|\le e^{O(N)}$. The prefix obeys \eqref{averaged} by \lref{form}, Lemma~\ref{davies} and KMS contraction for any stationary addition.
+
+\begin{lem}[Recovery of site matrix units]\label{unitsF}
+Under Assumption~1 take the jumps of either unperturbed generator of \stref{exact}.
+For sufficiently large $N$ and each site matrix unit $F$ tensored with identity elsewhere there is a linear combination $B_F$ of the jumps of the specified generator at that site with
+\[
+       \|B_F-F\|\le e^{-N^2},\qquad
+       \|\text{coefficient vector}\|_2\le C_N=\exp(\mathrm{poly}(N)).
+\]
+The bound $C_N\ge1$ is common to all sites.
+
+\end{lem}
+\begin{proof} Complex unitary change of the orthonormal site list gives matrix units without changing the gain. For Davies, sum all pieces with coefficients $1/\sqrt{\kappa r(w)}$. This is exact, including diagonal units and zero gaps. Even the smallest rate is at least $\kappa e^{-O(N)}$.
+
+For linewidth the jumps are $e^{-a\ad_H^2-\beta\ad_H/4}e^{iz\ad_H}F$ with measure $dz/2$ on $[-1,1]$. Approximate the inverse of the first multiplier on $|w|\le C N$ by
+\[
+ Q_m(w)=\sum_{j=0}^m\frac{(aw^2+\beta w/4)^j}{j!},
+ \qquad m=\lceil N^4\rceil .
+\]
+The tail is at most $e^{O(N^2)}(C'N^2)^{m+1}/(m+1)!<e^{-4N^2}$ eventually. Substitute $(e^{iuw}-1)/(iu)$ for $w$, with $u=e^{-N^6}$. The argument changes by $O(uN^2)$ and the derivative on the enlarged disk is at most $O(N+1)e^{O(N^2)}$. The resulting phases have times $0,u,\ldots,2mu$. By binomial expansion their coefficient mass is at most $(m+1)(C''/u^2)^m=e^{O(N^{10})}$.
+
+Replace each phase evaluation at $z$ by its average over $[z,z+\omega]$, $\omega=e^{-N^{12}}$. These disjoint intervals fit inside $[-1,1]$. The extra error is at most $O(N)\omega e^{O(N^{10})}$. Each average has density $2/\omega$ on its interval for the measure $dz/2$, giving total coefficient norm $e^{O(N^{12})}$ in $L^2$. Multiply by the bounded forward multiplier and use spectral calculus for $\ad_H$ on Hilbert--Schmidt space. The cost $\|F\|_2\le\sqrt d$ leaves the asserted operator error. Closely spaced gaps cause no loss in this construction.
+
+\end{proof}
+
+\begin{lem}[One jump per site]\label{jumpF}
+Under Assumption~1, let $T_{\rm last}$ be the propagator over a unit interval on which the state generator satisfies Assumption~4, with $\mathcal J$ the full jump gain of one of the two generators of \lref{unitsF} (for either of these generators itself, every unit interval qualifies). For sufficiently large $N$, $T_{\rm last}\ge_{\rm CP}\lambda\mathcal P_0$ for some $\lambda\ge e^{-\mathrm{poly}(N)}$, where $\mathcal P_0(Z)=\tr(Z)I/d$.
+\end{lem}
+\begin{proof}
+Use just the last $t_0=\exp(-N^3-P_+(N))$ of the specified unit interval, for a nonnegative polynomial majorant $P_+$ of $P$. Let $V(t,s)$ solve $\partial_t V=\mathsf N_t V$ with $V(s,s)=I$. On this short interval $\|V-I\|\le\exp(e^{P_+(N)}t_0)-1$. Variation of constants gives the ordered expansion in the two gains between maps $Z\mapsto VZV^\dagger$. The expansion converges at each size since the gains are bounded there by trace preservation and the bound on $\mathsf N_t$. All terms are completely positive. Retain only $N$ jumps of the specified generator in a prescribed site order, one per site.
+
+At fixed ordered times let $W_{rs}$ be the product with the intervening amplitudes, replacing each jump by $B_F$ from \lref{unitsF} for the sequence of units giving the global matrix unit $|r\rangle\langle s|$. In unnormalised vectorisation the retained Choi integrand dominates
+\[
+ \frac1{d^2 C_N^{2N}}
+   \sum_{r,s}|W_{rs}\rangle\!\rangle\langle\!\langle W_{rs}| .
+\]
+Indeed each column is a linear combination of trajectory columns with a tensor product of coefficient vectors of norm at most $C_N^N$. Test against any vector, apply Cauchy--Schwarz and average the $d^2$ inequalities. Telescoping gives $\|W_{rs}-|r\rangle\langle s|\|=O(Ne^{-N^2})$. The matrix of vectorised columns is within $O(d^{3/2}Ne^{-N^2})$ of a unitary in Frobenius norm. Thus the sum before the scalar factor is at least $I/4$ eventually.
+
+The ordered simplex has volume $t_0^N/N!$. The unnormalised Choi matrix of $\mathcal P_0(Z)=\tr(Z)I/d$ is $I/d$. Integrating gives, for the last unit of evolution,
+\[
+ T_{\rm last}\ge_{\rm CP}\lambda\,\mathcal P_0,\qquad
+ \lambda=\frac{t_0^N}{4d\,N!\,C_N^{2N}}\ge e^{-\mathrm{poly}(N)} .
+\]
+Precomposing by the rest of that unit interval retains the bound since it preserves trace.
+
+\end{proof}
+
+\begin{lem}[Exact breaking after the final interval]\label{ballF}
+Suppose $T_{\rm last}$ has the lower bound of \lref{jumpF}. If the normalised Choi state of the preceding channel is within $\lambda/(2d^2)$ in trace norm of a separable state, the composition is entanglement breaking.
+\end{lem}
+\begin{proof}
+We use the separable-ball argument of \cite[Lemma 2.2 and Proposition 2.7]{hrs}, here around the depolarising component. We write $T_{\rm last}=\lambda\mathcal P_0+(1-\lambda)R$ for a channel $R$. Let $\rho$ and $s$ be the Choi state and the separable state in the hypothesis. The input marginal $\tr_2\rho=I/d$ gives $(\id\otimes\mathcal P_0)\rho=I/d^2$. The full Choi state is
+\[
+ (1-\lambda)(\id\otimes R)s+
+ \left[\lambda I/d^2+(1-\lambda)(\id\otimes R)(\rho-s)\right].
+\]
+The first term is separable. In the bracket the perturbation has Hilbert--Schmidt norm at most $\lambda/(2d^2)$ by trace norm contraction. After scaling by $d^2/\lambda$ we apply Gurvits and Barnum \cite[Theorem 1]{gb}, who give separability of $I+\Delta$ for Hermitian $\|\Delta\|_2\le1$. The Choi criterion \cite[Theorem 4]{hsr} proves exact entanglement breaking.
+\end{proof}
+
+\begin{proof}[Conclusion of \tref{breaking}(X)]
+For either unperturbed generator, or for an addition on a qualifying interval, \lref{jumpF} makes $\log(d^2/\lambda)$ polynomially bounded. Take a polynomial prefix long enough in part~(D) that its normalised Choi state is within $\lambda/(2d^2)$ in trace norm of a separable state. Lemma~\ref{ballF} then gives exact breaking at the end of the interval. It persists under all further evolution.
+\end{proof}

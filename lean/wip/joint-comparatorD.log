@@ -1,0 +1,31 @@
+.lake/joint-d-2/SolutionD.ndjson: OK
+2651dd04057f23fb95e28325e463357427922321423c28c45faf1eef9d589c16  ChallengeD.lean
+a853e209ed723def885926dbb1337f867adcb333c94be294b80f29de57880b1e  comparatorD.json
+c01d7affbf94a83d3cd1f6c586321f043dc866c58c20c6f361c6965d929ea167  SolutionD.lean
+061c1b191bf2d272be8b1fbe9d95024ad79038bb64cdf406e4d6dcc46bf18eea  StatementsD.lean
+2026-12-17T05:14:08-08:00 lake comparator --config comparatorD.json --solution-from-export .lake/joint-d-2/SolutionD.ndjson
+Resolving dependencies
+Building ChallengeD
+⚠ [3012/3013] Replayed ChallengeD
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Function.AbsolutelyContinuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean:454:8: declaration uses `sorry`
+warning: ChallengeD.lean:455:8: declaration uses `sorry`
+warning: ChallengeD.lean:456:8: declaration uses `sorry`
+Build completed successfully (3013 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TwoD.TheoremD, TwoD.NonvacuityD, TwoD.Corollary35, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ChallengeD
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+.lake/joint-d-2/SolutionD.ndjson: OK
+2026-12-17T05:17:06-08:00 Stock Lake comparison completed

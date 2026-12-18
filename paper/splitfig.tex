@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+ split/.style={draw=sea,fill=sea!10,minimum height=.94cm,minimum width=1.75cm},
+ decode/.style={draw=rust,fill=rust!6,minimum height=1.08cm,minimum width=3.35cm,align=center},
+ saved/.style={fill=black!7,minimum height=.9cm,minimum width=2.55cm}]
+\node at (.86,4.34) {\bfseries Step};
+\node at (3.94,4.34) {\bfseries Continuing system};
+\node at (8.09,4.34) {\bfseries Other output};
+\node at (13.01,4.34) {\bfseries Saved qubits};
+\node at (.86,3.35) {$j$};
+\node at (.86,1.55) {$j+1$};
+\node[split] (a) at (3.94,3.35) {split};
+\node[split] (b) at (3.94,1.55) {split};
+\node[decode] (u) at (8.09,3.35) {evolve to $T$\\and decode};
+\node[decode] (v) at (8.09,1.55) {evolve to $T$\\and decode};
+\node[saved] (x) at (13.01,3.35) {$Q_1,\ldots,Q_j$};
+\node[saved] (y) at (13.01,1.55) {$Q_1,\ldots,Q_{j+1}$};
+\draw[->,thick] (1.65,3.35)--(a);
+\draw[->,thick] (a)--(u);
+\draw[->,thick] (b)--(v);
+\draw[->,thick] (u)--node[above] {$Q_j$} (x);
+\draw[->,thick] (v)--node[above] {$Q_{j+1}$} (y);
+\draw[->,thick,sea] (a)--(b);
+\draw[->,thick,sea] (b)--(3.94,.15);
+\node[anchor=west] at (4.11,.53) {continue};
+\draw[->,densely dashed,thick] (x)--(y);
+\end{tikzpicture}
+\caption{Successive intervals in the proof of \tref{arbitrary}. At step $j$ the single ancilla consists of the original reference and $Q_1,\ldots,Q_{j-1}$. One output continues through the end of the interval. The other gives a saved qubit. After $k-1$ splits we decode the continuing system at $T$ to obtain $Q_k$. The arrows describe a joint state used in the proof.}\label{figsplit}
+\end{figure}

@@ -1,0 +1,413 @@
+Resolving dependencies
+Building ChallengeD
+⚠ [3012/3013] Replayed ChallengeD
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Function.AbsolutelyContinuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ChallengeD.lean:454:8: declaration uses `sorry`
+warning: ChallengeD.lean:455:8: declaration uses `sorry`
+warning: ChallengeD.lean:456:8: declaration uses `sorry`
+Build completed successfully (3013 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TwoD.TheoremD, TwoD.NonvacuityD, TwoD.Corollary35, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ChallengeD
+Building SolutionD
+⚠ [2970/3215] Replayed Statements
+warning: Statements.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Statements.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2972/3215] Replayed Interfaces
+warning: Interfaces.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2973/3215] Replayed Foundation.Records
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Records.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2979/3215] Replayed Foundation.Evolution
+warning: Foundation/Evolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Evolution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Foundation/Evolution.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2982/3215] Replayed Foundation.Hilbert
+warning: Foundation/Hilbert.lean: imports `Mathlib.Analysis.Normed.Algebra.MatrixExponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3092/3215] Replayed Foundation.Strip
+warning: Foundation/Strip.lean: imports `Mathlib.Analysis.Complex.Hadamard` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3124/3215] Replayed StatementsD
+warning: StatementsD.lean: imports `Mathlib.MeasureTheory.Function.AbsolutelyContinuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatementsD.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatementsD.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3128/3215] Replayed LaneA.Flow
+warning: LaneA/Flow.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Flow.lean: imports `Mathlib.Analysis.Calculus.Deriv.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3130/3215] Replayed LaneA.Cone
+warning: LaneA/Cone.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Cone.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDistance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3132/3215] Replayed LaneD.Nonvacuity
+warning: LaneD/Nonvacuity.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3139/3215] Replayed LaneD.Envelope
+warning: LaneD/Envelope.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneD/Envelope.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3140/3215] Replayed LaneA.Positive
+warning: LaneA/Positive.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3198/3215] Replayed LaneA.Sech
+warning: LaneA/Sech.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Sech.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3200/3215] Replayed LaneA.Filters
+warning: LaneA/Filters.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Filters.lean: imports `Mathlib.MeasureTheory.Group.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3207/3215] Replayed LaneA.Jump
+warning: LaneA/Jump.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3271/3799] Replayed LaneA.Spin
+warning: LaneA/Spin.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3275/3799] Replayed LaneA.Storage
+warning: LaneA/Storage.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3277/3799] Replayed LaneA.Observe
+warning: LaneA/Observe.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3279/3799] Replayed LaneD.Disk
+warning: LaneD/Disk.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneD/Disk.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3282/3799] Replayed LaneD.Budget
+warning: LaneD/Budget.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3283/3799] Replayed LaneB.Order
+warning: LaneB/Order.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3287/3799] Replayed LaneD.Klein
+warning: LaneD/Klein.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3288/3799] Replayed LaneB.Slope
+warning: LaneB/Slope.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3289/3799] Replayed LaneB.Duhamel
+warning: LaneB/Duhamel.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Duhamel.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Duhamel.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3291/3799] Replayed LaneB.Bands
+warning: LaneB/Bands.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3306/3799] Replayed LaneB.Contour
+warning: LaneB/Contour.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Contour.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Contour.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Contour.lean: imports `Mathlib.MeasureTheory.Integral.IntegralEqImproper` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3307/3799] Replayed LaneB.KernelBounds
+warning: LaneB/KernelBounds.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/KernelBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/KernelBounds.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/KernelBounds.lean: imports `Mathlib.MeasureTheory.Integral.IntegralEqImproper` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3316/3799] Replayed LaneB.Dyson
+warning: LaneB/Dyson.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Dyson.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Dyson.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3318/3799] Replayed LaneB.CutFlow
+warning: LaneB/CutFlow.lean: imports `Mathlib.Analysis.Calculus.Deriv.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3330/3799] Replayed LaneB.PolarFactor
+warning: LaneB/PolarFactor.lean: imports `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3333/3799] Replayed LaneB.Majorant
+warning: LaneB/Majorant.lean: imports `Mathlib.Analysis.Complex.SqrtDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Majorant.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3338/3799] Replayed LaneB.BarrierStrip
+warning: LaneB/BarrierStrip.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3339/3799] Replayed LaneB.Ball
+warning: LaneB/Ball.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3341/3799] Replayed LaneB.Quartic
+warning: LaneB/Quartic.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/Quartic.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrability.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3351/3799] Replayed LaneB.Decoupled
+warning: LaneB/Decoupled.lean:75:46: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, Pi.mul_apply, hybrid, F, neg_one_smul, neg_neg, bracket, neg_mul,
+    mul_smul_comm, smul_mul_assoc, ← smul_sub, ← smul_neg, ← smul_add, evolve]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LaneB/Decoupled.lean:76:57: This simp argument is unused:
+  ← smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, Pi.mul_apply, Pi.neg_apply, hybrid, F, neg_one_smul, neg_neg, bracket,
+    neg_mul, mul_smul_comm, smul_mul_assoc, ← smul_neg, ← smul_add, evolve]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3352/3799] Replayed LaneB.StripShift
+warning: LaneB/StripShift.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneB/StripShift.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3398/3799] Replayed LaneB.Visible
+warning: LaneB/Visible.lean: imports `Mathlib.Analysis.CStarAlgebra.Unitary.Span` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3400/3799] Replayed LaneB.FixedWeight
+warning: LaneB/FixedWeight.lean:21:15: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+warning: LaneB/FixedWeight.lean:29:57: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
+⚠ [3401/3799] Replayed LaneB.Regional
+warning: LaneB/Regional.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3426/3799] Replayed LaneB.Draw
+warning: LaneB/Draw.lean:31:13: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LaneB/Draw.lean:38:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LaneB/Draw.lean:42:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LaneB/Draw.lean:43:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LaneB/Draw.lean:51:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LaneB/Draw.lean:55:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [3459/3799] Replayed LaneB.Budget
+warning: LaneB/Budget.lean:51:45: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3460/3799] Replayed LaneB.ShortBins
+warning: LaneB/ShortBins.lean:49:13: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LaneB/ShortBins.lean:49:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3465/3799] Replayed LaneB.LongMerge
+warning: LaneB/LongMerge.lean:40:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: LaneB/LongMerge.lean:41:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LaneB/LongMerge.lean:44:62: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: LaneB/LongMerge.lean:45:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [3485/3799] Replayed LaneD.Haar
+warning: LaneD/Haar.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3488/3799] Replayed LaneD.Orthogonality
+warning: LaneD/Orthogonality.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3495/3799] Replayed LaneD.Primitive
+warning: LaneD/Primitive.lean: imports `Mathlib.Analysis.Complex.HasPrimitives` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneD/Primitive.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3507/3799] Replayed LaneA.Laplace
+warning: LaneA/Laplace.lean: imports `Mathlib.MeasureTheory.Group.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Laplace.lean: imports `Mathlib.Analysis.Fourier.Inversion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Laplace.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Laplace.lean: imports `Mathlib.Topology.UniformSpace.Ascoli` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3508/3799] Replayed LaneA.Compact
+warning: LaneA/Compact.lean: imports `Mathlib.Analysis.Fourier.Inversion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Compact.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LaneA/Compact.lean: imports `Mathlib.Topology.UniformSpace.Ascoli` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3510/3799] Replayed LaneA.Signal
+warning: LaneA/Signal.lean: imports `Mathlib.Analysis.Normed.Module.HahnBanach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3563/3799] Replayed LaneB.IslandRotation
+warning: LaneB/IslandRotation.lean:31:81: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rotate, Unitary.conjStarAlgAut_star_apply, star_sub, sub_mul, mul_sub, Unitary.coe_star, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LaneB/IslandRotation.lean:32:6: This simp argument is unused:
+  Unitary.coe_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rotate, Unitary.conjStarAlgAut_star_apply, star_sub, sub_mul, mul_sub, star_star, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3570/3799] Replayed LaneB.Islands
+warning: LaneB/Islands.lean:23:34: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LaneB/Islands.lean:23:47: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LaneB/Islands.lean:23:60: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3598/3799] Replayed LaneD.Projection
+warning: LaneD/Projection.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3614/3799] Replayed LaneB.LabelSum
+warning: LaneB/LabelSum.lean:69:25: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3627/3799] Replayed LaneJ.Order
+warning: LaneJ/Order.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3662/3799] Replayed LaneB.Records
+warning: LaneB/Records.lean:19:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LaneB/Records.lean:19:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3680/3799] Replayed LaneJ.Marked
+warning: LaneJ/Marked.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3730/3799] Replayed LaneB.BoundaryPath
+warning: LaneB/BoundaryPath.lean:23:6: This simp argument is unused:
+  ← smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, Pi.mul_apply, Pi.neg_apply, sub_self, neg_zero, wave_zero, neg_one_smul,
+    one_mul, mul_one, neg_neg, bracket, neg_mul, mul_smul_comm, smul_mul_assoc, ← smul_neg, ← smul_add]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3831/3921] Replayed LaneX.Fuel
+warning: LaneX/Fuel.lean:87:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LaneX/Fuel.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3839/3921] Replayed LaneX.Cup
+warning: LaneX/Cup.lean:23:27: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LaneX/Cup.lean:23:32: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LaneX/Cup.lean:23:34: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3840/3921] Replayed LaneX.Bell
+warning: LaneX/Bell.lean:75:20: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LaneX/Bell.lean:96:20: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3842/3921] Replayed LaneX.Pull
+warning: LaneX/Pull.lean:80:25: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← mul_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3849/3921] Replayed LaneX.Region
+warning: LaneX/Region.lean:30:21: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3852/3921] Replayed LaneX.Choice
+warning: LaneX/Choice.lean:64:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3857/3921] Replayed LaneX.Access
+warning: LaneX/Access.lean:72:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3858/3921] Replayed LaneX.Stored
+warning: LaneX/Stored.lean:28:32: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3863/3921] Replayed LaneX.Realize
+warning: LaneX/Realize.lean:50:32: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3869/3921] Replayed LaneX.Band
+warning: LaneX/Band.lean:39:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [3907/3921] Replayed LaneD.Bell
+info: LaneD/Bell.lean:134:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Build completed successfully (3921 jobs).
+error: Const does not match between challenge and target 'TwoD.rotation'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TwoD.TheoremD, TwoD.NonvacuityD, TwoD.Corollary35, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SolutionD

@@ -1,0 +1,123 @@
+\section{Successive trials split the junction weight}\label{trials}
+
+The two sides, one for each decoder, are labelled $x$ and $y$. We first protect the marginal for $x$. A trial decomposes a positive weight into a success and a sum of positive remainders. Each remainder is tried again at a larger radius. The early trials keep a small fraction with good accuracy on both sides. The later ones keep almost everything but incur a large factor on the $y$ side. Only a small weight reaches them.
+Lemmas~\ref{righttrial} and~\ref{lefttrial} localise the two factors of a trial. Lemma~\ref{history} controls earlier failures and \lref{failure} bounds their total weight. The proof of \pref{junction} continues in \stref{marginals}.
+
+Suppress the index in \eqref{e9} and write $A,B,\Xi,J$ for $A_i,B_i,\Xi_i,J_i$. Denote by $W_x,W_y$ the marginals of the \emph{same} $W_i$ on $JA\Xi,JB\Xi$.
+\begin{prop}[Junction extension]\label{junction}
+There is a joint positive weight on $J A \Xi^x B \Xi^y$ whose marginals obey
+\begin{equation}\label{e22}
+          S_x\simeq_{C e^{-c h}}W_x,\qquad S_y\simeq_{o(1)}W_y,
+\end{equation}
+and another with the roles reversed. As $h\to\infty$, the relative error $o(1)$ tends to zero uniformly over the junctions, sizes and Hamiltonians admitted by the construction in \stref{exterior}, in either orientation, at fixed microscopic bounds, $\beta$ and fixed geometric and truncation choices. The two centres are separate copies of the system $\Xi$.
+\end{prop}
+We construct the decomposition here. Section~\ref{marginals} constructs the extension on each successful term. This is a statement about the two specified marginals of $W_i$.
+
+\subsection{The two kinds of trial}
+
+Work before the three half exponentials in \eqref{e9}. Both lists forming $F$ have the coordinate count of Section~\ref{cuts}, since their roots are on two square perimeters and four radial segments up to bounded range. One evolution may already be truncated. At a trial radius $r$ take the junction band of Section~\ref{recovery}. In an early trial use the whole band. In a late trial omit its $\varpi<\ell_h$ part \emph{in $A$ only}. Call the resulting parts $Z_A,Z_B$. In each quadrant divide into inner, middle and outer pieces. Where the middle is absent divide directly at $R=r$. Restoring the cuts internal to $A$ and $B$ by \eqref{e5} and taking the adjoint on $A$ gives
+\begin{equation}\label{e23}
+             G_A=F_A^\dagger G_{A0}U^\dagger,\qquad
+             G_B=U_B G_{B0} F_B .
+\end{equation}
+Zero denotes the product of the three isolated halves. These are auxiliary cuts inside a single weight. The coordinates of \eqref{e9} stay fixed. The long cuts are $R-r=\pm w(\varpi)$. The end edges at $\varpi=\ell_h$ and the direct cut have total length $O(\ell_h)$. All these lists have bounded counts per unit of $x+y$ and $x-y$, since in each octant $|\Delta R|\le|\Delta \varpi|/100+O(1)$ on a long edge and the short edges are axis-parallel.
+
+For both trials let $F_r$ retain from $F$ the factors whose assigned balls lie wholly on one side beyond $|R-r|\le6w(\varpi)$. It separates into inner and outer factors. For the late trial also form $F_\circ$ by dropping just the balls meeting
+\begin{equation}\label{e24}
+                   \mathcal E=\{|R-r|\le5w(\varpi),\ \varpi\ge \ell_h/8\}.
+\end{equation}
+All cutoffs have room for bounded rounding. In particular $\varpi\le R$ and the radial distance from either perimeter $40h,80h$ to the trial range exceeds $6(\ell_h+R/100)$ there by a fixed multiple of $h$ for large $h$.
+
+Figure~\ref{figtrials} shows where the middle piece disappears.
+\input{trialfig}
+
+\subsection{Estimates for the relative matrices}
+
+In this subsection, an expansion at radius $j$ is on the union of the four radius $j+O(1)$ balls about the axis points of radius $r$. Its size at rate $q>0$ is the sum of term norms weighted by $e^{qj}$. Products use the maximum radius, so sizes multiply as upper bounds. Say an error has rapid decay if it has expansions of size $O_{b,q}(e^{-b\ell_h})$ for every fixed $b,q>0$. One may group radii, increase them by $O(\ell_h)$, scale them by a constant, or multiply by $e^{C \ell_h}$ in such a bound by choosing larger rates. By \eqref{e7} conjugation by the listed nonunitary evolutions preserves rapid decay. More generally it maps size $e^{C_q \ell_h}$ at every rate to a bound of that form, since the enlargement cost is absorbed by increasing the initial rate. The same holds for conjugation by the listed unitaries by \eqref{e4}, with polynomial initial support size. All estimates on expansions may be read as bounds on explicit sums, with a term and its adjoint averaged when the total is Hermitian.
+
+\begin{lem}[Right factors]\label{righttrial}
+For the cuts of either trial, with the expansions just defined, $F^{-1}F_r$ and its inverse have expansions of size at most $e^{C_q \ell_h}$ at every fixed rate. In the late trial $F^{-1}F_\circ-I$ has rapid decay.
+\end{lem}
+\begin{proof}
+
+For the right factors, a dropped factor of radius $s$ is rooted within $C(\ell_h+s+1)$ of one of the points. On a ray this follows from $\varpi=O(1)$ at its root and the Lipschitz bounds. A perimeter root requires $s\ge c h$, enough to cover the patch after a constant enlargement. There are at most $C(\ell_h+s+1)$ possible roots per radius. In \eqref{e6} conjugate by the full partial inverse using the \emph{single ball about the actual root} in \eqref{e7}. Only after this step re-centre at the axis points. The unweighted rate is at most $\sum_s C_q(\ell_h+s+1)e^{-qs+C(s+1)}=O(\ell_h)$ for $q>C+1$. This avoids paying $e^{C\ell_h}$ in the generator itself. More explicitly the terms of final radius $j>C'\ell_h$ have rate $C_b e^{-bj}$ for every $b$, for a fixed sufficiently large $C'$. Indeed the final radius is at most $C'(\ell_h+s+1)/2+u$ after increasing $C'$, so either $s$ or the extra radius $u$ is a positive fraction of $j$ there. The exponential in $s$ in \eqref{e7} is absorbed by the original arbitrary rates. In the ordered series, terms with maximum radius at most $C'\ell_h$ pay the weight only once, and the rest can mark one occurrence attaining the maximum. For clarity, let $a(t)$ be the unweighted sum of generator norms and $b(t)$ the weighted sum restricted to radii above $C'\ell_h$. At degree $n$ bound the weight of the maximum above threshold by the sum of the weights over eligible positions. Integration of the resulting symmetric sum on the ordered simplex gives at most
+\[
+        \frac{1}{(n-1)!}\left(\int b(t)\,dt\right)
+                   \left(\int a(t)\,dt\right)^{n-1}.
+\]
+Thus the marked occurrence costs at most the weighted outer integral times $e^{O(\ell_h)}$ after summing in $n$. Reverse time and signs for the inverse. For \eqref{e24} even a ray root needs $s\ge \ell_h/8-O(1)$. The entire weighted generator is then rapidly decaying at any fixed rate, proving the deviation claim by the series.
+\end{proof}
+
+\begin{lem}[Left factors]\label{lefttrial}
+For the unitary $U$ of \eqref{e23} in either trial, the following approximation holds. There are unitaries $U_f,U_n$ with $U(U_f U_n)^\dagger-I$ of rapid decay. In the early trial $U_n=I$ and $U_f$ lies in $|R-r|\le 2w(\varpi)$. In the late trial $U_f$ lies in $\mathcal E$, and $U_n$ lies in $\varpi<3\ell_h/4,\ |R-r|\le3\ell_h$.
+\end{lem}
+\begin{proof}
+
+For the unitary statement truncate each generator at radius $w(\varpi_0)/1000$ with fixed range allowance. On long edges the dropped factors have $s\ge c(\ell_h+\varpi_0)-O(1)$ with bounded root count per $\varpi_0$. On short edges there are $O(\ell_h)$ roots within $O(\ell_h)$ of the points and dropped radii are at least $c \ell_h$. Thus their weighted sums have rapid decay. For the relative unitary use \eqref{e6} and \eqref{e4} on the retained partial evolution, then conjugate to the required side by \eqref{e4}. This proves the early trial statement with the truncated unitary as $U_f$.
+
+In the late trial let $U_f$ be the retained evolution at roots $\varpi_0\ge \ell_h/2$. Their balls are in \eqref{e24}. Factor this evolution on the \emph{left}. The generator on the right consists of the other retained factors transported by the inverse partial $U_f$. For example, writing the truncated evolution as $U_f(t)W(t)$ gives $W'=U_f(t)^\dagger H_{\rm near}(t)U_f(t)W$ with $H_{\rm near}$ the sum of the other factors. Their roots lie on the direct cut at $\varpi_0<\ell_h/2,\ |R-r|=O(1)$, with radii at most $\ell_h/100+O(1)$. Average the transported generators to the indicated support of $U_n$, retaining anti-Hermiticity. Reaching outside requires spreading a further $c \ell_h$. By \eqref{e4} the difference has rapid decay, since there are $O(\ell_h)$ initial roots, with at most polynomial initial area and with each radius tail beyond $c \ell_h$ estimated at arbitrary rate. In the relative equation conjugation by the evolution on this short region adds $O(\ell_h)$ to the support radius at no norm cost. Integrate, then conjugate by $U_f$ using \eqref{e4}. This proves the late trial statement, in the order of factors asserted.
+\end{proof}
+
+\subsection{History of a branch}
+
+A current nonterminal positive term is a scalar times
+$F P P^\dagger F^\dagger$, with $P=P_1\cdots P_n$ in order of creation, initially identity. Start at $54h$. On failure of index $j_i\ge \ell_h$ append a factor satisfying
+\begin{equation}\label{e25}
+ \|P_i^{\pm1}\|\le2,\quad
+ \mathrm{supp}\,P_i\subset\{R\le r_i+j_i+C,\ \varpi\le j_i+C\},\quad
+ r_{i+1}=r_i+B_0(\ell_h+j_i+1),
+\end{equation}
+where $B_0$ is a fixed large integer, for example $1000$ with bounded offsets absorbed at large $\ell_h$.
+
+\begin{lem}[History of a branch]\label{history}
+Assume \eqref{e25} for all earlier failures of the trials above, with the factors of Lemmas~\ref{righttrial} and~\ref{lefttrial}. At the next trial radius $r$, every old support lies on the inner side beyond $6w(\varpi)$. For a test on the four balls of radius $s$, conjugation by $P^{-1}$ costs at most $e^{C(s+1)}$ and adds support only in $R\le r+C(s+1),\ \varpi\le C(s+1)$.
+
+We use $F_e=F_r$ on the early trials $r\le60h$ and $F_e=F_\circ$ on the late trials $60h<r\le66h$. Define
+\begin{equation}\label{e26}
+               V=P^{-1}F^{-1}U(U_f U_n)^\dagger F_e P .
+\end{equation}
+The unitary $U_f$ commutes with $F_e$ and $P$. In the early trial both $V,V^{-1}$ have norm at most $e^{C_1 \ell_h}$, and
+\begin{equation}\label{e27}
+             V V^\dagger=\sum_{j\ge \ell_h} E_j,\qquad
+                    \|E_j\|\le e^{C_2 \ell_h-4j}.
+\end{equation}
+In the late trial
+\begin{equation}\label{e28}
+             V V^\dagger-I=\sum_{j\ge \ell_h}E_j,\qquad
+                    \|E_j\|\le C_b e^{-b\ell_h-4j}
+\end{equation}
+for any fixed $b>0$. In both displays the terms are Hermitian on the allowed supports of \eqref{e25}.
+\end{lem}
+\begin{proof}
+At the next radius $r$, every old support is on the inner side beyond $6w(\varpi)$, by substitution in \eqref{e25}. An operator on the four balls of radius $s$ conjugated as $P^{-1}T P$ meets the oldest factor before the others. All factors preceding any possible overlap cancel. Overlap implies $r-r_i\le s+j_i+C$, and $j_i\le(r-r_i)/B_0$. Thus $r-r_i\le C(s+1)$ and at most $C(s+1)$ factors remain. They cost at most $e^{C(s+1)}$ and their added support lies in $R\le r+C(s+1),\,\varpi\le C(s+1)$. They may extend far backwards. This one-sided support bound suffices. The order here follows from $P^{-1}=P_n^{-1}\cdots P_1^{-1}$.
+The support gaps also give the asserted commutation. Before the old conjugations, factor through $F^{-1}U(U_f U_n)^\dagger F$ and $F^{-1}F_e$, and use the two preceding estimates, also for the inverse in the early case. The history bound costs an exponential per original radius, with a fixed linear rescaling of radii. Choose a larger input rate, combine products with their adjoints by maximum radius, group all radii below $\ell_h$ at $\ell_h$, and take Hermitian parts. This gives \eqref{e27}--\eqref{e28} with constants independent of the branch. At each size the sums can be grouped into finitely many supports once a full patch is included.
+\end{proof}
+
+\subsection{Exact subtractions and total failure}
+
+\begin{lem}[Positive subtractions and total failure]\label{failure}
+For the trials of \lref{history}, starting at $54h$ with $P=I$, take $h$ sufficiently large. There is an exact positive decomposition with failures satisfying \eqref{e25}. The total weight first passing $60h$ is at most $e^{-\sqrt h}F F^\dagger$ and the final discarded weight beyond $66h$ is at most $C e^{-c h}F F^\dagger$ in order.
+\end{lem}
+\begin{proof}
+Let $p_j=(1-e^{-2})e^{-2(j-\ell_h)}$ for $j\ge \ell_h$. In the early case take the success $\lambda V V^\dagger$ in relative coordinates, $\lambda=e^{-C_3 \ell_h}$. Choose $C_3>\max(2C_1,C_2)+4$. It is between $\pi I$ and $I/2$, with $\pi=e^{-(C_3+2C_1)\ell_h}$. Decompose the rest exactly as
+\[
+              I-\lambda V V^\dagger
+                  =\sum p_j(I-\lambda E_j/p_j).
+\]
+In the late case take the success $(1-\delta)V V^\dagger$, $\delta=e^{-\ell_h}$. The rest is exactly
+\[
+                \sum \delta p_j
+                         \left(I-\frac{1-\delta}{\delta p_j}E_j\right).
+\]
+By \eqref{e27}--\eqref{e28}, using $b=4$, every parenthesis is between $I/2$ and $3I/2$ for large $h$. Append its positive square root as the next $P_i$ and include the scalar in the branch. Taking a square root preserves localisation because the operator tensors with identity outside the specified support. Congruence by $F P$ decomposes the parent, including for a countable tail of zero $E_j$'s. There are at most $C h$ levels.
+
+We write $s_j=B_0(\ell_h+j+1)$. The early trial failure sum is at most $1-\pi$ times the parent, and each term is at most $2p_j$ times it in order. Weighting each by $e^{t s_j}$ still bounds the sum by the parent for $t=c_0\pi/\ell_h$, since
+$2\sum p_j(e^{t s_j}-1)\le C_{B_0}t \ell_h$
+by summing the geometric series for $tB_0\le1/4,\ t\ell_h\le1/B_0$. Choose $c_0$ accordingly. Induct on the tree, retaining the cumulative exponential weights at stopped nodes. Thus the sum reaching $r>60h$, including any overshoots, is at most
+\begin{equation}\label{e29}
+        e^{-6c_0 h\pi/\ell_h} F F^\dagger\le e^{-\sqrt h} F F^\dagger
+\end{equation}
+for large $h$ by $\ell_h=o(\log h)$. In the late trials
+$2\delta\sum p_j e^{t_0 s_j}\le1$
+for $t_0=1/(8 B_0)$ at large $\ell_h$, again by summing the geometric series. Starting at most at $63h$, failures passing $66h$ therefore cost at most $e^{-3t_0 h}$. If the step crossing $60h$ lands beyond $63h$, some early jump exceeded $3h$. Its weight is at most $C e^{-c h}$ times the parent by the $2p_j$ bound and $\ell_h=o(h)$. The sum of parents at any depth is bounded by the original. Summing over depths and decreasing $c$ shows that the final discarded part is at most $C e^{-c h}F F^\dagger$. These are order inequalities before all common congruences, without any independence assumption.
+\end{proof}

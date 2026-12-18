@@ -1,0 +1,41 @@
+{
+  "site_bits_most_significant_first": [
+    "horizontal_flag",
+    "horizontal_spin",
+    "vertical_flag",
+    "vertical_spin"
+  ],
+  "energy_units": "beta H",
+  "spin_hop_nonzero_row_column_value": [
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ]
+  ],
+  "positive_bonds": [
+    {
+      "step": [
+        1,
+        0
+      ],
+      "spin_mask": 4,
+      "flag_mask": 8,
+      "flag_site": 0
+    },
+    {
+      "step": [
+        0,
+        1
+      ],
+      "spin_mask": 1,
+      "flag_mask": 2,
+      "flag_site": 1
+    }
+  ]
+}

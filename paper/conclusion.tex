@@ -1,0 +1,58 @@
+\section{The commutator bound limits thermal storage time}\label{conclusion}
+
+\subsection{Order of choices in Theorem B}\label{powerB}
+\begin{proof}[Conclusion of the proof of \tref{pair}]
+
+\smallskip\noindent\textit{(1)}~Fix the microscopic bounds, $s_0,\upsilon,\alpha,\theta$ of Section~\ref{sweep} and the numerical geometry, including $m,M_*$ and the island bounds. All real-time constants in \eqref{e4} are bounded by the displayed path sums. For example a site ball of radius $r_{\max}$ bounds $m_0$ by $(2\lceil r_{\max}\rceil+1)^2$ when the term diameter is at most $r_{\max}$. Each fixed rate in \eqref{e5} is obtained by integrating that estimate against a kernel with all exponential moments. The linear exponent for the initial support in \eqref{e7} comes from the unweighted internal rate. Higher extension rates change the prefactor. For \eqref{e8} fix the unweighted perimeter cost, then $H_0$, then its spatial rate and small real-time coefficient.
+
+\smallskip\noindent\textit{(2)}~Fix the spacing $B_0$ and support ratios. In \eqref{e25} the bound two is imposed before evaluating any conjugation cost. The angular and radial root counts and \eqref{e7} give the visible rate in \eqref{e11} independently of the history. Choose the rates for \eqref{e12} before $\delta$ there, and the distant-root threshold, near-root rate and truncation radius in that order in \eqref{e13}. For Section~\ref{correction} fix $\epsilon_0$ from geometry, then $a_0$ from \eqref{e17}, then larger spatial rates. The bound on the generator of the modular action in that section uses just a quadratic log spread and a polynomial local sum. In Section~\ref{trials} take the four-ball rates large enough for \eqref{e25} and final rate 4, then $C_1,C_2,C_3,\pi,c_0,t_0$ as given there. These uses of arbitrary rates are bounds on the same factors.
+
+\smallskip\noindent\textit{(3)}~With $\ell_h=\lceil\sqrt{\log(10+h)}\rceil$ we have $(\log(10+h))^2 e^{-c \ell_h}\to0$ for every fixed $c>0$, $h e^{-C\ell_h}/\ell_h\ge h^{2/3}$ eventually for every fixed $C$, and $e^{C \ell_h-\sqrt h}\to0$. Thus all local smallness thresholds, including positivity for \eqref{e35}, impose only a fixed minimum $h$. The exponents in \eqref{e21} and in the final flag probability $\delta\le C e^{-c h}$ can be replaced by a common $c_*>0$. We write $C_*$ here for the larger of 1 and the coefficient of $h$ in the exponential loss of \eqref{e21}.
+
+\smallskip\noindent\textit{(4)}~Given $p>0$, set $R_0=4(p+10)$. Choose $D$ at least $R_0/c_*$ and large enough for \eqref{e8}. Explicitly the short part there is bounded by $C N e^{-H_0h}\sum_{s\ge0}(N e^{-(H_0-C)h})^s$ and the long part by $C N\exp(CN-c e^{c_{H_0}h})$. It suffices also to require $H_0 D>R_0+3,\ (H_0-C)D>2,\ c_{H_0}D>2$. Ceilings change only prefactors. Substitution of \eqref{e21} and \eqref{e36} into \eqref{e38} gives the theorem, for example with $a_p=4+C_*D$. All additive errors are $O(N^{-p})$. Choose $C_p$ to dominate the fixed prefactors including $e^{C_*}2^{C_*D}$, and $2N_0^p$ for the common starting threshold $N_0$ meeting the stated large-size conditions and lift requirements. Such a threshold depends only on the fixed bounds and $p$. The norm at any remaining size or for $g\ge1$ is at most two. Zero gradient is included by the inequalities, or by commutation with all single-site matrix units.
+
+This proves Theorem~\ref{pair}. For negligible total gradient, the estimate at $p=1$ alone forces the commutator norm to tend to zero.
+\end{proof}
+
+\subsection{A bound without an additive term}
+
+\begin{cor}[Pure power bound]\label{purepower}
+Under the hypotheses of \tref{pair} there are $C,\zeta,\theta'>0$ depending only on the microscopic bounds and $\beta$ such that all Hermitian contractions satisfy $\|[X,Y]G\|_2\le C N^\zeta(g_X+g_Y)^{\theta'}$.
+\end{cor}
+\begin{proof}
+For fixed constants $A_1,A_2,a_2,D_0>0$ and sufficiently small fixed $\rho>0$, the preceding proof gives, for integer $h$,
+\begin{equation}\label{e39}
+ \|[X,Y]G\|_2\le A_1 N^3\left(e^{A_2 h}g^\theta+e^{-a_2 h}\right),
+ \qquad D_0\log(2N)\le h\le\rho L,\quad g=g_X+g_Y .
+\end{equation}
+For instance $\rho=1/(10^8(M_*+1))$ allows all lifts and the enlarged sweep squares of Section~\ref{transport}. Indeed the admissible interval of cell counts now has length $L/(1800h)\ge1/(1800\rho)>200$, which suffices. Once the geometry fits, only the truncation in \eqref{e8}, the flag error $\sqrt{N\delta}$ and the sum over at most $N$ blocks require tracking size against width. The short sum for \eqref{e8} in Section~\ref{conclusion} is at most $C e^{-c h}$ on increasing $D_0$, and $N\le e^{h/D_0}$ gives the same for the long term for $1/D_0<c_{H_0}/2$. Thus the $N^{-R_0/2}$ errors in \eqref{e36}--\eqref{e38} can be replaced by $C e^{-c h}$ with a reduced $c$. The rest of \eqref{e39} follows from \eqref{e21} and $\delta\le C e^{-c h}$. All lower thresholds for $h$ can be enforced by $D_0$.
+
+For $0<g\le1$ take $h=\lceil D_0\log(2N)+\lambda\log(1/g)\rceil$. In range, \eqref{e39} costs a polynomial in $N$ times $g^{\min(\theta-A_2\lambda,a_2\lambda)}$. If $h>\rho L$, sweep the entire torus by \eqref{e3}. The resulting representative is scalar. In the commutator use \eqref{e1} to move the other readout through $G$, giving $C N e^{C_s L}g^\theta$ with fixed $C_s$. The condition on $h$ bounds $L$ by $(D_0\log(2N)+\lambda\log(1/g)+1)/\rho$. Fix $\lambda>0$ so small that \mbox{$2\lambda\max(1,A_2,C_s/\rho)<\theta$}. Both cases give
+\begin{equation}\label{e40}
+                \|[X,Y]G\|_2\le C N^\zeta g^{\theta'},\qquad
+                 \theta'=\min(\theta/2,a_2\lambda)>0.
+\end{equation}
+Zero and large gradients follow as before. This derivation uses the same microscopic bounds at every scale.
+\end{proof}
+
+\subsection{The lifetime exponent}\label{powerA}
+\begin{proof}[Proof of \tref{storage}]
+Use $p=1$ in \tref{pair}, with the choice $a_1=4+C_*D$ above, and take for instance
+\[
+ K=1+\max\left\{\frac{2}{\alpha},\,
+       \frac{1+\theta}{\xi\theta},\,
+       \frac{a_1+\theta}{\xi\theta}\right\},
+ \qquad \xi=\alpha\frac{4s_0}{1+4s_0}.
+\]
+The middle entry is redundant since $a_1\ge1$. Given the local bounds, $s_0,\alpha,\theta=s_0/(1+2s_0)$ and $\xi$ have numerical formulas in \stref{contact}. None of these exponents, nor $a_1$, involves the bath. The parameters of \eqref{floor} enter only the prefactors and hence $N_0(\delta)$. The perimeter and recovery constants in $a_1$ have not been evaluated numerically.
+
+Suppose some fixed $\delta>0$ admits successful decodings with $F(T)\ge1/2+\delta$ at unbounded sizes and $T\ge N^K$. Apply \pref{rate} at each size, allowing a different interaction and bath each time. For the resulting initial test and all pairs of its Pauli coefficients,
+\[
+\begin{aligned}
+ F_{\rm init}&\ge\tfrac12+\delta-CN^{1-K\alpha/2},\\
+ d(A_i)&\le C N^{1+\theta-K\xi\theta},\\
+ \|[A_i,A_j]G\|_2&\le C N^{a_1+\theta-K\xi\theta}+C/N .
+\end{aligned}
+\]
+The second line uses \eqref{e1} and the third uses \tref{pair}. All three errors vanish. This contradicts \lref{abel}. The choice of $K$ is uniform in $\delta$, while the compactness proof leaves $N_0(\delta)$ implicit.
+\end{proof}

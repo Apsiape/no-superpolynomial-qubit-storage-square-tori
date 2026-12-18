@@ -1,0 +1,13 @@
+Consider $m$ arrivals (fresh copies or oracle uses), separated by $g=m-1$ gaps. At arrivals a learner may act arbitrarily and adaptively. During each gap its only quantum carrier is the system of \stref{class} with fixed $H$ under \eqref{averaged}. Classical records may persist. The gap evolutions are part of the learner, independent of the unknown instance given the record.
+
+If each gap lasts at least $N^{b+2}$, \tref{breaking}(D) gives measure-and-prepare channels $B_j$ with $\|T_j-B_j\|_\diamond\le\epsilon_j=O(N^{-7/2})$ for the gap channels $T_j$. Take bounds uniform in the history. Replace the gaps one at a time. Two consecutive simulations agree up to the gap being replaced. Conditional on the record, even with any external reference, the output trace norm changes by at most $\epsilon_j$ by the diamond bound. Averaging over records preserves the bound, and all subsequent operations, including adaptive choices with their records, contract trace distance. The triangle inequality therefore gives final trace distance at most
+\[
+                      \min\{1,\tfrac12\textstyle\sum_{j=1}^g\epsilon_j\}.
+\]
+Measure after one arrival, keep the outcome and prepare the selected state at the next. This implements $B_j$ with only classical memory between the same $m$ arrivals.
+
+Suppose classical-memory learners need $L(n)$ arrivals for success at least $2/3$ in the same model. See Chen, Cotler, Huang and Li \cite[Theorems 5.11 and 7.9]{cchl} and Huang et al.\ \cite[Theorem 1 and Appendix D, Theorem 7]{huang} for examples. Success probabilities change by at most trace distance. If $2\le m<L(n)$ and success is at least $2/3+\delta$, then
+\[
+                      (m-1)\max_j\epsilon_j>2\delta,
+\]
+since otherwise the simulation attains $2/3$. One arrival needs no gap. For any fixed $a_*>0$ a larger polynomial wait gives $\epsilon_j\le e^{-N^{a_*}}$ by \tref{breaking}(D). The unperturbed generators in \tref{breaking}(X) give $\epsilon_j=0$ after a polynomial wait. The power $b$ is implicit and this reduction says nothing about waits shorter than $N^{b+2}$. M.~Chen et al.\ \cite[Methods, Entanglement-breaking memories]{mc} use the same simulation for a memory acting during a single use. Here the cut is between uses.

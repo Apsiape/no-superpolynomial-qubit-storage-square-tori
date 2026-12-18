@@ -1,0 +1,108 @@
+\section{Small entropy production controls single-site tests}\label{entropy}
+
+For \tref{arbitrary} the obstacle to using \pref{rate} is the size of the density ratio. Even its initial norm may grow exponentially in $N$. Relative entropy costs only order $N$. We use its derivative to test a vertical line of fractional powers of the state. This will allow us to choose the real part of the power to suit the local conjugation bound.
+
+Lemma~\ref{lowD} selects a time and \lref{kmsD} selects one rotation for all tests. Both choices may depend on the input. Lemmas~\ref{shortD} and~\ref{removeD} then give the single-site bound \eqref{bareD} used for patches. The argument works in any fixed spatial dimension.
+
+\subsection{One time in a storage interval}
+\begin{lem}[A time of small entropy production]\label{lowD}
+For a system of $N$ sites of dimension at most $d_0$, suppose the evolution satisfies Assumption~2 with either reference generator. Take any joint state at the start of an interval of length $\ell$, with an inert ancilla of dimension $d$ and $\log d\le N$. Set $\tau=\sigma\otimes I/d$. Mix in $\tau$ with weight $e^{-N}$. The regularised state $\rho$ stays above $e^{-N}\tau$ and differs from the unregularised state by at most $2e^{-N}$ in trace norm throughout. Its relative entropy satisfies
+\[
+ 0\le D(\rho\Vert\tau)=\tr\rho(\log\rho-\log\tau)
+ \le 2\|\Kth\|+N\log d_0+\log d=:B_d .
+\]
+Here $\Kth=\beta H$ acts trivially on the ancilla. At some regular time with \eqref{averaged} in force and $\LL$ extended by identity,
+\begin{equation}\label{budgetD}
+ \mathcal I=-\partial_t D(\rho\Vert\tau)
+ =-\tr\rho\,\LL(\log\rho-\log\tau)\le 2B_d/\ell .
+\end{equation}
+\end{lem}
+\begin{proof}
+The trace norm cost is at most $2e^{-N}$ throughout the interval by contraction. The regularised state $\rho$ stays above $e^{-N}\tau$ by stationarity. In particular it is faithful. The upper bound follows from $\|-\log\tau\|$. Relative entropy is absolutely continuous by faithfulness at fixed size. Its total decrease is at most $B_d$ and its instantaneous decrease is nonnegative by data processing (also by \eqref{harnack} below). Thus the stated regular time exists. The derivative follows by differentiating under the trace and using trace preservation.
+\end{proof}
+
+Fix this time and suppress the index on $\mu_v$, writing its law as $\mu_*$.
+
+\subsection{A line of KMS tests from one derivative}
+For the frozen unital completely positive map $P=\exp(u\LL)$, $u>0$, consider
+\[
+ X_z=\tau^{-z/2}\rho^z\tau^{-z/2},\qquad
+ f(z)=\tr\big[\tau^{z/2}\rho^{1-z}\tau^{z/2}P(X_z)\big].
+\]
+
+\begin{lem}[A line of KMS tests from one derivative]\label{kmsD}
+At the time of \lref{lowD}, with $X_z$ as above and $\lambda_{\rm im,0}=\pi+1$, there is one rotation in $\mathcal G$ such that, writing $\rho$ for the rotated state and retaining the original $\mathcal I$,
+\begin{equation}\label{lineform}
+ \int_{\mathbb R}e^{-\lambda_{\rm im,0}|y|}\Db_0(X_{1/2+iy})\,dy\le C\mathcal I .
+\end{equation}
+\end{lem}
+\begin{proof}
+At fixed size $f$ is analytic and bounded on $0\le\Re z\le1$. On the left edge the factor before $P(X_z)$ has trace norm one and $X_z$ is unitary. On the right edge move $P$ across the trace to get
+\[
+ f(1+iy)=\tr\big[P^\sharp(\tau^{iy/2}\rho^{-iy}\tau^{iy/2})
+                  \,\tau^{-iy/2}\rho^{1+iy}\tau^{-iy/2}\big],
+ \qquad
+ P^\sharp(B)=\tau^{-1/2}P_*(\tau^{1/2}B\tau^{1/2})\tau^{-1/2}.
+\]
+Since $P_*\tau=\tau$, the map $P^\sharp$ is unital completely positive. Hence $|f|\le1$ throughout by the strip rule. At zero,
+\[
+ f(0)=1,\qquad f'(0)=\tr\rho(P-I)(\log\rho-\log\tau).
+\]
+
+For $h_f=1-\Re f$ the precise harmonic estimate we need is
+\begin{equation}\label{harnack}
+ h_f(1/2+iy)\le\frac{2\cosh(\pi y)}{\pi}\,(-\Re f'(0)).
+\end{equation}
+Map the strip to the upper half-plane by $\zeta=e^{i\pi z}$. At $\zeta$ a nonnegative harmonic function is bounded by its value at $\zeta_0$ times $(1+r)/(1-r)$, where $r=|(\zeta-\zeta_0)/(\zeta-\overline{\zeta_0})|$. Indeed map $\zeta_0$ to zero in the disk and bound the Poisson kernel on circles of radius tending to one. The factor is at most $|\zeta-\overline{\zeta_0}|^2/(\Im\zeta\,\Im\zeta_0)$. Use $\zeta=i e^{-\pi y}$ and $\zeta_0=e^{i\pi x}$. Let $x\downarrow0$ and use $h_f(x)/x\to-\Re f'(0)$ to obtain \eqref{harnack}.
+
+At $z=1/2+iy$ we have $f(z)=\langle X_z,P X_z\rangle_{\rm KMS}$ and $\sK{X_z}=1$ by cancellation of the powers of $\tau$. Divide \eqref{harnack} by $u$ and let $u\downarrow0$. By \eqref{budgetD} and the ancilla extension of \eqref{averaged},
+\[
+ c\int_{\mathcal G}\Db_0(\mathcal U X_{1/2+iy})\,d\mu_*(\mathcal U)
+ \le -\Re\langle X_{1/2+iy},\LL X_{1/2+iy}\rangle_{\rm KMS}
+ \le \frac{2\cosh(\pi y)}{\pi}\mathcal I .
+\]
+Integrate against $e^{-\lambda_{\rm im,0}|y|}$, $\lambda_{\rm im,0}=\pi+1$. By positivity there is one rotation $\mathcal U$ for the entire integral with value at most twice the mean. The integrands are continuous in the rotation. Each rotation is unitary conjugation commuting with $\tau$ and acts trivially on the ancilla. Hence $X_z(\mathcal U\rho)=\mathcal U X_z(\rho)$. Use $\rho$ henceforth for the rotated state, leaving $\mathcal I$ at its original value. This gives \eqref{lineform}.
+\end{proof}
+We use these coordinates for all patches and undo the rotation on each output.
+
+\subsection{Short imaginary time}
+We set $\mathcal T_z(A)=e^{z\Kth}A e^{-z\Kth}$, $\alpha_t=\mathcal T_{it}$, and define the error
+\[
+ E_z(A)=A\rho^z-\rho^z\mathcal T_z(A),\qquad
+ E_z(AB)=A E_z(B)+E_z(A)\mathcal T_z(B).
+\]
+For $x=\Re z$ in $[0,1]$ use Schatten norm $1/x$, with infinity at zero. Then $\|\rho^z\|_{1/x}=1$. In a product the factor $\mathcal T_z(B)$ is why we will need $x$ small.
+
+With $m_0,I_0,J_0$ as in \stref{exponents}, set
+\[
+ m_1=2m_0+2,\qquad u_0=(8m_1 I_0 J_0)^{-1},\qquad s=u_0/2 .
+\]
+
+\begin{lem}[Short imaginary time]\label{shortD}
+Use the rotated state of \lref{kmsD} and assume the local bounds $m_0,J_0,I_0$ of \stref{exponents} on the terms of $\Kth$ in any fixed dimension. For one orthonormal site basis operator let $J_l$ be its reference jump from \stref{generators}, for either convention. Set $\mathcal A=[-1,1]^2$ and $\lambda_{\rm im,1}=\lambda_{\rm im,0}+\pi$. Then
+\begin{equation}\label{rectangle}
+ \int_{\mathcal A} \mathcal B(t,l)^2\,dt\,dl\le C\mathcal I,\qquad
+ \mathcal B(t,l)^2=\int_{\mathbb R}e^{-\lambda_{\rm im,1}|y|}\|E_{1/2+iy}(\alpha_t J_l)\|_2^2\,dy .
+\end{equation}
+For $(t,l)\in\mathcal A$ and every real $v$,
+\begin{equation}\label{shortinter}
+ \|E_{s+iv}(\alpha_t J_l)\|_{1/s}
+        \le C e^{s \lambda_{\rm im,1}|v|} \mathcal B(t,l)^{2s}.
+\end{equation}
+In particular,
+\begin{equation}\label{shortobs}
+ \left(\int_{\mathcal A}\|E_{s+iv}(\alpha_t J_l)\|_{1/s}^2\,dt\,dl\right)^{1/2}
+ \le C e^{C|v|}\mathcal I^s .
+\end{equation}
+\end{lem}
+The proof in Appendix~\ref{testproofs} first converts the line integral to a weighted square integral on a rectangle. It then interpolates in the Schatten norm.
+
+\subsection{Removing the filter}\label{unfilter}
+\begin{lem}[Removing the filter]\label{removeD}
+Under the hypotheses of \lref{shortD}, for all real $t,v$ and with the maximum over all unfiltered orthonormal site basis operators,
+\begin{equation}\label{bareD}
+ \max_A\|E_{s+iv}(\alpha_t A)\|_{1/s}
+        \le C e^{C(|v|+|t|)}\mathcal I^s .
+\end{equation}
+\end{lem}
+The proof in Appendix~\ref{testproofs} applies the observation argument to the error itself. This argument works in every fixed spatial dimension. It requires neither separation of frequencies nor an estimate of the error at each exact gap.

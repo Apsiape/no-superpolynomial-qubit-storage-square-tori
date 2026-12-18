@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,
+ box/.style={draw=sea,fill=sea!6,minimum height=1.12cm,align=center,inner sep=4pt}]
+\node[box,minimum width=4.15cm] (a) at (2.1,4.26) {Records $0,\ldots,m$\\on each side};
+\node[box,minimum width=5.25cm] (b) at (7.6,4.26) {Use $c_j$ or $c'_j$, then average\\over orientations and records};
+\node[box,minimum width=3.86cm] (c) at (13,4.26) {Joint weight $S$\\error $z=C_m\epsilon$};
+\draw[->,thick] (a)--(b);
+\draw[->,thick] (b)--(c);
+\node[anchor=west] at (.05,2.92) {\bfseries Block flags};
+\node at (6.6,2.92) {$y$ survives};
+\node at (12.04,2.92) {$y$ erased};
+\fill[sea!14] (3.9,1.32) rectangle (9.30,2.49);
+\fill[black!6] (9.38,1.32) rectangle (14.7,2.49) (3.90,.07) rectangle (9.30,1.24);
+\fill[rust!10] (9.38,.07) rectangle (14.7,1.24);
+\node[anchor=west] at (.05,1.905) {$x$ survives};
+\node[anchor=west] at (.05,.655) {$x$ erased};
+\node at (6.6,1.905) {$qS$};
+\node at (12.04,1.905) {$(1-\delta)T_x-qS_x$};
+\node at (6.6,.655) {$(1-\delta)T_y-qS_y$};
+\node at (12.04,.655) {exterior remainder};
+\end{tikzpicture}
+\caption{Cancellation in one block (Lemmas~\ref{telescoping} and~\ref{flags}). At fixed record the prefix in \eqref{e35} makes the larger errors telescope. The two flags absorb the residual error. The last sector restores the exterior $T_J$ exactly, leaving marginal $(1-\delta)T_s$ on survival and $\delta T_J$ on erasure for each side $s$.}\label{figrecords}
+\end{figure}

@@ -1,0 +1,156 @@
+\section{Thermal storage implies small local commutators}\label{contact}
+
+The analytic estimates of this section work in any fixed spatial dimension. The local estimates require bounds on the number of sites per term, term norm and incidence. Proposition~\ref{rate} works on any nonempty finite site set with these bounds. We use the conventions of \stref{setting}, including the inert qubit when present. Lemmas~\ref{form} and~\ref{obs} convert filtered dissipation into tests on individual sites. Lemma~\ref{abel} supplies the Bell threshold for \pref{rate}.
+Lemmas~\ref{localfilter} and~\ref{daviescompare} give examples of the bath conditions.
+
+A faithful invariant state allows a commutant description of the fixed algebra \cite[Proposition 8]{fixed}. At finite times Chesi et al.\ \cite[Theorem 1 and Eqs.~(26)--(29)]{chesi} give a sufficient test using the Gibbs weight of bad syndromes. Ma, Khemani and Sang \cite[Theorems 2--3]{mks} use a locally reversible circuit from a code and stable clustering for quasi-local dynamics with a frustration-free steady state. In the converse direction \pref{rate} turns an arbitrary successful thermal encoding into tests against the Gibbs state and the site algebras.
+
+\subsection{The reference form and spatial decay}\label{refform}
+\begin{lem}[The symmetric form]\label{form}
+The reference generator is unital in the generator sense $\LL_{\rm ref}(I)=0$, KMS symmetric and Gibbs preserving. For $\widehat J_l=\tau^{-1/4}J_l\tau^{1/4}$,
+\begin{equation}\label{integral}
+ \Db(X)=\sum_l\int_{\mathbb R}
+       \sK{[\widehat J_l(t),X]}^2\,\frac{dt}{\beta\cosh(2\pi t/\beta)} .
+\end{equation}
+The form dominates $f_0$ times the same form for the orthonormal site lists.
+\end{lem}
+\begin{proof}
+The $\widehat J_l$ are adjoint invariant in integrated covariance, meaning the sums of all products of an entry and a conjugate entry are unchanged by replacing the list by its adjoints. For linewidth the tilt cancels and each is Hermitian. For the frequency filter complete the square in $-a(w-\nu)^2+\beta w/4$. The centre becomes $\nu+\beta/(8a)$ and the squared scalar weight is proportional to $\gamma(\nu)e^{\beta\nu/2}$. Both choices are even in that centre, which changes sign under adjoint. A common phase has no effect.
+
+Cycling the trace thus makes the gain KMS symmetric. With $p_i$ the eigenvalues of $\tau$, the left coefficient $-M_J/2+iB$ has entries
+$-\sqrt{p_j}(M_J)_{ij}/(\sqrt{p_i}+\sqrt{p_j})$.
+It is self-adjoint for left multiplication in the symmetric metric, as follows by multiplying by $\sqrt{p_i}$, and the right coefficient is its adjoint. This proves symmetry, hence stationarity by unitality.
+
+We derive the commutator formula for both lists, following Chen and Rouz\'e \cite[Lemmas X.2--X.3, pp.~21--22]{cr}. The time kernel has Fourier transform $1/(2\cosh(\beta w/4))$. Indeed shifting the integral of $e^{iux}/\cosh x$ up by $i\pi$ gives a factor $-e^{-\pi u}$ and crosses the single pole $i\pi/2$ with residue $e^{-\pi u/2}/i$, the vertical edges tending to zero. Expand the polarized right side of \eqref{integral} with $S=\sqrt\tau$. The mixed terms act on $Y$ as $-S^{-1}\widehat J_l^\dagger S Y \widehat J_l$ and $-\widehat J_l Y S \widehat J_l^\dagger S^{-1}$, with the time argument understood. Replace the list in the latter by adjoints. For entries $(\widehat J_l^\dagger)_{ij}(\widehat J_l)_{km}$ the combined multiplier in magnitude is
+\[
+ \frac{\sqrt{p_j/p_i}+\sqrt{p_k/p_m}}
+ {2\cosh((\log(p_i/p_j)+\log(p_k/p_m))/4)}
+       =(p_jp_k/(p_ip_m))^{1/4}.
+\]
+This gives exactly the negative gain. The difference from $-\LL_{\rm ref}$ consists of left and right multiplications, kills identity and preserves adjoints (for the integral use covariance and $\|Z^\dagger\|_{\rm KMS}=\|Z\|_{\rm KMS}$). It is therefore a commutator with an anti-Hermitian matrix modulo a scalar. Such a derivation has imaginary spectrum and is also self-adjoint in the symmetric metric, so vanishes. Finally the tested commutator is a real-linear map of a traceless site operator, killing scalars. Compose its real adjoint times itself with the frame inequality and take the trace, then integrate.
+\end{proof}
+
+\begin{lem}[Locality of the linewidth generator]\label{localfilter}
+For the bounded local interactions of this section in any fixed spatial dimension the linewidth reference generator with orthonormal site lists satisfies \eqref{local} and \eqref{floor}, even for noncommuting terms.
+\end{lem}
+\begin{proof}
+Indeed each jump multiplier is a translated Gaussian times a constant and the phase $e^{izw}$. Fourier inversion and \eqref{e4} below expand each jump in balls with every fixed exponential rate, uniformly for $|z|\le1$. The same holds for $M=J_z^\dagger J_z$ by products, for $[H,M]$ by the polynomial ball volume, and for the dissipator in completely bounded norm since $X\mapsto P X Q$ costs at most $\|P\|\|Q\|$.
+
+For the correction use
+\[
+ \tanh(\beta w/4)=\frac4\beta\int_0^\infty
+                \frac{\sin(tw)}{\sinh(2\pi t/\beta)}\,dt .
+\]
+Indeed shift the principal value integral with numerator $e^{itw}$ on the line up by $i\beta/4$. The pole contributes $i\beta/2$ and the shifted line gives $-i\beta e^{-\beta w/4}/(2\cosh(\beta w/4))$ by the transform above. Taking the imaginary part gives the identity. For radius $j\ge1$ and $0\le t\le\lambda j$ write the sine action on $M$ as half the integral of the two opposite real evolutions of $[H,M]$ from zero to $t$. Its truncation error is at most $C t e^{v t-c j}$ by \eqref{e4}, splitting the initial balls at $j/2$. Choose $\lambda>0$ small. For the tail at large $j$ use $\|M\|$ and the exponential kernel tail. This gives exponential decay in $j$ for the correction. Differences of successive truncations and the polynomial number of possible centres give \eqref{local}. Lemma~\ref{form} gives \eqref{floor} with $s=0,r_0=1$.
+\end{proof}
+
+\begin{lem}[Comparison for commuting interactions]\label{daviescompare}
+On a commuting square lattice with the stated local bounds, the complete exact Davies component is local and by itself satisfies \eqref{floor} for either filtered convention with orthonormal site tests.
+\end{lem}
+\begin{proof}
+Consider the component of \stref{exact} on a commuting square lattice as in \cite[Eq.~(2) and Theorem A]{sheet}. For commuting terms the evolution of a site basis operator $A$ uses only the incident sum $H_x$, supported on boundedly many sites with $\|H_x\|\le zJ$. Thus $A=\sum_w A_w$ with $[H,A_w]=wA_w$, $A_w^\dagger=A_{-w}$, $|w|\le 2zJ$ and at most a fixed number of distinct gaps, even when gaps coalesce.
+
+For the jumps $J_{A,w}$ the tilted coefficients have squared moduli $\kappa r(w)e^{\beta w/2}=\kappa e^{-\beta|w|/2}$. This gives the adjoint covariance in \lref{form}. Each $A_w^\dagger A_w$ commutes with $H$, so $B=0$. Real evolution of a frequency piece supplies only a phase. Since the time kernel integrates to $1/2$, the contribution of $A$ to the Davies form is
+\[
+ \frac{\kappa}{2}\sum_w e^{-\beta|w|/2}\sK{[A_w,X]}^2
+ \ \ge\ \frac{\kappa e^{-\beta zJ}}{2}\sum_w\sK{[A_w,X]}^2 .
+\]
+For either filtered convention write the tilted jump at time $t$ as $\sum_w e^{itw}c_l(w)A_w$. The coefficients are
+\[
+ c_z(w)=e^{-aw^2+izw},\qquad
+ c_\nu(w)=c_0\sqrt{\gamma(\nu)}\,e^{-a(w-\nu)^2+\beta w/4}.
+\]
+In both cases $\int\sum_w|c_l(w)|^2\,dl\le C$ with the respective measures. For the second use bounded $\gamma$, bounded $w$ and the translated Gaussian integral. Cauchy--Schwarz bounds the squared commutator norm by
+$\big(\sum_w|c_l(w)|^2\big)\sum_w\sK{[A_w,X]}^2$.
+Integrating and summing over the orthonormal site operators proves domination up to a fixed factor, including $w=0$. The complete Davies component is local and by itself satisfies the dissipation bound for the same orthonormal site tests. The stationary remainder allowed there need satisfy neither \eqref{local} nor the symmetry in \eqref{floor}. For noncommuting interactions exact resolution can be nonlocal and the bounded count is unavailable. For that case we use the average of rotated forms in \lref{davies}.
+\end{proof}
+
+\subsection{From filtered jumps to single-site operators}\label{exponents}
+
+We need a power estimate even for commutators with products of site tests. The exponents can be chosen consistently with the static proof. Round bounds upwards to at least one and let $m_0,J_0,I_0$ bound the sites per term, norm per term of $\Kth$ and incidence. Throughout the two arguments take
+\[
+     s_0=(4m_0 I_0 J_0)^{-1},\quad
+     \alpha=\frac{2s_0}{1+2s_0},\quad \theta=\frac{\alpha}{2}.
+\]
+For the spatial dimension $d_{\rm sp}$ one may use $m_0=(2\lceil r\rceil+1)^{d_{\rm sp}}$, $J_0=\max(1,\beta J)$ and $I_0=\max(1,z)$.
+
+\begin{lem}[Filtered observation]\label{obs}
+For this $\alpha$ there are fixed $q,C>1$ such that for $\|X\|\le4$,
+\[
+ \sup_{x,a,U,V} q^{-m-n}\sK{U[F_{xa}(t),X]V}
+                 \le C e^{C|t|} \Db(X)^{\alpha/2}.
+\]
+Here $U,V$ are words of lengths $m,n$ in orthonormal site basis operators at arbitrary real times, including empty words. In particular $\sK{[H,X]}\le CN \Db(X)^{\alpha/2}$.
+\end{lem}
+\begin{proof}
+For a matrix on a bounded set, the $j$th nested commutator with $H$ has norm at most $C^j j!$ times the original norm. At step $i$ only terms meeting at most $C(i+1)$ sites can contribute on a given branch, each commutator costing at most $2J$. Thus conjugation by $e^{vH}$ is bounded on these operators for $|v|\le v_0$ with fixed $v_0>0$. Real-time evolution commutes with this operation and preserves norm. A word therefore costs at most $C^{m+n}$ for both factors. In fact the bound for a site basis operator is $2$ for $v_0=\beta s_0$, by summing the series with $j$th coefficient bounded by $(2m_0 I_0 J_0/\beta)^j$. Thus $\beta\alpha/(2(1-\alpha))=v_0$. For bounded $Y$,
+\begin{equation}\label{word}
+ \sK{UYV}\le C^{m+n}\|Y\|^{1-\alpha}\sK Y^\alpha .
+\end{equation}
+Indeed put $b=1/(4(1-\alpha))$ and interpolate
+$\tau^{b(1-z)} U\tau^{b(z-\alpha)}Y\tau^{b(z-\alpha)}V\tau^{b(1-z)}$.
+At $\Re z=1$ unitary powers and contraction of the words give $\sK Y$. At $\Re z=0$ move the negative real powers through the words using the short-time estimate. The remaining outside powers have real part $1/4$ each, so H\"older's inequality for Schatten norms gives $C^{m+n}\|Y\|$. Evaluate at $\alpha$.
+
+Take $q>C$ and denote the supremum on the left of the lemma by $b(t)$. It is finite and measurable by continuity of each test. Expand $i[H,F_{xa}]$ in products of site basis operators, of bounded length and bounded total absolute coefficient by fixed local dimension and incidence. At time $t$ the products evolve factor by factor. The product rule inserts only a bounded number of extra factors at cost at most a fixed power of $q$. Every weighted entry has derivative norm at most $C b(t)$. Integration and taking suprema give $b(t)\le e^{C|t|}b(0)$ by iteration. The same expansion at zero yields the assertion for $H$.
+
+If $b(0)>0$, choose a weighted entry within a factor two of it and take a scalar component of that function along the unit vector at zero in the KMS space. Divide by $b(0)$. The resulting $g$ has $g(0)\ge1/2$ and $|g(t)|+|g'(t)|\le C e^{C|t|}$. Observe it through the kernels of \eqref{integral}, restricting its time to $[-1,1]$ and the jump variable to $[-1,1]$. With the common Gaussian normalisation suppressed, the two observations are
+\begin{align*}
+ &\int_{\mathbb R} e^{-v^2/(4a)}g(t+z+v)\,dv ,\\
+ &c_0\sqrt{\gamma(\nu)}\,e^{\beta\nu/4+\beta^2/(64a)}
+   \int_{\mathbb R} e^{-v^2/(4a)} e^{-i(\nu+\beta/(8a))v}g(t+v)\,dv .
+\end{align*}
+Indeed completing the square in the tilted multiplier gives the second centre and prefactor, whose modulus is bounded above and away from zero on this interval. Fourier inversion gives the two Gaussian averages.
+
+Their squared integrals have a uniform positive lower bound. Otherwise the growth and derivative bounds allow a diagonal limit locally uniform on the real line (extract at rational points and use equicontinuity). Gaussian domination passes to the limit, so all observations on the rectangle vanish by continuity. For the frequency case fix $t=0$ and continue the entire Fourier transform in frequency. For linewidth, changing variables and dividing out the shift Gaussian gives the entire bilateral Laplace transform of a Gaussian times $g$, vanishing on an interval. Either conclusion forces that Gaussian times $g$ to vanish. Indeed a zero Fourier transform gives zero convolutions with all Gaussians by integration, and narrow normalised Gaussians recover the continuous function. This contradicts its value at zero.
+
+Before division, \eqref{word} bounds the observed squared integral by $C \Db(X)^\alpha$ using H\"older on the compact rectangle, \lref{form} and the uniform operator bounds on the observed operators from their Gaussian integrals. The word factor is absorbed by $q$. This bounds $b(0)^2$ and proves the estimate, including the zero case by the growth inequality.
+\end{proof}
+
+\subsection{The rate and the Bell test}
+
+Let $P_1,P_2,P_3$ be the Pauli matrices. For a joint state $\rho$ with the thermal and maximally mixed marginals define $X=\tau^{-1/2}\rho\tau^{-1/2}$. Then
+\begin{equation}\label{pauli}
+ 0\le X=I+\sum_{i=1}^3 A_i\otimes P_i^{\mathsf T}\le4I,\qquad
+                \|v\cdot A\|\le1\quad(|v|=1,\ v\in\mathbb R^3).
+\end{equation}
+Indeed averaging $\rho$ with its conjugate by the reference Pauli $Z$ eliminates off-diagonal blocks, so $\rho$ is at most twice that block diagonal matrix, whose blocks are bounded by $\sigma$. The scalar coefficient follows by partial trace and the vector bound by testing reference pure states. Conversely any joint state with these marginals is a thermal encoding. Factoring its positive matrix into rank-one terms and reshaping the vectors multiplied by $\sqrt2$ into two-column matrices gives Kraus operators. The reference marginal says their adjoint squares sum to identity. For any decoder we set $O_i=R^*P_i$. Unital positivity gives the same vector bound on $O$. Expanding $\Phi$ yields
+\begin{equation}\label{score}
+         F=\tfrac14\left(1+\sum_i\tr G A_i G O_i\right).
+\end{equation}
+
+Call times $T=T_N$ superpolynomial along a size sequence if $T_N/N^j\to\infty$ for every fixed $j>0$ as $N\to\infty$.
+For a system coefficient put $d(A)=\|[A,G]\|_2$. We need only a qualitative separation from the following classical limit.
+
+\begin{lem}[Classical limit of the Bell test]\label{abel}
+Along any sequence satisfying \eqref{pauli}, if $d(A_i)\to0$ and $\sG{[A_i,A_j]}\to0$ for all $i,j$, then $\limsup F\le1/2$ for arbitrary decoders.
+\end{lem}
+\begin{proof}
+In \eqref{score} replace the three terms by $\tr\sigma A_i O_i$. By Hilbert--Schmidt Cauchy--Schwarz the total cost is $o(1)$ along the sequence, uniformly in the decoder. Take a subsequence realizing the upper limit and on it extract limits $\phi$ of all word expectations in the six contractions, by diagonal extraction. An $A$ factor can be cycled past any bounded word at vanishing cost since $\|[A_i,\sigma]\|_1\le2d(A_i)$. Consequently $\phi$ is tracial on polynomials in $A$. Two adjacent $A$ factors in a block of $A$'s can be interchanged even when the block is followed by $O_i$. Cycle the prefix through the state to put the commutator next to the weight, then use Cauchy--Schwarz. More explicitly $\phi(U[A_i,A_j]V O_k)=\phi([A_i,A_j]V O_k U)=0$ for $A$-words $U,V$, since $[A_i,A_j]^\dagger=-[A_i,A_j]$.
+
+Here is a direct finite partition argument in this limit. Continuous functions of each single $A_i$ can be used by uniform polynomial approximation on $[-1,1]$ (the Bernstein averages converge by uniform continuity and the binomial variance bound). Take nonnegative piecewise linear hats $h_j$ summing to one on a mesh of size $b$, supported within $b$ of mesh points $x_j$. For a triple of points $x$ put $p_x=\prod_i h_{j_i}(A_i)$ in the limit. This product has the same pairings with $1,O_i$ as $W_x^\dagger W_x$ for $W_x$ the product of their square roots, by interchange. Thus $\lambda_x=\phi(p_x)\ge0$, $\sum\lambda_x=1$ and $|\phi(p_x O)|\le\lambda_x$ in Euclidean norm by cycling and the decoder vector bound. Similarly $|\phi(p_x A)|\le\lambda_x$, and each component differs from $x_i\lambda_x$ by at most $b\lambda_x$, using $-b h_j(t)\le(t-x_j)h_j(t)\le b h_j(t)$ and the same square-root argument. Hence $|x|\le1+\sqrt3 b$ where $\lambda_x>0$. Since the hats interpolate the coordinate functions exactly,
+$\sum_i\phi(A_i O_i)=\sum_x x\cdot\phi(p_x O)\le1+\sqrt3 b$.
+Let $b\downarrow0$.
+\end{proof}
+
+\begin{samepage}
+\begin{prop}[Storage implies a pair, with rates]\label{rate}
+In every fixed dimension a thermal encoding decoded at $T\ge1$ with excess $\delta>0$ under \eqref{floor} gives a thermal encoding \eqref{pauli} and a decoder with initial score at least $1/2+\delta-CNT^{-\alpha/2}$ and
+\[
+       \cg(X)+\sum_i\cg(A_i)\le CN T^{-\xi},
+       \qquad \xi=\alpha\,\frac{4s_0}{1+4s_0}>0
+\]
+with $s_0$ as above. On any sequence with fixed excess and superpolynomial $T$, $\max_{i,j}\|[A_i,A_j]G\|_2$ has positive lower limit. Thus along a subsequence two coefficients have this gradient rate and a commutator bounded below.
+\end{prop}
+\end{samepage}
+\begin{proof}
+By \lref{form} we may use the reference generator with orthonormal site lists throughout, replacing $r_0$ by $r_0 f_0$. At time $v$ the two marginals persist. The density ratio $X_v$ evolves by the KMS adjoint, by pairing with any observable. Its squared symmetric norm is at most $16$ by \eqref{pauli} and H\"older. Thus
+\[
+  -\partial_v\sK{X_v}^2=-2\Re\langle X_v,\LL X_v\rangle_{\rm KMS}
+                \ge 2 r_0 \Db(X_v),\qquad
+  \int_0^T \Db(X_v)\,dv\le 8/r_0 .
+\]
+Choose a regular time $v$ with $\Db(X_v)\le8/(r_0 T)$ and include the rest of the evolution in the decoder. Average $e^{it\ad_H}X_v$ against a centred Gaussian of variance one in real time to get $X$. Both marginals and the order bounds persist. Integrating the derivative and using \lref{obs} gives
+$\sK{X-X_v}\le CN T^{-\alpha/2}$. This also bounds the trace distance between the encoded states by factoring off $\tau^{1/4}$ on each side and using H\"older.
+
+For $Y=[F_{xa},X]$, moving real evolution onto the test and integrating \lref{obs} gives $\sK Y\le C T^{-\alpha/2}$. We have $\|\tau^{-s_0}Y\tau^{s_0}\|\le C$ at the stated $s_0$, by the same nested commutator bound on $F_{xa}$ and replacing the Gaussian density $\varphi(t)$ by $\varphi(t+i\beta s_0)$ for $X$. This shift follows entrywise by contour translation, with absolute integral cost $e^{(\beta s_0)^2/2}$. Interpolate $\tau^z Y\tau^{1/2-z}$ in Hilbert--Schmidt norm from $-s_0$ to $1/4$ at zero. The weight of the small edge is $4s_0/(1+4s_0)$. Square and sum the estimates. Pauli orthogonality gives $\cg(X)=\sum_i\cg(A_i)$. Along any superpolynomial time sequence the dimension-independent argument for \eqref{e1} gives $d(A_i)=o(1)$ for all three indices as $N$ grows. A subsequence with maximum commutator tending to zero would contradict \lref{abel}. There are just three choices of pair.
+\end{proof}

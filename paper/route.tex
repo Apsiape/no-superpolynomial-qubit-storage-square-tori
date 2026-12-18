@@ -1,0 +1,37 @@
+\subsection{The proofs in outline}\label{route}
+
+Imagine $k$ output qubits sharing one isolated reference qubit. By monogamy of Bell fidelity (\lref{monogamy}), their average score against that reference would be at most
+\[
+                         \tfrac12+\tfrac1{2k}.
+\]
+The sum of the $k$ Bell projectors has norm at most $1+(k-1)/2$, since the isometries inserting the Bell vector on different pairs have overlap of norm $1/2$. We construct a joint state in which each pair nearly reproduces the pair at the decoder. Only the proof needs this state.
+
+\paragraph{A time of small entropy production.}
+An encoder can prepare a state of exponentially small Gibbs weight. Its relative entropy with respect to the Gibbs state and the maximally mixed reference is still only of order $N$ and cannot increase. Lemma~\ref{lowD} therefore gives a time in each long interval when the rate of decrease is small. Lemma~\ref{kmsD} converts one such derivative into bounds on a whole line of complex powers of the state, after one common rotation. Using short imaginary time, \lref{shortD} controls the filtered tests. Lemma~\ref{removeD} removes the filter to reach individual sites.
+
+\paragraph{Replacing a patch.}
+We need the square root of the state, yet the local tests control only a small fractional power. First swap a patch with a duplicate in thermal equilibrium. Move across the patch one line at a time. The cost is exponential in the boundary length, hence polynomial in $N$ for patches of width proportional to $\log N$. Interpolation on the open patch (\lref{openD}) now returns us to the square root. The exterior may retain arbitrary correlations with the reference.
+
+\paragraph{Two decoders at one corner.}
+Give one decoder the dark cells of a checkerboard and the other the light cells (Figure~\ref{picture}). Each could reconstruct a missing cell from a surrounding band by \lref{rec} if the missing cells were separated. Cells of the same colour meet at corners, where both decoders need the same spins.
+
+\input{junction}
+
+At each trimmed corner, \pref{junction} gives a joint positive weight with a separate centre for each colour. Both marginals include the common exterior. One error is exponentially small in the width. The other vanishes but could accumulate across the lattice.
+
+Each colour records which centre, if any, it loses in a block. A loss lets us adjust the weight for the other colour. Averaging over the unseen record cancels the larger errors by \lref{telescoping}. A flag converts the residual error into a small chance of losing the block. Otherwise the recovery bands remain disjoint. Lemma~\ref{twooutD} gives two accurate marginals in one state, both with the same reference.
+
+\paragraph{Saving one qubit at a time.}
+In each interval evolve one output to the decoding time and save the decoded qubit (Figure~\ref{figsplit}). Continue with the other, adding the saved qubit to the reference. Errors add by trace contraction. Lemma~\ref{powerD} sets the time scale for all patches and intervals. Taking $k=N$ gives \tref{arbitrary}.
+
+\paragraph{One channel before the input is known.}
+Minimax gives a single symmetric channel with two outputs. Splitting both branches repeatedly gives exponentially many interchangeable outputs. A finite de Finetti bound for channels approximates one output by measurement and preparation. For exact breaking we track the sum, over Kraus sequences, of the areas spanned by the images of two vectors. This sum contracts under iteration. A final interval of actual jumps supplies enough depolarisation to absorb the error inside the separable set (\tref{breaking}).
+
+\paragraph{The equilibrium route.}
+For thermal encodings, superpolynomial storage at fixed Bell excess would give two incompatible slow observables (\pref{rate}). To control their commutator we track both orders of multiplication as we compare purifications one block at a time. The final registers are disjoint, so the two orders agree. This gives the commutator bound and rules out such storage. We then select one measurement basis for all slow observables.
+
+\subsection{Roadmap}
+Part~I develops the equilibrium tools (Figure~\ref{dependencies}). Section~\ref{contact} converts storage to commutators. Sections~\ref{sweep}--\ref{exterior} control sweeps and cuts. Sections~\ref{recovery}--\ref{islands} recover separated regions. Sections~\mbox{\ref{trials}--\ref{records}} resolve the corners. Sections~\ref{transport}--\ref{measurement} and Appendix~\ref{onebasispf} prove Theorems~\ref{pair}, \ref{storage} and~\ref{basis}. Part~II (\S\S\ref{entropy}--\ref{extension}) proves \tref{arbitrary} via entropy production, patches and the Bell test. In Part~III, \stref{commonchannel} proves Theorems~\ref{simulator} and~\ref{breaking}, and \stref{thermalsection} sharpens the thermal bounds. The examples in Appendices~\ref{dimension} and~\ref{discussion} test dimension, locality and preparation separately.
+\input{dependencies}
+
+Lean proves Theorems~\ref{storage}, \ref{pair} and~\ref{arbitrary}, \pref{rate} and \lref{davies}, with the scopes in Appendix~\ref{lean} (the Lean statement of \tref{storage} omits the spatial decay hypothesis). It also checks two examples and a form identity at zero Hamiltonian, states \tref{basis} without proof and does not cover Theorems~\ref{simulator} and~\ref{breaking}.

@@ -1,0 +1,40 @@
+\paragraph{Preparation and the range of the bath.}
+For arbitrary encodings, how fast can the optimal lifetime at fixed Bell excess grow under the quasi-local filtered dissipation bound? Between order $\log\log N$ and $N^b$, can it grow as a positive power? With a strictly finite-range bath, can it diverge at all?
+
+For free spins ($H=0$) with fixed on-site depolarisation the companion paper \cite[Theorem~A]{companion} answers the last question for bounded-strength finite-range unital Markov protection. Even for time-dependent protection the entire channel becomes entanglement breaking in constant time on tori of any fixed dimension. The proof uses polynomial volume growth and does not address expanders or other graphs without polynomial growth \cite[Time, strength and range]{companion}. For qubits, arbitrary unital protection gives an $O(\log N)$ ceiling \cite[\S1, after Table~1]{companion}, attained in order by the nonlocal clock Hamiltonian \cite[pp.~3--4]{clock}. Thus on free square lattices the optimum with quasi-local unital additions lies between order $\log\log N$ (\pref{rare}) and order $\log N$.
+
+The finite-range question remains for interacting square tori and for baths specified only by a dissipation bound. Applying \cite[Theorem~A]{companion} would require a decomposition into on-site depolarisation and a unital Markov addition. Can the lifetime diverge for the complete exact Davies bath with only the system drift? Even for commuting interactions this remains open for arbitrary encodings \cite[What can an expensive preparation buy?]{sheet}.
+
+Temperature enters the time powers through the local estimates. For lifetimes as temperature decreases see \cite{kkcg}, and for storage versus thermodynamic singularities in a different geometry see \cite{hgl}. At high temperature one can draw on separability \cite{bak} and efficient thermalisation \cite{rfa}. Rapid mixing results also apply on chains or at high temperature \cite{rapid,bc,cdl,kacr,rf}.
+
+\paragraph{Thermal encodings at high temperature.}
+For general noncommuting square tori one case follows from a uniform sampler gap. Assume \eqref{averaged} with the frequency reference generator of \stref{generators} at
+\[
+ \sigma_E=\sigma_\gamma=1/\beta,\qquad
+ \gamma(\nu)=\exp[-(\beta\nu+1)^2/2].
+\]
+Use qubits \cite[Theorem II.1]{rfa} or a fixed number $q$ of qubits per site with the full on-site Pauli list \cite[Theorem 3.2(ii)]{cdl}. We write $J_{\rm loc}=\sup_x\sum_{e\ni x}\|h_e\|\le zJ$. For $\beta J_{\rm loc}$ sufficiently small in terms of dimension, range and $q$, the reference generator has a size-independent KMS gap $\lambda>0$.
+
+Fourier transformation of $e^{-t^2/\beta^2}$ in \cite[Eqs.~(IV.1)--(IV.3)]{rfa} and \cite[Eqs.~(3.5)--(3.7)]{cdl} multiplies the energy component $A_w$ by a constant times $e^{-\beta^2(w-\nu)^2/4}$. Normalising the Pauli list and the common jump factor only rescales time by a fixed positive factor. The identity operator contributes zero. The coherent term in \cite[Eq.~(3.7)]{cdl} is exactly $B$ of \stref{generators}. The integral version in \cite[Eq.~(IV.3), Appendix A]{rfa} gives the same commutator by KMS symmetry \cite[Lemma II.1]{ckg}. Indeed two such generators with identical dissipators differ by a derivation with imaginary spectrum, and KMS self-adjointness forces it to vanish.
+
+The hypotheses of \cite[Theorem II.1]{rfa} are bounds on term sizes, norms and incidence, and its gap-stability input \cite[Appendix B.1]{rfa} is stated with periodic boundary conditions. For the boxes in \cite[Eq.~(3.3)]{cdl}, relabel each cycle $\mathbb Z/L\mathbb Z$: place its sites $0,1,2,\dots$ in turn on the even positions $0,2,4,\dots$ of $\{0,\dots,L-1\}$, and the remaining sites, continuing around the cycle, on the odd positions in decreasing order. Neighbouring sites of the cycle, including $L-1$ and $0$, then receive positions differing by at most two. Thus periodic maximum diameter $r$ becomes diameter in the lattice one-norm at most $2dr$ in dimension $d$, with the same $J_{\rm loc}$. The on-site sum is merely permuted. To see the gap from \cite[Theorem 3.2(ii)]{cdl}, perturb $\sigma$ to $\sigma+sGXG$ for a centred Hermitian eigenobservable $X$ of eigenvalue $-\lambda$ and small real $s$. The trace $\tr GXG$ vanishes and $I+sX$ is positive for small $s$. KMS symmetry evolves $s$ to $se^{-\lambda t}$. The sandwiched R\'enyi-2 divergence is $\log(1+s^2\sK X^2)$ by squaring. Divide the cited decay inequality by $s^2$ and let $s\to0$ to obtain $2\lambda\ge\kappa$ for their rate $\kappa$.
+
+Every rotation in \eqref{averaged} fixes $\sigma$ and preserves the KMS variance $\sK{X-\tr(\sigma X)I}^2$. Thus $D_v(X)=-\Re\langle X,\LL_vX\rangle_{\rm KMS}\ge c\lambda\sK X^2$ on centred observables, in the notation of \stref{thermalsection}. The forward triple of \stref{thermalsection} is centred for every thermal encoding, so $S(A)'\le-2c\lambda S(A)$ and $S(A(T))\le3e^{-2c\lambda T}$. Pairing with $S(Y(T))\le3$ gives, for every decoder,
+\[
+                         F(T)\le\tfrac14(1+3e^{-c\lambda T}).
+\]
+
+\paragraph{Remark (a matching linewidth).}
+The cited gap theorems concern the frequency reference generator. A comparison also gives a gap for the linewidth reference generator at $a=\beta^2/8$. To see this, put $x=\beta w$, $y=\beta w'$ and $u=\beta\nu$. In \eqref{integral} the Gram coefficient of two tilted frequency components, including the factor $|c_0|^2/\beta$, is
+\[
+ \frac{|c_0|^2}{\beta}\int_{\mathbb R}
+ e^{-(u+1)^2/2-((x-u)^2+(y-u)^2)/4+(x+y)/4}\,du
+ = C_\beta e^{-(x^2+y^2)/8}e^{-(x-y)^2/16}.
+\]
+Indeed the remaining square in the exponent is $-(u-(x+y-2)/4)^2$ and $C_\beta=|c_0|^2\sqrt\pi e^{-1/4}/\beta$. The last Gaussian is the characteristic function at $w-w'$ of a centred Gaussian $Z$ of variance $\beta^2/8$. Thus the frequency form is $C_\beta$ times the linewidth form with its uniform time shift replaced by $Z$. Both shifts add to the integration variable in \eqref{integral}. The kernel $k(t)=1/(\beta\cosh(2\pi t/\beta))$ of \eqref{integral} satisfies
+\[
+ e^{-2\pi|z|/\beta}k(t)\le k(t-z)\le e^{2\pi|z|/\beta}k(t)
+\]
+by the exponential formula for $\cosh$. The Gaussian average of $k(t-z)$ is therefore at most a fixed multiple of its uniform average over $[-1,1]$, since $\mathbb E e^{2\pi|Z|/\beta}<\infty$ and the uniform shift has magnitude at most one. Integration against the nonnegative squared commutators proves the comparison. Hence the matched linewidth form dominates a positive constant times the gapped frequency form. Thus the bound $F(T)\le\frac14(1+3e^{-c'\lambda T})$ also holds under \eqref{averaged} with the linewidth reference generator at $a=\beta^2/8$, with $c'>0$ depending only on $c$, $c_0$ and $\beta$. Lemma~\ref{davies} with this $a$ gives the same thermal conclusion for the complete exact Davies bath, including stationary additions, with an adjusted rate.
+
+For noncommuting square tori the argument leaves open a uniform thermal lifetime bound at low temperature for these references and the exact bath, and gives no general result for arbitrary linewidth parameters at high temperature. Proposition~\ref{bounded} already covers commuting square tori and independent lines at every fixed positive temperature.
