@@ -22,6 +22,8 @@ Fix the $x$ record, and let $R$ be the retained indices. When $y$ loses $j\in R$
                   \prod_{\substack{s\in R\\s<j}}
                  \big(2\,\mathbf 1\{\text{high precision on }x\text{ at }s\}\big).
 \end{equation}
+The product selects the event that every earlier retained position is precise on $x$ and divides by its probability. The factor $m+1$ cancels the probability that $y$ loses $j$. Thus the correction replaces the earlier factors by their precise values and leaves the later factors averaged, as required to telescope the product.
+
 \begin{lem}[Cancellation at a fixed record]\label{telescoping}
 Use the two orientations of \pref{junction} independently as above, with uniform records and coefficients \eqref{e35} and their exchanged counterparts. For fixed $m$ and sufficiently large $h$, the one-sided weights are positive. On either side, conditional on its record, the marginal agrees with the ideal product up to relative order error $C_m\epsilon$, with $C_m=m2^{m-1}(1+(m+1)2^m)$.
 \end{lem}

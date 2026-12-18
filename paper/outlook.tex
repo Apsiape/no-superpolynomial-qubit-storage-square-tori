@@ -5,18 +5,21 @@ How much storage time can one gain by preparing all the spins? A thermal encodin
 
 \input{questions}
 
+\paragraph{What would long-lived coherence imply?}
+Suppose the thermal coherence of a two-dimensional material suffices to store a qubit at fixed Bell excess for superpolynomial times in the number of sites. On square tori or finite regions of the square lattice at fixed positive temperature, \tref{arbitrary} and Corollary~\ref{regions} then force Assumption~1 or~2 to fail. Unbounded local modes or modes mediating long-range interactions can violate the bounds on site dimension, term strength or range. A drive or a continuing supply of free energy can break Gibbs stationarity, though time dependence alone is allowed. Dissipation may also fail to control all single-site directions as required by \eqref{averaged}. The strong symmetry of \stref{general} forces this failure. Vanishing zero-frequency rates can do so, depending on the model.
+
 \paragraph{Starting sizes.}
 The compactness argument for \tref{storage} leaves $N_0(\delta)$ implicit. For $T\ge N^b$, \tref{arbitrary} gives $F(T)<1/2+\delta$ for any fixed $\epsilon>0$ once
 \[
  N\ge\max\{N_*(\epsilon),(1+\epsilon)/(2\delta)\}.
 \]
-Indeed for sufficiently large $N$ the remainder is strictly smaller than $\epsilon/(2N)$. The bath-dependent $N_*(\epsilon)$ is itself non-explicit. An explicit $N_0(\delta)$ and useful temperature dependence of the time powers remain to be found.
+Indeed for sufficiently large $N$ the remainder is strictly smaller than $\epsilon/(2N)$. The bath-dependent $N_*(\epsilon)$ is itself non-explicit. In particular, the proof of \lref{removeD} in Appendix~\ref{testproofs} obtains a positive lower bound for the Gaussian observations by subsequence extraction and uniqueness of the Laplace transform, without estimating its size. An explicit $N_0(\delta)$ and useful temperature dependence of the time powers remain to be found.
 
 \subsection{Learning with long gaps}
 \input{learning}
 
 \section*{How this work was done}\label{method}
 \addcontentsline{toc}{section}{How this work was done}
-The proofs compare observables in a common purification and use entropy production to control a swap across a thermal cut. The estimates uniform in size are analytic. Exact computations test the finite identities. Theorems~\ref{storage}, \ref{pair} and~\ref{arbitrary}, Proposition~\ref{rate} and Lemma~\ref{davies} are proved in Lean.
+The proofs compare observables in a common purification and use entropy production to control a swap across a thermal cut. The estimates uniform in size are analytic. Exact computations test the finite identities. Lean proves the versions of Theorems~\ref{storage}, \ref{pair} and~\ref{arbitrary}, Proposition~\ref{rate} and Lemma~\ref{davies} specified in Appendix~\ref{lean}.
 
 Appendix~\ref{checks} separates the finite tests from the analytic bounds. Appendix~\ref{lean} matches the printed results to their Lean declarations and gives the formal statement of \tref{arbitrary}, its axioms and the commands to check the proofs.

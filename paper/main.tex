@@ -5,6 +5,18 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\makeatletter
+% Reuse Latin Modern designs at several point sizes to limit the embedded font data.
+\input{t1lmr.fd}
+\input{ot1lmr.fd}
+\input{t1lmtt.fd}
+\input{ts1lmtt.fd}
+\DeclareFontShape{T1}{lmr}{m}{n}{<-7>ec-lmr6 <7-9>ec-lmr8 <9-15>ec-lmr10 <15->ec-lmr17}{}
+\DeclareFontShape{OT1}{lmr}{m}{n}{<-7>rm-lmr6 <7-9>rm-lmr8 <9->rm-lmr10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmtt}{m}{n}{<->ec-lmtt10}{}
+\DeclareFontShape{TS1}{lmtt}{m}{n}{<->ts1-lmtt10}{}
+\makeatother
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=1.08in]{geometry}
 \usepackage{booktabs,array,enumitem,microtype,xcolor}
@@ -14,7 +26,7 @@
 \setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
 \usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \setcounter{tocdepth}{1}
-\hypersetup{pdftitle={No superpolynomial passive qubit storage on square tori},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\hypersetup{pdftitle={No superpolynomial passive qubit storage on square tori and open squares},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \makeatletter
 \newenvironment{mainthm}[2]{%
   \par\addvspace{\topsep}\noindent\phantomsection
@@ -76,9 +88,9 @@
 \newcommand{\tref}[1]{Theorem~\ref{#1}}
 \newcommand{\pref}[1]{Proposition~\ref{#1}}
 \newcommand{\Kth}{\Upsilon}
-\title{\vspace{-2.5em}No superpolynomial passive qubit storage\\on square tori}
+\title{\vspace{-2.5em}No superpolynomial passive qubit storage\\on square tori and open squares}
 \author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
-\date{\normalsize December 2026\vspace{-.9em}}
+\date{\normalsize December 2026\vspace{-2.1em}}
 \DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
 \DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
 \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
@@ -107,11 +119,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a two-dimensional system store a qubit passively for longer than any power of its size? A cold Ising magnet can protect a classical bit for a time exponential in its side length. On square tori of $N$ sites at fixed positive temperature, we prove a polynomial upper bound on qubit storage time at any fixed Bell fidelity above one half. The Hamiltonian is fixed during storage and may have noncommuting terms. We impose uniform bounds on site dimension, interaction range, term strength and terms per site. The Markovian bath preserves the Gibbs state and satisfies a uniform dissipation bound in every single-site direction. It may be nonlocal and time dependent. After time $N^b$ the Bell fidelity is at most $1/2+o(1)$ as $N$ grows, uniformly over encoders and decoders. Only the temperature and local bounds enter $b$. After a further polynomial time, one measurement followed by state preparation approximates the entire channel in diamond norm, even on entangled inputs. For the canonical linewidth generator with orthonormal site lists and the complete exact Davies--Metropolis bath with Hamiltonian drift, the channel itself becomes entanglement breaking in polynomial time.
+Can a two-dimensional system store a qubit passively for longer than any power of its size? A cold Ising magnet can protect a classical bit for a time exponential in its side length. On square tori and open squares at fixed positive temperature we prove a polynomial upper bound on qubit storage time at any fixed Bell fidelity above one half. The fixed Hamiltonian may have noncommuting terms. We bound site dimension, interaction range, term strength and terms per site uniformly. We require a Gibbs-preserving Markovian bath whose dissipation is at least a fixed positive multiple of a complete filtered reference form averaged over Hamiltonian rotations. It may be nonlocal and time dependent. After time $N^b$ the Bell fidelity is at most $1/2+o(1)$ as the site count $N$ grows, uniformly over encoders and decoders. The exponent $b$ is implicit and very large. Only the temperature and local bounds enter $b$. On any $n$ sites of the square lattice, time $n^{2b}$ suffices. After a further polynomial time, measurement followed by state preparation approximates the entire channel in diamond norm, even on entangled inputs. For the canonical linewidth generator with orthonormal site lists and the complete exact Davies--Metropolis bath with Hamiltonian drift, the channel itself becomes entanglement breaking in polynomial time.
 \end{abstract}
 \begin{center}\small
 The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim \mbox{(see \hyperref[method]{How this work was done}).}
-\par\phantomsection\label{archive}Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.25304972}{doi:10.5281/zenodo.25304972}. Theorems~\ref{storage}--\ref{breaking} and Propositions~\ref{bounded} and~\ref{rare} were first deposited there on 16~December~2026, and \mbox{this version on 17~December~2026}.
+\par\phantomsection\label{archive}Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.25304972}{doi:10.5281/zenodo.25304972}. For square tori, Theorems~\ref{storage}--\ref{basis} were first deposited there in version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25304973}{doi:10.5281/zenodo.25304973}), Theorems~\ref{arbitrary} and~\ref{simulator} in 2.0.0 (\href{https://doi.org/10.5281/zenodo.25311783}{doi:10.5281/zenodo.25311783}), and Theorem~\ref{breaking} with Propositions~\ref{bounded} and~\ref{rare}, there numbered 19.1 and 21.1, in 2.1.0 (\href{https://doi.org/10.5281/zenodo.25314364}{doi:10.5281/zenodo.25314364}). Version 3.0.0 appeared only as a GitHub tag, and the archive received \mbox{this version on 18~December~2026}.
 \end{center}
 \noindent{\small\textit{Keywords}\quad passive quantum memory, entanglement breaking, Gibbs states, Davies generators\par
 \noindent\textit{2020 MSC}\quad 81P45, 81P73, 81S22, 82B10, 82C10\par}

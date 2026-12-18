@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: Please cite the paper. This repository supplies its source, programs and Lean verification.
 type: software
-title: "No superpolynomial passive qubit storage on square tori"
-version: 3.0.0
+title: "No superpolynomial passive qubit storage on square tori and open squares"
+version: 3.1.0
 doi: "10.5281/zenodo.25304972"
-date-released: '2026-12-17'
+date-released: '2026-12-18'
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25304972"
     description: "All versions (concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25365332"
-    description: "Version 3.0.0"
+    description: "Version 3.1.0"
 license: [CC-BY-4.0, MIT]
 authors: [{"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}, {"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}]
 keywords: ["passive quantum memory", "self-correcting quantum memory", "two dimensions", "Gibbs states", "Davies generators", "arbitrary encodings", "positive temperature", "noncommuting Hamiltonians", "entanglement breaking", "Lean 4", "formal verification"]
-abstract: "Can a two-dimensional system store a qubit passively for longer than any power of its size? A cold Ising magnet can protect a classical bit for a time exponential in its side length. On square tori of N sites at fixed positive temperature, we prove a polynomial upper bound on qubit storage time at any fixed Bell fidelity above one half. The Hamiltonian is fixed during storage and may have noncommuting terms. We impose uniform bounds on site dimension, interaction range, term strength and terms per site. The Markovian bath preserves the Gibbs state and satisfies a uniform dissipation bound in every single-site direction. It may be nonlocal and time dependent. After time N^b the Bell fidelity is at most 1/2+o(1) as N grows, uniformly over encoders and decoders. Only the temperature and local bounds enter b. After a further polynomial time, one measurement followed by state preparation approximates the entire channel in diamond norm, even on entangled inputs. For the canonical linewidth generator with orthonormal site lists and the complete exact Davies-Metropolis bath with Hamiltonian drift, the channel itself becomes entanglement breaking in polynomial time."
+abstract: "Can a two-dimensional system store a qubit passively for longer than any power of its size? A cold Ising magnet can protect a classical bit for a time exponential in its side length. On square tori and open squares at fixed positive temperature we prove a polynomial upper bound on qubit storage time at any fixed Bell fidelity above one half. The fixed Hamiltonian may have noncommuting terms. We bound site dimension, interaction range, term strength and terms per site uniformly. We require a Gibbs-preserving Markovian bath whose dissipation is at least a fixed positive multiple of a complete filtered reference form averaged over Hamiltonian rotations. It may be nonlocal and time dependent. After time N^b the Bell fidelity is at most 1/2+o(1) as the site count N grows, uniformly over encoders and decoders. The exponent b is implicit and very large. Only the temperature and local bounds enter b. On any n sites of the square lattice, time n^(2b) suffices. After a further polynomial time, measurement followed by state preparation approximates the entire channel in diamond norm, even on entangled inputs. For the canonical linewidth generator with orthonormal site lists and the complete exact Davies-Metropolis bath with Hamiltonian drift, the channel itself becomes entanglement breaking in polynomial time."

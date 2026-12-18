@@ -6,7 +6,8 @@
 The first five rows match printed results to their Lean proofs. Nothing outside the table is claimed as formalized: Theorem~\ref{basis} is stated in Lean, where its exponent $\zeta_C$ is named \texttt{a}, but not proved there, and Theorems~\ref{simulator} and~\ref{breaking} are not formalized. The last three rows show that the formal hypotheses are not vacuous: at $H=0$ two examples meet them with initial Bell score one, and the formal form agrees with \eqref{integral}.
 
 \begin{center}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}p{.24\linewidth}p{.43\linewidth}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}p{.224\linewidth}p{.494\linewidth}@{}}
 \toprule
 Paper statement & Lean declaration & Scope and hypotheses\\
 \midrule
@@ -46,8 +47,7 @@ Averaged example
 \end{center}
 
 \noindent
-\textbf{The quantifiers in the Lean statement of Theorem~\ref{arbitrary}.}
-The statement is \texttt{TheoremD\_statement} below. The order of the quantifiers matters. The exponent $b$ is quantified after the system bounds and $\beta$ but before the reference convention and $c$. The constant $C$ and starting size $N_0$ may depend on these bath parameters. The last line bounds the Bell score for every encoder $E$ and decoder $R$.
+For Theorems~\ref{storage}, \ref{pair}, \ref{arbitrary} and \lref{davies}, open squares indexed by \texttt{Torus L} and the padded torus systems of Corollary~\ref{regions} are literal instances of the formal statements (with \texttt{Contact} for A and \texttt{Averaged} for D). The predicate \texttt{Sheet} bounds diameters by \texttt{torusDist}, \texttt{Sites} allows dimension one and \texttt{Corollary35} places no bound on the Hamiltonian. The distance comparison, coordinate relabelling, identification of physical and padded state spaces, transfer of hypotheses and conclusions, and conversion to site count are not formalized.
 
 \newpage
 \paragraph{Formal statement of Theorem~\ref{arbitrary} and its hypotheses.}
@@ -118,7 +118,7 @@ def TheoremD_statement : Prop :=
 \paragraph{The names in the formal statement.}
 \texttt{TwoD.TheoremD} proves \texttt{TheoremD\_statement}. The excerpt is from \texttt{lean/StatementsD.lean}. The other project definitions are in \texttt{lean/Statements.lean}.
 
-In the last declaration, $L$ is the side length. The predicate \texttt{Sheet} puts $H=\texttt{energy h}$ in the class of \stref{class} with bounds $d_0,r,J,z$. The generator path is \texttt{M}, called \texttt{L} in \texttt{Evolves}. The propagator \texttt{P} acts on states, and \texttt{TraceDual} relates its generator to that on observables. Thus \texttt{P T 0} is $T_{T:0}$ and \mbox{\texttt{score E (P T 0) R}} is $F(T)$.
+In the last declaration $b$ depends on the local bounds and $\beta$ alone, while $C,N_0$ can also depend on the convention and $c$. The side length is $L$. The predicate \texttt{Sheet} puts $H=\texttt{energy h}$ in the class of \stref{class} with bounds $d_0,r,J,z$. The generator path is \texttt{M}, called \texttt{L} in \texttt{Evolves}. The propagator \texttt{P} acts on states, and \texttt{TraceDual} relates its generator to that on observables. Thus \texttt{P T 0} is $T_{T:0}$ and \mbox{\texttt{score E (P T 0) R}} is $F(T)$ for every encoder and decoder.
 
 The type \texttt{Convention} selects the linewidth or frequency reference generator. In \texttt{AveragedFloor}, \texttt{D conv} gives $\Db_0$ on orthonormal site lists, \texttt{kms (G β H)} is the KMS pairing and \texttt{Rotations H} is $\mathcal G$. This predicate expresses \eqref{averaged} at one time. The structure \texttt{Averaged} requires it almost everywhere, with a measurable family of probabilities $\mu_v$, Gibbs-stationary Markov generators and a propagator satisfying the forward and backward equations.
 

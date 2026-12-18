@@ -11,7 +11,7 @@ The implicit constant and starting size may also depend on $c$ and the fixed ref
 \end{mainthm}
 
 \begingroup\relpenalty=10000
-\begin{mainthm}{F}{Entanglement breaking on square tori}\label{breaking}
+\begin{mainthm}{F}{Entanglement breaking on square tori and open squares}\label{breaking}
 Under Assumption~1, take $b$ from \tref{arbitrary} as in \stref{choicesD}. For all sufficiently large $N$ we have the following bounds.
 \begin{itemize}[leftmargin=2.4em]
 \item[\rm(D)] Under Assumption~2 with either reference generator, every propagator of duration $T\ge N^{b+2}$ is within $O(N^{-7/2})$ in diamond norm of an entanglement-breaking channel, and within $O(N^{-7/8})$ of one fixing $\sigma$. For each fixed $a_*>0$ both errors can be made at most $\exp(-N^{a_*})$ at and after a larger polynomial time.
@@ -36,7 +36,7 @@ for every ancilla dimension $d$ and every joint state $\rho$ with system margina
 Here $m$ can be exponentially large. At later times \tref{breaking}(D) removes both $m$ and the ancilla factor and permits either reference generator.
 
 \subsection{Thermal encodings and equilibrium observables}
-The proof for thermal encodings isolates the incompatible slow observables that superpolynomial storage would require. Its time exponent is chosen separately.
+Theorem~\ref{arbitrary} contains the storage conclusion of \tref{storage} because thermal encoders are CPTP and Assumption~3 implies Assumption~2 (\lref{form} gives $c=r_0 f_0$ at the identity and piecewise continuity gives local absolute continuity in both time variables by the propagator integral equations). Part~I proves Theorems~\ref{pair} and~\ref{basis} and gives an independent equilibrium proof of \tref{storage}, which also has its own Lean proof.
 
 \begin{mainthm}{A}{Storage time}\label{storage}
 Under Assumptions~1 and~3 there is a finite $K$, depending only on $\beta$ and the local bounds, such that for each $\delta>0$ there is $N_0(\delta)$, depending also on the parameters of the dissipation and locality bounds, with
@@ -70,7 +70,7 @@ every Hermitian contraction satisfies $\|(X-\mathcal Q(X))G\|_2\le C N^{\zeta_C}
 The dual channel measures in this basis and prepares $Ge_i/\sqrt{w_i}$ on outcome $i$. It fixes $\sigma$ exactly. The basis may depend on the full Hamiltonian. The argument gives no efficient implementation.
 
 \subsection{Dependence of the bounds}
-In the table, local data means $\beta,d_0,r,J,z$. The powers are implicit. Section~\ref{generators} fixes the Gaussian parameter $a$. The power of $N$ and the starting size may depend on different parameters.
+In the table, local data means $\beta,d_0,r,J,z$. The powers are implicit. Section~\ref{generators} fixes the Gaussian parameter $a$. The power of $N$ and the starting size may depend on different parameters. For fixed local bounds with $J>0$, the $b$ of \lref{powerD} grows at least quadratically in $\beta J$ as $\beta\to\infty$. Indeed $p_0+(4S_0+1)\chi+2>132$, $(s\vartheta)^{-1}=(1+u_0)/u_0^2$ and $u_0=(8m_1I_0\max(1,\beta J))^{-1}$. The true temperature dependence remains open.
 
 \begin{center}\small
 \setlength{\tabcolsep}{4pt}
@@ -92,3 +92,19 @@ $C$ in E & Error constant & \stref{commonchannel} & Local data, $c$ and $a$\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\subsection{Open squares and finite regions}
+\begin{cor}\label{regions}
+On an open $L\times L$ square with term diameters measured in the ordinary maximum distance, Theorems~\ref{storage}--\ref{breaking} hold verbatim with $N=L^2$ and the same constants. More generally, take $n\ge1$ sites $\Lambda_0\subset\mathbb Z^2$ with the same diameter convention. Let $L'$ be the larger side of their bounding rectangle, counted in sites. The same results hold with $N'=L'^2$ in place of $N$, including for open rectangles. Impose each hypothesis on $\Lambda_0$ with its own reference generator. All powers, including $b$ and $K$, and starting sizes $N_0$ are unchanged in $N'$, with the polynomial for additions in \tref{breaking}(X) adjusted as below.
+
+In terms of $n$, positive powers of size are unchanged up to constant factors if $n\ge\eta N'$ for fixed $\eta>0$. In general, first replace the occupied coordinates on each axis by their consecutive ranks, which cannot increase any distance. The resulting enclosing square has area between $n$ and $n^2$, so at most twice the powers of $n$ suffice, with starting size $n\ge N_0$.
+\end{cor}
+\begin{proof}
+Identify the square with a torus by reducing coordinates modulo $L$. Periodic distances can only decrease. Assumption~1 imposes only upper bounds. With the stated time regularity, the proof of \tref{storage} uses only \eqref{floor} and stationarity, so we need no comparison of balls in \eqref{local}.
+
+Translate $\Lambda_0$ into an $L'\times L'$ square. Give each missing site a one-dimensional space and no terms. Inserting its unique basis label identifies the two configuration bases unitarily. This preserves $H,\sigma$, the rotations and all channels. The extra site test is the identity. Its commutators vanish, the traceless frame condition is vacuous and each filtered jump is scalar, with zero dissipator and zero contribution to $B$. Thus both reference forms and all gradients agree, even with an ancilla. In particular \eqref{averaged} holds with the original law and constant. The basis in \tref{basis} pulls back to an orthonormal basis of the physical system, and the same identification preserves diamond distances and entanglement breaking.
+
+For Assumption~4 the full gain includes the scalar jumps. These add the map $Z\mapsto\gamma Z$, where $\gamma=N'-n$ for linewidth and $\gamma=\kappa(N'-n)$ for Davies, all at gap zero. Replace $\mathsf N_v$ by $\mathsf N_v-\gamma I/2$ to leave the generator unchanged. Since $n\le N'$, a fixed polynomial $P_+$ gives $e^{P(n)}+\gamma/2\le e^{P_+(N')}$, so the allowed prefix remains polynomial. Each extra site has just the identity matrix unit in Lemmas~\ref{unitsF} and~\ref{jumpF}. If the entire system has dimension one, every channel on it already breaks entanglement.
+
+Finally $n\le N'\le n/\eta$ in the stated density range. For arbitrary gaps, first replace the occupied coordinates on each axis by their consecutive ranks. This relabelling is injective and cannot increase distances. The new enclosing square has side at most $n$, so its area lies between $n$ and $n^2$. Negative powers can always use the lower bound on area.
+\end{proof}
